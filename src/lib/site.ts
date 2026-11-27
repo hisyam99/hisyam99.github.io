@@ -25,12 +25,12 @@ export const RESUME_URL = ''
 export type Social = {
   label: string
   url: string
-  icon: 'github' | 'linkedin' | 'twitter' | 'mail'
+  icon: 'github' | 'linkedin'
 }
 
 /**
  * The public profiles shown in the footer and on the contact page. Only links we actually have today: no handle is
- * invented to pad the list. Labels here are the English source; the footer renders its own translated labels.
+ * invented to pad the list. `label` is the English source rendered as data (a proper noun), so it is not translated.
  */
 export const SOCIALS: readonly Social[] = [
   { label: 'GitHub', url: GITHUB_URL, icon: 'github' },

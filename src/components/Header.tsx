@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { Languages, Menu, X } from 'lucide-react'
-import { Trans, useLingui } from '@lingui/react/macro'
+import { useLingui } from '@lingui/react/macro'
 
 import { ContrastToggle } from '@/components/contrast-toggle'
 import { Logo } from '@/components/Logo'
@@ -14,6 +14,7 @@ import {
   getOppositeLocale,
   type Locale,
 } from '@/lib/locale-constants'
+import { PRIMARY_NAV } from '@/lib/nav'
 import { cn } from '@/lib/utils'
 
 /** The fixed shell bar: wordmark, primary nav, the three controls and the mobile menu. */
@@ -25,13 +26,6 @@ export function Header() {
   const currentLocale = (i18n.locale || DEFAULT_LOCALE) as Locale
   const other = getOppositeLocale(currentLocale)
 
-  const links = [
-    { to: '/' as const, label: <Trans>Home</Trans> },
-    { to: '/projects' as const, label: <Trans>Projects</Trans> },
-    { to: '/about' as const, label: <Trans>About</Trans> },
-    { to: '/contact' as const, label: <Trans>Contact</Trans> },
-  ]
-
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl">
       <div className="mx-auto grid h-16 max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
@@ -39,8 +33,8 @@ export function Header() {
           <Logo to="/" />
         </div>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {links.map((link) => {
+        <nav className="hidden items-center gap-1 md:flex" aria-label={t`Main`}>
+          {PRIMARY_NAV.map((link) => {
             const active =
               link.to === '/' ? pathname === '/' : pathname.startsWith(link.to)
             return (
@@ -94,8 +88,8 @@ export function Header() {
 
       {open ? (
         <div className="border-t border-border bg-surface px-5 py-4 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Main">
-            {links.map((link) => (
+          <nav className="flex flex-col gap-1" aria-label={t`Main`}>
+            {PRIMARY_NAV.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}

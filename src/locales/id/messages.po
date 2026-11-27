@@ -16,9 +16,8 @@ msgstr "Beberapa hal yang saya rancang, bangun, dan luncurkan."
 msgid "A software engineer who works across the whole product, from the interface down to the infrastructure behind it."
 msgstr "Seorang software engineer yang menggarap seluruh produk, dari antarmuka sampai infrastruktur di baliknya."
 
-#: src/components/Footer.tsx:67
-#: src/components/Header.tsx:31
 #: src/components/portfolio/AboutPreview.tsx:20
+#: src/lib/nav.tsx:10
 #: src/routes/_public/about.tsx:35
 msgid "About"
 msgstr "Tentang"
@@ -51,9 +50,8 @@ msgstr "Kode"
 msgid "Colophon"
 msgstr "Kolofon"
 
-#: src/components/Footer.tsx:68
-#: src/components/Header.tsx:32
 #: src/components/portfolio/ContactCta.tsx:18
+#: src/lib/nav.tsx:11
 #: src/routes/_public/contact.tsx:33
 msgid "Contact"
 msgstr "Kontak"
@@ -66,7 +64,7 @@ msgstr "Kontak — Muhammad Hisyam Kamil"
 msgid "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Hubungi Muhammad Hisyam Kamil lewat email, atau temukan dia di GitHub dan LinkedIn. Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
 
-#: src/components/Footer.tsx:157
+#: src/components/Footer.tsx:132
 #: src/routes/_public/credits.tsx:102
 msgid "Credits"
 msgstr "Kredit"
@@ -91,7 +89,6 @@ msgstr "Pendidikan"
 msgid "Elsewhere"
 msgstr "Di tempat lain"
 
-#: src/components/Footer.tsx:61
 #: src/routes/_public/contact.tsx:49
 msgid "Email"
 msgstr "Email"
@@ -108,7 +105,7 @@ msgstr "Semua yang dipakai untuk membangun situs ini, dan lisensi open-source ma
 msgid "Experience"
 msgstr "Pengalaman"
 
-#: src/components/Footer.tsx:98
+#: src/components/Footer.tsx:73
 msgid "Explore"
 msgstr "Jelajahi"
 
@@ -124,22 +121,21 @@ msgstr "Fokus"
 msgid "Fonts and marks"
 msgstr "Font dan lambang"
 
-#: src/components/Footer.tsx:96
+#: src/components/Footer.tsx:71
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/Footer.tsx:109
+#: src/components/Footer.tsx:84
 #: src/components/portfolio/Hero.tsx:28
 #: src/routes/_public/contact.tsx:34
 msgid "Get in touch"
 msgstr "Hubungi saya"
 
 #: src/components/Footer.tsx:58
-msgid "GitHub"
-msgstr "GitHub"
+#~ msgid "GitHub"
+#~ msgstr "GitHub"
 
-#: src/components/Footer.tsx:65
-#: src/components/Header.tsx:29
+#: src/lib/nav.tsx:8
 msgid "Home"
 msgstr "Beranda"
 
@@ -176,7 +172,7 @@ msgstr "Tingkatkan kontras"
 msgid "Last updated November 2026."
 msgstr "Terakhir diperbarui November 2026."
 
-#: src/components/Footer.tsx:152
+#: src/components/Footer.tsx:127
 #: src/routes/_public/credits.tsx:17
 #: src/routes/_public/privacy.tsx:17
 #: src/routes/_public/privacy.tsx:30
@@ -188,13 +184,18 @@ msgid "Let's build something"
 msgstr "Mari membangun sesuatu"
 
 #: src/components/Footer.tsx:59
-msgid "LinkedIn"
-msgstr "LinkedIn"
+#~ msgid "LinkedIn"
+#~ msgstr "LinkedIn"
 
 #: src/components/portfolio/FeaturedProjects.tsx:72
 #: src/routes/_public/projects.tsx:116
 msgid "Live"
 msgstr "Live"
+
+#: src/components/Header.tsx:36
+#: src/components/Header.tsx:91
+msgid "Main"
+msgstr "Utama"
 
 #: src/components/portfolio/AboutPreview.tsx:59
 msgid "More about me"
@@ -225,7 +226,7 @@ msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang 
 msgid "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
 msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik. Cara tercepat untuk menghubungi saya adalah email."
 
-#: src/components/Footer.tsx:154
+#: src/components/Footer.tsx:129
 #: src/routes/_public/privacy.tsx:31
 msgid "Privacy"
 msgstr "Privasi"
@@ -234,8 +235,7 @@ msgstr "Privasi"
 msgid "Privacy — Muhammad Hisyam Kamil"
 msgstr "Privasi — Muhammad Hisyam Kamil"
 
-#: src/components/Footer.tsx:66
-#: src/components/Header.tsx:30
+#: src/lib/nav.tsx:9
 #: src/routes/_public/projects.tsx:37
 msgid "Projects"
 msgstr "Proyek"
@@ -248,7 +248,7 @@ msgstr "Proyek — Muhammad Hisyam Kamil"
 msgid "Result"
 msgstr "Hasil"
 
-#: src/components/Footer.tsx:141
+#: src/components/Footer.tsx:116
 msgid "Résumé"
 msgstr "Resume"
 
@@ -283,7 +283,7 @@ msgid "Story"
 msgstr "Kisah"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:73
+#: src/components/Header.tsx:67
 msgid "Switch language to {0}"
 msgstr "Ganti bahasa ke {0}"
 
@@ -332,7 +332,7 @@ msgstr "Ini adalah situs statis. Tidak ada akun, tidak ada formulir kontak, tida
 msgid "This page could not be found."
 msgstr "Halaman ini tidak dapat ditemukan."
 
-#: src/components/Header.tsx:87
+#: src/components/Header.tsx:81
 msgid "Toggle navigation menu"
 msgstr "Buka/tutup menu navigasi"
 
@@ -345,8 +345,8 @@ msgid "Track record"
 msgstr "Rekam jejak"
 
 #: src/components/Footer.tsx:60
-msgid "Twitter"
-msgstr "Twitter"
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
 
 #: src/components/portfolio/Hero.tsx:25
 msgid "View projects"

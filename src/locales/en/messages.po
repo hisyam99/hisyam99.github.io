@@ -15,9 +15,8 @@ msgstr "A few things I have designed, built and shipped."
 msgid "A software engineer who works across the whole product, from the interface down to the infrastructure behind it."
 msgstr "A software engineer who works across the whole product, from the interface down to the infrastructure behind it."
 
-#: src/components/Footer.tsx:67
-#: src/components/Header.tsx:31
 #: src/components/portfolio/AboutPreview.tsx:20
+#: src/lib/nav.tsx:10
 #: src/routes/_public/about.tsx:35
 msgid "About"
 msgstr "About"
@@ -50,9 +49,8 @@ msgstr "Code"
 msgid "Colophon"
 msgstr "Colophon"
 
-#: src/components/Footer.tsx:68
-#: src/components/Header.tsx:32
 #: src/components/portfolio/ContactCta.tsx:18
+#: src/lib/nav.tsx:11
 #: src/routes/_public/contact.tsx:33
 msgid "Contact"
 msgstr "Contact"
@@ -65,7 +63,7 @@ msgstr "Contact — Muhammad Hisyam Kamil"
 msgid "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 
-#: src/components/Footer.tsx:157
+#: src/components/Footer.tsx:132
 #: src/routes/_public/credits.tsx:102
 msgid "Credits"
 msgstr "Credits"
@@ -90,7 +88,6 @@ msgstr "Education"
 msgid "Elsewhere"
 msgstr "Elsewhere"
 
-#: src/components/Footer.tsx:61
 #: src/routes/_public/contact.tsx:49
 msgid "Email"
 msgstr "Email"
@@ -107,7 +104,7 @@ msgstr "Everything this site is built with, and the open-source licences each pi
 msgid "Experience"
 msgstr "Experience"
 
-#: src/components/Footer.tsx:98
+#: src/components/Footer.tsx:73
 msgid "Explore"
 msgstr "Explore"
 
@@ -123,22 +120,21 @@ msgstr "Focus"
 msgid "Fonts and marks"
 msgstr "Fonts and marks"
 
-#: src/components/Footer.tsx:96
+#: src/components/Footer.tsx:71
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/Footer.tsx:109
+#: src/components/Footer.tsx:84
 #: src/components/portfolio/Hero.tsx:28
 #: src/routes/_public/contact.tsx:34
 msgid "Get in touch"
 msgstr "Get in touch"
 
 #: src/components/Footer.tsx:58
-msgid "GitHub"
-msgstr "GitHub"
+#~ msgid "GitHub"
+#~ msgstr "GitHub"
 
-#: src/components/Footer.tsx:65
-#: src/components/Header.tsx:29
+#: src/lib/nav.tsx:8
 msgid "Home"
 msgstr "Home"
 
@@ -175,7 +171,7 @@ msgstr "Increase contrast"
 msgid "Last updated November 2026."
 msgstr "Last updated November 2026."
 
-#: src/components/Footer.tsx:152
+#: src/components/Footer.tsx:127
 #: src/routes/_public/credits.tsx:17
 #: src/routes/_public/privacy.tsx:17
 #: src/routes/_public/privacy.tsx:30
@@ -187,13 +183,18 @@ msgid "Let's build something"
 msgstr "Let's build something"
 
 #: src/components/Footer.tsx:59
-msgid "LinkedIn"
-msgstr "LinkedIn"
+#~ msgid "LinkedIn"
+#~ msgstr "LinkedIn"
 
 #: src/components/portfolio/FeaturedProjects.tsx:72
 #: src/routes/_public/projects.tsx:116
 msgid "Live"
 msgstr "Live"
+
+#: src/components/Header.tsx:36
+#: src/components/Header.tsx:91
+msgid "Main"
+msgstr "Main"
 
 #: src/components/portfolio/AboutPreview.tsx:59
 msgid "More about me"
@@ -224,7 +225,7 @@ msgstr "Open to full-stack product work, collaborations and interesting problems
 msgid "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
 msgstr "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
 
-#: src/components/Footer.tsx:154
+#: src/components/Footer.tsx:129
 #: src/routes/_public/privacy.tsx:31
 msgid "Privacy"
 msgstr "Privacy"
@@ -233,8 +234,7 @@ msgstr "Privacy"
 msgid "Privacy — Muhammad Hisyam Kamil"
 msgstr "Privacy — Muhammad Hisyam Kamil"
 
-#: src/components/Footer.tsx:66
-#: src/components/Header.tsx:30
+#: src/lib/nav.tsx:9
 #: src/routes/_public/projects.tsx:37
 msgid "Projects"
 msgstr "Projects"
@@ -247,7 +247,7 @@ msgstr "Projects — Muhammad Hisyam Kamil"
 msgid "Result"
 msgstr "Result"
 
-#: src/components/Footer.tsx:141
+#: src/components/Footer.tsx:116
 msgid "Résumé"
 msgstr "Résumé"
 
@@ -282,7 +282,7 @@ msgid "Story"
 msgstr "Story"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:73
+#: src/components/Header.tsx:67
 msgid "Switch language to {0}"
 msgstr "Switch language to {0}"
 
@@ -331,7 +331,7 @@ msgstr "This is a static site. There are no accounts, no contact forms, no analy
 msgid "This page could not be found."
 msgstr "This page could not be found."
 
-#: src/components/Header.tsx:87
+#: src/components/Header.tsx:81
 msgid "Toggle navigation menu"
 msgstr "Toggle navigation menu"
 
@@ -344,8 +344,8 @@ msgid "Track record"
 msgstr "Track record"
 
 #: src/components/Footer.tsx:60
-msgid "Twitter"
-msgstr "Twitter"
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
 
 #: src/components/portfolio/Hero.tsx:25
 msgid "View projects"

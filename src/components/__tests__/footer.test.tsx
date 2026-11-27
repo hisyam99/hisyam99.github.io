@@ -12,7 +12,7 @@ import {
 
 import { Footer } from '@/components/Footer'
 import { createI18n } from '@/i18n'
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '@/lib/site'
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/lib/site'
 
 afterEach(() => {
   cleanup()
@@ -86,15 +86,16 @@ describe('Footer identity', () => {
     renderFooter()
 
     expect(
-      (await screen.findByRole('link', { name: 'Privacy' })).getAttribute('href'),
+      (await screen.findByRole('link', { name: 'Privacy' })).getAttribute(
+        'href',
+      ),
     ).toBe('/privacy')
-    expect(screen.getByRole('link', { name: 'Credits' }).getAttribute('href')).toBe(
-      '/credits',
-    )
+    expect(
+      screen.getByRole('link', { name: 'Credits' }).getAttribute('href'),
+    ).toBe('/credits')
   })
 
-  test('does not render a dead résumé link while RESUME_URL is empty', async () => {
-    expect(RESUME_URL).toBe('')
+  test('renders no link with an empty href', async () => {
     renderFooter()
 
     await screen.findByRole('link', { name: CONTACT_EMAIL })

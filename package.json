@@ -2,9 +2,6 @@
   "name": "hisyam-portfolio",
   "private": true,
   "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
   "scripts": {
     "dev": "bun rsbuild dev",
     "dev:rsdoctor": "cross-env RSDOCTOR=true bun --bun rsbuild",

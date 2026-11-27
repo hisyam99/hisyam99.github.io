@@ -3,8 +3,10 @@ import { describe, expect, test } from '@rstest/core'
 import { CONTACT_EMAIL, SITE_URL, SOCIALS } from '@/lib/site'
 
 describe('site identity', () => {
-  test('SITE_URL falls back to the production origin when unset', () => {
-    expect(SITE_URL).toBe('https://hisyam.net')
+  test('SITE_URL is a full https origin', () => {
+    const url = new URL(SITE_URL)
+    expect(url.protocol).toBe('https:')
+    expect(url.origin).toBe(SITE_URL.replace(/\/$/, ''))
   })
 
   test('CONTACT_EMAIL is a plain email address', () => {

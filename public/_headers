@@ -2,7 +2,8 @@
 # applied, so every rule here sets only the headers it owns.
 #
 # The hashed files under /assets are content-addressed: a change produces a new name, so they can be cached forever.
-# The files in public/ that keep their name (images, fonts, icons) get a month.
+# The files in public/ that keep their name (images and icons) get a month. Fonts are not listed here: they are
+# bundled and hashed under /assets, so the /assets rule already gives them the year.
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -20,9 +21,6 @@
   Cache-Control: public, max-age=2592000
 
 /*.ico
-  Cache-Control: public, max-age=2592000
-
-/*.woff2
   Cache-Control: public, max-age=2592000
 
 /*

@@ -29,7 +29,7 @@ export function AboutPage() {
   return (
     <>
       <section className="border-b border-frame">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
           <SectionHeading
             as="h1"
             eyebrow={<Trans>About</Trans>}
@@ -45,7 +45,7 @@ export function AboutPage() {
       </section>
 
       <section className="border-b border-border">
-        <div className="mx-auto flex max-w-3xl flex-col gap-6 px-5 py-16 md:py-24">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-16 md:py-24">
           <h2 className="font-display text-3xl leading-tight text-foreground md:text-4xl">
             <Trans>Story</Trans>
           </h2>
