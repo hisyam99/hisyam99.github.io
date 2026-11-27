@@ -84,33 +84,33 @@ export function AboutPage() {
           <ul className="flex flex-col">
             {EDUCATION.map((entry) => (
               <li key={`${entry.school}-${entry.period}`}>
-                <Reveal className="grid gap-2 border-t border-border py-6 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-10">
-                  <div className="flex flex-col gap-1">
-                    <p className="text-small text-muted-foreground">
-                      {entry.period}
-                    </p>
-                    <h3 className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
+                <Reveal className="border-t border-border py-6">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                    <h3 className="font-display text-h3 leading-[1.05] tracking-[-0.03em] text-foreground">
                       {entry.school}
                     </h3>
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    <p className="text-body text-muted-foreground">
-                      {entry.program}
+                    <p className="shrink-0 text-small text-muted-foreground sm:text-right">
+                      {entry.period}
                     </p>
-                    <p className="text-small text-muted-foreground">
-                      {entry.place}
-                    </p>
-                    {entry.notes?.length ? (
-                      <ul className="flex flex-col gap-1.5 text-small text-muted-foreground">
-                        {entry.notes.map((note) => (
-                          <li key={note} className="flex gap-2">
-                            <span aria-hidden="true">—</span>
-                            {note}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
                   </div>
+                  <p className="mt-2 text-body text-foreground">
+                    {entry.program}
+                  </p>
+                  <p className="mt-1 text-small text-muted-foreground">
+                    {entry.place}
+                  </p>
+                  {entry.notes?.length ? (
+                    <ul className="mt-4 flex flex-col gap-2 text-small text-muted-foreground">
+                      {entry.notes.map((note) => (
+                        <li key={note} className="flex gap-3">
+                          <span aria-hidden="true" className="text-border">
+                            —
+                          </span>
+                          {note}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </Reveal>
               </li>
             ))}
@@ -125,18 +125,16 @@ export function AboutPage() {
           <ul className="flex flex-col">
             {ORGANIZATIONS.map((entry) => (
               <li key={`${entry.name}-${entry.period}`}>
-                <Reveal className="grid gap-2 border-t border-border py-6 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-10">
-                  <p className="text-small text-muted-foreground">
-                    {entry.period}
-                  </p>
-                  <div className="flex flex-col gap-1">
-                    <h3 className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
+                <Reveal className="border-t border-border py-6">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                    <h3 className="font-display text-h3 leading-[1.05] tracking-[-0.03em] text-foreground">
                       {entry.name}
                     </h3>
-                    <p className="text-body text-muted-foreground">
-                      {entry.role}
+                    <p className="shrink-0 text-small text-muted-foreground sm:text-right">
+                      {entry.period}
                     </p>
                   </div>
+                  <p className="mt-2 text-body text-foreground">{entry.role}</p>
                 </Reveal>
               </li>
             ))}
