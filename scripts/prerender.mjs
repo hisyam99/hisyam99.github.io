@@ -14,7 +14,7 @@ const siteUrl = process.env.PUBLIC_SITE_URL ?? 'https://hisyam.net'
 
 const { default: handler } = await import('../dist/server/index.js')
 
-const routes = ['/']
+const routes = ['/', '/projects', '/about', '/contact', '/privacy', '/credits']
 
 // The server bundle's asset manifest can leak server-only stylesheet links (e.g. dist/server styles) into the HTML.
 // Those files are never deployed, so the links would 404 — and the extra <link> nodes also break client hydration,

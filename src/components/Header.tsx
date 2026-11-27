@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { Languages, Menu, X } from 'lucide-react'
 import { Trans, useLingui } from '@lingui/react/macro'
 
@@ -44,11 +44,11 @@ export function Header() {
             const active =
               link.to === '/' ? pathname === '/' : pathname.startsWith(link.to)
             return (
-              // Plain anchors for now: `/projects`, `/about` and `/contact` are created in Task 6, so the router's
-              // strictly-typed `<Link>` cannot point at them yet. Task 6 converts this nav to `<Link>`.
-              <a
+              // Typed router links: `/projects`, `/about` and `/contact` exist as of Task 6, so the nav navigates
+              // client-side without a full document load.
+              <Link
                 key={link.to}
-                href={link.to}
+                to={link.to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'inline-flex h-9 items-center rounded-lg px-3 text-sm transition-colors',
@@ -58,7 +58,7 @@ export function Header() {
                 )}
               >
                 {link.label}
-              </a>
+              </Link>
             )
           })}
         </nav>
@@ -96,14 +96,14 @@ export function Header() {
         <div className="border-t border-border bg-surface px-5 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Main">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.to}
-                href={link.to}
+                to={link.to}
                 onClick={() => setOpen(false)}
                 className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

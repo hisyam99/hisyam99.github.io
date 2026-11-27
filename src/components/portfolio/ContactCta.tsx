@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
 import { Mail } from 'lucide-react'
 
@@ -29,7 +30,7 @@ export function ContactCta() {
             <Mail className="size-4" aria-hidden="true" />
             {CONTACT_EMAIL}
           </Button>
-          <Button variant="outline" render={<a href="/contact" />}>
+          <Button variant="outline" render={<Link to="/contact" />}>
             <Trans>More ways to reach me</Trans>
           </Button>
         </div>

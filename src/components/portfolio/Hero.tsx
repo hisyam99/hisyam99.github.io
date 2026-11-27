@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
 
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
@@ -20,10 +21,10 @@ export function Hero() {
         />
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button render={<a href="/projects" />}>
+          <Button render={<Link to="/projects" />}>
             <Trans>View projects</Trans>
           </Button>
-          <Button variant="outline" render={<a href="/contact" />}>
+          <Button variant="outline" render={<Link to="/contact" />}>
             <Trans>Get in touch</Trans>
           </Button>
         </div>

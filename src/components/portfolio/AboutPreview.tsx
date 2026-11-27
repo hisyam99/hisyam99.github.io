@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
 
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
@@ -51,12 +52,12 @@ export function AboutPreview() {
         </dl>
 
         <p>
-          <a
-            href="/about"
+          <Link
+            to="/about"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <Trans>More about me</Trans> <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </p>
       </div>
     </section>

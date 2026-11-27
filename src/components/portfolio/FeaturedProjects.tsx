@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 
@@ -23,12 +24,12 @@ export function FeaturedProjects() {
               <Trans>A few things I have designed, built and shipped.</Trans>
             }
           />
-          <a
-            href="/projects"
+          <Link
+            to="/projects"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <Trans>All projects</Trans> <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
 
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

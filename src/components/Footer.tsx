@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
+import { Link } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { FileText, Mail } from 'lucide-react'
 
@@ -97,9 +98,9 @@ export function Footer() {
             <Trans>Explore</Trans>
           </p>
           {NAV_LINKS.map((link) => (
-            <a key={link.to} href={link.to} className={linkClass}>
+            <Link key={link.to} to={link.to} className={linkClass}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
