@@ -17,3 +17,6 @@ todos.json
 .claude/plans/
 .worktrees/
 .superpowers/
+.openchamber/
+.gemini/
+.github/hooks/
