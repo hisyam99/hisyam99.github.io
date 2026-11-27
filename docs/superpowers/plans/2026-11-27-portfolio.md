@@ -109,6 +109,7 @@ git commit -m "feat: app shell with theme, i18n and layout"
 
 **Files:**
 - Create: `src/lib/site.ts` (replace stub), `src/lib/profile.ts`, `src/lib/site.test.ts`, `src/lib/profile.test.ts`
+- Modify: `src/components/Footer.tsx` (wire `CONTACT_EMAIL` and `SOCIALS` — the shell deferred them here)
 
 **Interfaces:**
 - Produces:
@@ -133,7 +134,11 @@ Identity is fixed: `OWNER_NAME = 'Muhammad Hisyam Kamil'`, `ROLE = 'Software Eng
 Run: `bun run test && bun run typecheck`
 Expected: PASS.
 
-- [ ] **Step 5: Commit.**
+- [ ] **Step 5: Wire identity into the Footer.**
+
+Replace the shell's placeholder email with `CONTACT_EMAIL` and render `SOCIALS` as accessible links (label + icon) in `src/components/Footer.tsx`. Leave the Header nav as plain `<a>` — Task 6 converts it to `<Link>`.
+
+- [ ] **Step 6: Commit.**
 
 ```bash
 git add -A
