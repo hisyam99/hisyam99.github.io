@@ -91,8 +91,8 @@ export function ContactPage() {
     <section className="relative overflow-hidden">
       <PlotterGrid />
 
-      <div className="relative mx-auto flex min-h-[72svh] max-w-6xl items-center justify-center px-5 py-12 md:py-24">
-        <div className="mx-auto w-full max-w-md md:max-w-4xl">
+      <div className="relative mx-auto flex min-h-[72svh] max-w-6xl items-center justify-center px-5 py-12 md:min-h-[calc(100svh-4rem)] md:py-20">
+        <div className="mx-auto w-full max-w-md md:max-w-5xl">
           <article className="contact-card overflow-hidden rounded-2xl">
             <div className="relative grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
               <div
@@ -101,7 +101,7 @@ export function ContactPage() {
               />
 
               <header
-                className="hero-fade relative flex flex-col gap-5 p-5 sm:p-7 md:gap-7 md:p-10"
+                className="hero-fade relative flex flex-col gap-5 p-5 sm:p-7 md:gap-8 md:p-12"
                 style={delay(0.05)}
               >
                 <div className="flex items-center justify-end">
@@ -111,7 +111,7 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <h1 className="font-display text-h3 leading-[1.05] tracking-[-0.03em] text-foreground">
+                  <h1 className="font-display text-h2 leading-[1.05] tracking-[-0.03em] text-foreground">
                     {OWNER_NAME}
                   </h1>
                   <p className="text-body text-foreground">{ROLE}</p>
@@ -146,10 +146,10 @@ export function ContactPage() {
                         {...(link.external
                           ? { target: '_blank', rel: 'noreferrer noopener' }
                           : {})}
-                        className="contact-row flex min-h-14 items-center gap-3.5 border-t border-border px-5 py-2.5"
+                        className="contact-row flex min-h-14 items-center gap-3.5 border-t border-border px-5 py-2.5 md:min-h-[4.75rem] md:gap-4 md:px-8 md:py-3"
                       >
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-foreground">
-                          <Icon className="size-4" />
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-foreground md:size-12 md:rounded-lg">
+                          <Icon className="size-4 md:size-5" />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate text-body text-foreground">
