@@ -1,48 +1,19 @@
-# Build
-/dist
-/lib
-/lib-types
-/server
-
-# Development
 node_modules
-.env
-*.local
-
-# SSL Certificates
-certs/
-*.pem
-*.key
-*.crt
-
-# Cache
-.cache
-.mf
-.rollup.cache
-tsconfig.tsbuildinfo
-
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# Editor
-.vscode/*
-!.vscode/launch.json
-!.vscode/*.code-snippets
-
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Yarn
-.yarn/*
-!.yarn/releases
+dist
+dist-ssr
+*.local
+.env
+.env.prod
+.env.staging
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+.claude/worktrees/
+.claude/plans/
+.worktrees/
+.superpowers/

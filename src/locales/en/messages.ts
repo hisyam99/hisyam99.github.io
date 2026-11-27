@@ -1,0 +1,1 @@
+/*eslint-disable*/import type{Messages}from"@lingui/core";export const messages=JSON.parse("{\"5Yd2hM\":[\"Muhammad Hisyam Kamil — Software Engineer\"],\"NB8M0-\":[\"The personal portfolio of Muhammad Hisyam Kamil, a software engineer.\"],\"ZYaZt-\":[\"This page could not be found.\"],\"x4RuFo\":[\"Back to home\"]}")as Messages;

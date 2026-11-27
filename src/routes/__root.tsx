@@ -1,0 +1,66 @@
+import {
+  HeadContent,
+  Scripts,
+  createRootRouteWithContext,
+} from '@tanstack/react-router'
+import { I18nProvider } from '@lingui/react'
+import type { I18n } from '@lingui/core'
+import { msg } from '@lingui/core/macro'
+
+import { NotFound } from '@/components/NotFound'
+import { ThemeProvider } from '@/components/theme-provider'
+import { activateLocale, getStoredLocale } from '@/i18n'
+
+import '@fontsource/lilita-one'
+import '@fontsource-variable/plus-jakarta-sans'
+import appCss from '../styles.css?url'
+
+export const Route = createRootRouteWithContext<{
+  i18n: I18n
+}>()({
+  beforeLoad: async ({ context }) => {
+    activateLocale(context.i18n, getStoredLocale())
+  },
+  // Fallback <head> only: the fallback title and description. Canonical, Open Graph and structured data are added
+  // per page (see the route heads), not here.
+  head: ({ match }) => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      {
+        title: match.context.i18n._(
+          msg`Muhammad Hisyam Kamil — Software Engineer`,
+        ),
+      },
+      {
+        name: 'description',
+        content: match.context.i18n._(
+          msg`The personal portfolio of Muhammad Hisyam Kamil, a software engineer.`,
+        ),
+      },
+    ],
+    links: [{ rel: 'stylesheet', href: appCss }],
+  }),
+  notFoundComponent: NotFound,
+  shellComponent: RootDocument,
+})
+
+function RootDocument({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { i18n } = Route.useRouteContext()
+
+  return (
+    <I18nProvider i18n={i18n}>
+      <html lang={i18n.locale || 'en'} suppressHydrationWarning>
+        <head>
+          <HeadContent />
+        </head>
+        <body className="font-sans antialiased">
+          <ThemeProvider defaultTheme="system" storageKey="theme">
+            {children}
+          </ThemeProvider>
+          <Scripts />
+        </body>
+      </html>
+    </I18nProvider>
+  )
+}
