@@ -24,30 +24,19 @@ export const Route = createFileRoute('/_public/about')({
 })
 
 /**
- * The full about: the CV summary, an authored story, then experience, education, organizations, publications and
- * skills from the content model. `ExperienceSection` and `StackSection` are reused from the home page rather than
- * re-rendered, so the model has one presentation. Owner copy from `profile.ts` renders as English data; only the
- * section chrome is translated.
+ * The full about: the name and role, then the CV summary as the Story, then experience, education, organizations,
+ * publications and skills from the content model. `ExperienceSection` and `StackSection` are reused from the home
+ * page rather than re-rendered, so the model has one presentation. Owner copy from `profile.ts` renders as English
+ * data; only the section chrome is translated.
  */
 export function AboutPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-frame">
         <PlotterGrid />
-        <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:py-24">
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-5 px-5 py-16 md:py-24">
           <SectionOpener as="h1" title={OWNER_NAME} />
-
-          <div className="flex flex-col gap-5">
-            <p className="text-small text-muted-foreground">{ROLE}</p>
-            {ABOUT.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="max-w-[62ch] text-body leading-relaxed text-muted-foreground"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <p className="text-small text-muted-foreground">{ROLE}</p>
         </div>
       </section>
 
@@ -56,22 +45,14 @@ export function AboutPage() {
           <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
             <Trans>Story</Trans>
           </h2>
-          <p className="max-w-[62ch] text-body leading-relaxed text-muted-foreground">
-            <Trans>
-              I like the whole path of a product: shaping the interface,
-              modelling the data and getting it to production. Most of my work
-              is TypeScript and Go, and I care as much about how it feels to use
-              as about how it holds up under real traffic.
-            </Trans>
-          </p>
-          <p className="max-w-[62ch] text-body leading-relaxed text-muted-foreground">
-            <Trans>
-              I write for the people who come after me — accessible markup,
-              internationalisation and a fast first paint are part of the
-              definition of done, not a later clean-up. Building and running my
-              own products keeps that feedback loop honest.
-            </Trans>
-          </p>
+          {ABOUT.map((paragraph) => (
+            <p
+              key={paragraph}
+              className="max-w-[62ch] text-body leading-relaxed text-muted-foreground"
+            >
+              {paragraph}
+            </p>
+          ))}
         </div>
       </section>
 

@@ -7,9 +7,10 @@ import { EXPERIENCE } from '@/lib/profile'
 
 /**
  * The experience timeline as a numbered sequence — numbers are legitimate here because the entries are a real
- * chronological order, not decoration. The index is a display figure in its own margin; the period and place are
- * plain small text rather than mono labels. `limit` lets the home page open with the most recent roles while the
- * about page tells the whole story.
+ * chronological order, not decoration. The index is a display figure in its own margin; the period rides the org
+ * line as right-aligned meta (stacking under the org on narrow screens) and the role/place stay plain small text
+ * rather than mono labels. `limit` lets the home page open with the most recent roles while the about page tells
+ * the whole story.
  */
 export function ExperienceSection({ limit }: Readonly<{ limit?: number }>) {
   const entries = limit ? EXPERIENCE.slice(0, limit) : EXPERIENCE
@@ -32,19 +33,19 @@ export function ExperienceSection({ limit }: Readonly<{ limit?: number }>) {
               className="border-t border-border"
             >
               <Reveal className="grid gap-4 py-9 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-8">
-                <div className="flex items-baseline gap-4 md:flex-col md:gap-2">
-                  <span className="font-display text-h2 leading-none tabular-nums text-muted-foreground">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-small text-muted-foreground">
-                    {entry.period}
-                  </span>
-                </div>
+                <span className="font-display text-h2 leading-none tabular-nums text-muted-foreground">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
 
                 <div className="flex flex-col gap-3">
-                  <h3 className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
-                    {entry.org}
-                  </h3>
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                    <h3 className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
+                      {entry.org}
+                    </h3>
+                    <p className="shrink-0 text-small whitespace-nowrap text-muted-foreground">
+                      {entry.period}
+                    </p>
+                  </div>
                   <p className="text-small text-muted-foreground">
                     {entry.role} · {entry.place}
                   </p>
