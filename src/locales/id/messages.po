@@ -296,8 +296,12 @@ msgid "The site itself collects nothing. Like any website, the hosts that serve 
 msgstr "Situs ini sendiri tidak mengumpulkan apa pun. Seperti situs web lain, host yang melayaninya mungkin menyimpan log permintaan standar — seperti alamat IP dan user agent browser Anda — untuk keamanan dan operasional. Log tersebut ditulis oleh penyedia hosting, bukan oleh situs ini, dan tidak digunakan untuk mengidentifikasi atau memprofilkan Anda."
 
 #: src/routes/_public/about.tsx:20
-msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
-msgstr "Kisah, pengalaman, pendidikan, publikasi, dan keahlian Muhammad Hisyam Kamil — bagaimana ia membawa produk dari repositori kosong sampai produksi."
+msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
+msgstr "Kisah, pengalaman, pendidikan, publikasi, dan keahlian Muhammad Hisyam Kamil — seorang software engineer di web, mobile, iOS, dan AI."
+
+#: src/routes/_public/about.tsx:20
+#~ msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
+#~ msgstr "Kisah, pengalaman, pendidikan, publikasi, dan keahlian Muhammad Hisyam Kamil — bagaimana ia membawa produk dari repositori kosong sampai produksi."
 
 #: src/components/portfolio/StackSection.tsx:42
 msgid "The tools I reach for across the stack, from the interface down to the data."

@@ -17,7 +17,7 @@ export const Route = createFileRoute('/_public/about')({
       path: '/about',
       title: match.context.i18n._(msg`About — Muhammad Hisyam Kamil`),
       description: match.context.i18n._(
-        msg`The story, experience, education, publications and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production.`,
+        msg`The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI.`,
       ),
     }),
   component: AboutPage,
