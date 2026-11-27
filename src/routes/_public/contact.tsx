@@ -92,16 +92,16 @@ export function ContactPage() {
       <PlotterGrid />
 
       <div className="relative mx-auto flex min-h-[72svh] max-w-6xl items-center justify-center px-5 py-12 md:py-24">
-        <div className="mx-auto w-full max-w-md">
+        <div className="mx-auto w-full max-w-md md:max-w-4xl">
           <article className="contact-card overflow-hidden rounded-2xl">
-            <div className="relative flex flex-col gap-6 p-5 sm:p-7">
+            <div className="relative grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
               <div
                 aria-hidden="true"
                 className="contact-glow pointer-events-none absolute inset-x-0 top-0 h-44"
               />
 
               <header
-                className="hero-fade relative flex flex-col gap-5"
+                className="hero-fade relative flex flex-col gap-5 p-5 sm:p-7 md:gap-7 md:p-10"
                 style={delay(0.05)}
               >
                 <div className="flex items-center justify-end">
@@ -119,65 +119,65 @@ export function ContactPage() {
                     {LOCATION}
                   </p>
                 </div>
+
+                {/* The one action the card exists for: add the owner to the phone's contacts in a single tap. */}
+                <a
+                  href={VCARD_URL}
+                  download="hisyam-kamil.vcf"
+                  className="hero-fade relative inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-lg bg-primary text-base font-medium text-primary-foreground transition-colors outline-none select-none hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50 md:mt-auto"
+                  style={delay(0.14)}
+                >
+                  <Download className="size-4" aria-hidden="true" />
+                  <Trans>Save to contacts</Trans>
+                </a>
               </header>
 
-              {/* The one action the card exists for: add the owner to the phone's contacts in a single tap. */}
-              <a
-                href={VCARD_URL}
-                download="hisyam-kamil.vcf"
-                className="hero-fade relative inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-lg bg-primary text-base font-medium text-primary-foreground transition-colors outline-none select-none hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50"
-                style={delay(0.14)}
-              >
-                <Download className="size-4" aria-hidden="true" />
-                <Trans>Save to contacts</Trans>
-              </a>
-            </div>
-
-            <ul className="flex flex-col">
-              {links.map((link, index) => {
-                const Icon = SOCIAL_ICONS[link.icon]
-                return (
-                  <li
-                    key={link.key}
-                    className="hero-fade"
-                    style={delay(0.2 + index * 0.05)}
-                  >
-                    <a
-                      href={link.href}
-                      {...(link.external
-                        ? { target: '_blank', rel: 'noreferrer noopener' }
-                        : {})}
-                      className="contact-row flex min-h-14 items-center gap-3.5 border-t border-border px-5 py-2.5"
+              <ul className="flex flex-col md:border-l md:border-border">
+                {links.map((link, index) => {
+                  const Icon = SOCIAL_ICONS[link.icon]
+                  return (
+                    <li
+                      key={link.key}
+                      className="hero-fade"
+                      style={delay(0.2 + index * 0.05)}
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-foreground">
-                        <Icon className="size-4" />
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate text-body text-foreground">
-                          {link.label}
+                      <a
+                        href={link.href}
+                        {...(link.external
+                          ? { target: '_blank', rel: 'noreferrer noopener' }
+                          : {})}
+                        className="contact-row flex min-h-14 items-center gap-3.5 border-t border-border px-5 py-2.5"
+                      >
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-foreground">
+                          <Icon className="size-4" />
                         </span>
-                        {link.value ? (
-                          <span className="truncate font-mono text-[0.7rem] text-muted-foreground">
-                            {link.value}
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate text-body text-foreground">
+                            {link.label}
                           </span>
-                        ) : null}
-                      </span>
-                      {link.external ? (
-                        <ArrowUpRight
-                          className="size-4 shrink-0 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <ChevronRight
-                          className="size-4 shrink-0 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
+                          {link.value ? (
+                            <span className="truncate font-mono text-[0.7rem] text-muted-foreground">
+                              {link.value}
+                            </span>
+                          ) : null}
+                        </span>
+                        {link.external ? (
+                          <ArrowUpRight
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <ChevronRight
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
           </article>
         </div>
       </div>
