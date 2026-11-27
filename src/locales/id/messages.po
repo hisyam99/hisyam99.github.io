@@ -8,7 +8,7 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/components/portfolio/WorkSection.tsx:286
+#: src/components/portfolio/WorkSection.tsx:288
 msgid "A few things I have designed, built and shipped."
 msgstr "Beberapa hal yang saya rancang, bangun, dan luncurkan."
 
@@ -20,7 +20,7 @@ msgstr "Tentang"
 msgid "About — Muhammad Hisyam Kamil"
 msgstr "Tentang — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/WorkSection.tsx:293
+#: src/components/portfolio/WorkSection.tsx:295
 msgid "All projects"
 msgstr "Semua proyek"
 
@@ -57,7 +57,7 @@ msgstr "Kontak — Muhammad Hisyam Kamil"
 msgid "Contact Muhammad Hisyam Kamil by email or phone, or find him on GitHub, LinkedIn and WakaTime. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Hubungi Muhammad Hisyam Kamil lewat email atau telepon, atau temukan dia di GitHub, LinkedIn, dan WakaTime. Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
 
-#: src/components/Footer.tsx:164
+#: src/components/Footer.tsx:167
 #: src/routes/_public/credits.tsx:123
 msgid "Credits"
 msgstr "Kredit"
@@ -65,10 +65,6 @@ msgstr "Kredit"
 #: src/routes/_public/credits.tsx:15
 msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Kredit — Muhammad Hisyam Kamil"
-
-#: src/components/portfolio/Hero.tsx:79
-#~ msgid "Designs that ship."
-#~ msgstr "Desain yang benar-benar dirilis."
 
 #: src/components/Footer.tsx:122
 #: src/components/portfolio/Hero.tsx:109
@@ -82,7 +78,7 @@ msgstr "Di tempat lain"
 msgid "Email"
 msgstr "Email"
 
-#: src/routes/_public/privacy.tsx:90
+#: src/routes/_public/privacy.tsx:89
 msgid "Email and external links"
 msgstr "Email dan tautan eksternal"
 
@@ -127,16 +123,11 @@ msgstr "Cara saya bekerja"
 msgid "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 msgstr "Bagaimana portofolio statis ini menangani data Anda: tanpa akun, tanpa analitik, dan tanpa pelacakan, dan hanya preferensi yang diingat oleh browser Anda sendiri."
 
-#: src/routes/_public/privacy.tsx:93
+#: src/routes/_public/privacy.tsx:92
 msgid "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 msgstr "Jika Anda mengirim email kepada saya, pesan dan alamat Anda ditangani oleh penyedia email agar saya bisa membalas. Tautan ke GitHub, LinkedIn, dan situs lain membawa Anda ke layanan dengan kebijakan privasi masing-masing, yang tidak saya kendalikan."
 
-#: src/components/contrast-toggle.tsx:47
-#: src/components/contrast-toggle.tsx:48
-msgid "Increase contrast"
-msgstr "Tingkatkan kontras"
-
-#: src/routes/_public/privacy.tsx:109
+#: src/routes/_public/privacy.tsx:108
 msgid "Last updated November 2026."
 msgstr "Terakhir diperbarui November 2026."
 
@@ -158,8 +149,8 @@ msgstr "Mari membangun sesuatu."
 msgid "Live"
 msgstr "Live"
 
-#: src/components/Header.tsx:49
-#: src/components/Header.tsx:98
+#: src/components/Header.tsx:55
+#: src/components/Header.tsx:135
 msgid "Main"
 msgstr "Utama"
 
@@ -171,7 +162,7 @@ msgstr "Selengkapnya tentang saya"
 msgid "More work"
 msgstr "Karya lainnya"
 
-#: src/routes/__root.tsx:33
+#: src/routes/__root.tsx:32
 #: src/routes/_public/index.tsx:19
 msgid "Muhammad Hisyam Kamil — Software Engineer"
 msgstr "Muhammad Hisyam Kamil — Software Engineer"
@@ -208,7 +199,7 @@ msgstr "Organisasi"
 msgid "Phone"
 msgstr "Telepon"
 
-#: src/components/Footer.tsx:161
+#: src/components/Footer.tsx:162
 #: src/routes/_public/privacy.tsx:32
 msgid "Privacy"
 msgstr "Privasi"
@@ -246,7 +237,7 @@ msgstr "Pustaka runtime"
 msgid "See the work"
 msgstr "Lihat karya"
 
-#: src/components/portfolio/WorkSection.tsx:284
+#: src/components/portfolio/WorkSection.tsx:286
 msgid "Selected work"
 msgstr "Karya pilihan"
 
@@ -267,7 +258,7 @@ msgid "Story"
 msgstr "Kisah"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:127
+#: src/components/Header.tsx:164
 msgid "Switch language to {0}"
 msgstr "Ganti bahasa ke {0}"
 
@@ -285,18 +276,10 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "Font, lambang ikon, pustaka, dan alat build yang dipakai portofolio ini, serta lisensi open-source masing-masing komponennya."
 
 #: src/routes/_public/credits.tsx:138
-#~ msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-#~ msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
-
-#: src/routes/_public/credits.tsx:138
 msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
 msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, panel admin I-Lab, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
 
-#: src/routes/_public/credits.tsx:138
-#~ msgid "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-#~ msgstr "Gambar yang ditampilkan adalah potret pemilik dan tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; segala hal lain yang dipakai situs ini tercantum di bawah."
-
-#: src/routes/__root.tsx:39
+#: src/routes/__root.tsx:38
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 msgstr "Portofolio pribadi Muhammad Hisyam Kamil, seorang software engineer."
 
@@ -311,10 +294,6 @@ msgstr "Situs ini sendiri tidak mengumpulkan apa pun. Seperti situs web lain, ho
 #: src/routes/_public/about.tsx:20
 msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
 msgstr "Kisah, pengalaman, pendidikan, publikasi, dan keahlian Muhammad Hisyam Kamil — seorang software engineer di web, mobile, iOS, dan AI."
-
-#: src/routes/_public/about.tsx:20
-#~ msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
-#~ msgstr "Kisah, pengalaman, pendidikan, publikasi, dan keahlian Muhammad Hisyam Kamil — bagaimana ia membawa produk dari repositori kosong sampai produksi."
 
 #: src/components/portfolio/StackSection.tsx:42
 msgid "The tools I reach for across the stack, from the interface down to the data."
@@ -348,7 +327,7 @@ msgstr "Di mana saya membangun, meluncurkan, dan mengoperasikan perangkat lunak.
 msgid "Where I studied"
 msgstr "Di mana saya menempuh pendidikan"
 
-#: src/components/portfolio/WorkSection.tsx:283
+#: src/components/portfolio/WorkSection.tsx:285
 msgid "work"
 msgstr "karya"
 
@@ -357,5 +336,5 @@ msgid "Work"
 msgstr "Karya"
 
 #: src/routes/_public/privacy.tsx:77
-msgid "Your choices are remembered on your own device: the light/dark theme and the high-contrast setting in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
-msgstr "Pilihan Anda diingat di perangkat Anda sendiri: tema terang/gelap dan pengaturan kontras tinggi di local storage browser, serta bahasa yang Anda pilih dalam cookie kecil. Semuanya hanya ada agar situs tampil seperti saat Anda tinggalkan, hanya dibaca kembali oleh situs ini, dan tidak pernah digunakan untuk mengidentifikasi Anda. Menghapus data browser akan menghilangkannya."
+msgid "Your choices are remembered on your own device: the light/dark theme in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
+msgstr "Pilihan Anda diingat di perangkat Anda sendiri: tema terang/gelap di local storage browser, dan bahasa yang Anda pilih dalam cookie kecil. Semuanya hanya ada agar situs tampil seperti saat Anda tinggalkan, hanya dibaca kembali oleh situs ini, dan tidak pernah digunakan untuk mengidentifikasi Anda. Menghapus data browser akan menghilangkannya."

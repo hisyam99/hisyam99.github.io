@@ -76,11 +76,10 @@ export function PrivacyPage() {
             <p className="text-body leading-relaxed text-muted-foreground">
               <Trans>
                 Your choices are remembered on your own device: the light/dark
-                theme and the high-contrast setting in the browser's local
-                storage, and the language you pick in a small cookie. They exist
-                only so the site looks the way you left it, are read back only
-                by this site, and are never used to identify you. Clearing your
-                browser data removes them.
+                theme in the browser's local storage, and the language you pick
+                in a small cookie. They exist only so the site looks the way you
+                left it, are read back only by this site, and are never used to
+                identify you. Clearing your browser data removes them.
               </Trans>
             </p>
           </div>

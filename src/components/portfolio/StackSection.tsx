@@ -27,7 +27,7 @@ function MarqueeGroup() {
 
 /**
  * The toolbox: a small opener, the inverted scrolling band of tool names — run full-bleed so it reads as a real
- * contrast beat against the paper — then the groups as plain text. The band is decorative (its contents are already
+ * tonal beat against the paper — then the groups as plain text. The band is decorative (its contents are already
  * stated in the grouped list below), so it is hidden from assistive tech and the duplicated half that makes the loop
  * seamless is not read twice.
  */

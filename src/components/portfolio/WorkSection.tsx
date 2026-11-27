@@ -98,25 +98,27 @@ function ImageRow({
     <Reveal className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
       <figure
         className={cn(
-          'reg-marks border border-frame bg-card md:col-span-7',
+          'work-figure reg-marks border border-frame bg-card md:col-span-7',
           flip && 'md:order-2 md:col-start-6',
         )}
       >
         <span className="reg-marks-inner">
-          <img
-            src={project.image}
-            srcSet={
-              project.imageSmall
-                ? `${project.imageSmall} 800w, ${project.image} 1600w`
-                : undefined
-            }
-            sizes="(min-width: 768px) 56vw, 92vw"
-            width={width}
-            height={height}
-            alt={project.imageAlt ?? project.name}
-            loading="lazy"
-            className="block h-auto w-full"
-          />
+          <span className="work-media">
+            <img
+              src={project.image}
+              srcSet={
+                project.imageSmall
+                  ? `${project.imageSmall} 800w, ${project.image} 1600w`
+                  : undefined
+              }
+              sizes="(min-width: 768px) 56vw, 92vw"
+              width={width}
+              height={height}
+              alt={project.imageAlt ?? project.name}
+              loading="lazy"
+              className="work-media__img"
+            />
+          </span>
         </span>
       </figure>
 

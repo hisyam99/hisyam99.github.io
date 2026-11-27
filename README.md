@@ -37,13 +37,13 @@ bun run build:static     # build + prerender every route into dist/client
 
 ## Design language
 
-Editorial **neutral monochrome** (the recorded pick in `docs/superpowers/plans/2026-11-27-look-choice.md`):
-near-white paper in light, near-black ink in dark, crisp borders and almost no colour. Typography is the star —
-**Space Grotesk** for headings (`--font-display`) and **Plus Jakarta Sans** for body text (`--font-sans`).
+Ink & Plotter — true-neutral monochrome, ink on cold off-white paper, one coarse
+plotter/graph-paper grid, registration crop marks and big confident display type. **Bricolage Grotesque**
+for headings (`--font-display`), **Hanken Grotesk** for body (`--font-sans`) and **JetBrains Mono** for
+technical annotations (`--font-mono`).
 
-Every colour, font, radius and border lives in `src/styles.css`; no component holds a raw colour. Emphasis
-lines use `border-frame`, the rest `border-border`. A third appearance, **Increase Contrast**, is wired to the
-header's contrast button and lands before first paint.
+Every colour, font, radius, blur and shadow lives in `src/styles.css`; no component holds a raw colour.
+Emphasis lines use `border-frame`, the rest `border-border`.
 
 ## Bilingual
 

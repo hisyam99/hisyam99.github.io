@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/portfolio/WorkSection.tsx:286
+#: src/components/portfolio/WorkSection.tsx:288
 msgid "A few things I have designed, built and shipped."
 msgstr "A few things I have designed, built and shipped."
 
@@ -19,7 +19,7 @@ msgstr "About"
 msgid "About — Muhammad Hisyam Kamil"
 msgstr "About — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/WorkSection.tsx:293
+#: src/components/portfolio/WorkSection.tsx:295
 msgid "All projects"
 msgstr "All projects"
 
@@ -56,7 +56,7 @@ msgstr "Contact — Muhammad Hisyam Kamil"
 msgid "Contact Muhammad Hisyam Kamil by email or phone, or find him on GitHub, LinkedIn and WakaTime. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Contact Muhammad Hisyam Kamil by email or phone, or find him on GitHub, LinkedIn and WakaTime. Open to full-stack product work, collaborations and interesting problems."
 
-#: src/components/Footer.tsx:164
+#: src/components/Footer.tsx:167
 #: src/routes/_public/credits.tsx:123
 msgid "Credits"
 msgstr "Credits"
@@ -64,10 +64,6 @@ msgstr "Credits"
 #: src/routes/_public/credits.tsx:15
 msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Credits — Muhammad Hisyam Kamil"
-
-#: src/components/portfolio/Hero.tsx:79
-#~ msgid "Designs that ship."
-#~ msgstr "Designs that ship."
 
 #: src/components/Footer.tsx:122
 #: src/components/portfolio/Hero.tsx:109
@@ -81,7 +77,7 @@ msgstr "Elsewhere"
 msgid "Email"
 msgstr "Email"
 
-#: src/routes/_public/privacy.tsx:90
+#: src/routes/_public/privacy.tsx:89
 msgid "Email and external links"
 msgstr "Email and external links"
 
@@ -126,16 +122,11 @@ msgstr "How I work"
 msgid "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 msgstr "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 
-#: src/routes/_public/privacy.tsx:93
+#: src/routes/_public/privacy.tsx:92
 msgid "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 msgstr "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 
-#: src/components/contrast-toggle.tsx:47
-#: src/components/contrast-toggle.tsx:48
-msgid "Increase contrast"
-msgstr "Increase contrast"
-
-#: src/routes/_public/privacy.tsx:109
+#: src/routes/_public/privacy.tsx:108
 msgid "Last updated November 2026."
 msgstr "Last updated November 2026."
 
@@ -157,8 +148,8 @@ msgstr "Let's build something."
 msgid "Live"
 msgstr "Live"
 
-#: src/components/Header.tsx:49
-#: src/components/Header.tsx:98
+#: src/components/Header.tsx:55
+#: src/components/Header.tsx:135
 msgid "Main"
 msgstr "Main"
 
@@ -170,7 +161,7 @@ msgstr "More about me"
 msgid "More work"
 msgstr "More work"
 
-#: src/routes/__root.tsx:33
+#: src/routes/__root.tsx:32
 #: src/routes/_public/index.tsx:19
 msgid "Muhammad Hisyam Kamil — Software Engineer"
 msgstr "Muhammad Hisyam Kamil — Software Engineer"
@@ -207,7 +198,7 @@ msgstr "Organizations"
 msgid "Phone"
 msgstr "Phone"
 
-#: src/components/Footer.tsx:161
+#: src/components/Footer.tsx:162
 #: src/routes/_public/privacy.tsx:32
 msgid "Privacy"
 msgstr "Privacy"
@@ -245,7 +236,7 @@ msgstr "Runtime libraries"
 msgid "See the work"
 msgstr "See the work"
 
-#: src/components/portfolio/WorkSection.tsx:284
+#: src/components/portfolio/WorkSection.tsx:286
 msgid "Selected work"
 msgstr "Selected work"
 
@@ -266,7 +257,7 @@ msgid "Story"
 msgstr "Story"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:127
+#: src/components/Header.tsx:164
 msgid "Switch language to {0}"
 msgstr "Switch language to {0}"
 
@@ -284,18 +275,10 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."
 
 #: src/routes/_public/credits.tsx:138
-#~ msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-#~ msgstr "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-
-#: src/routes/_public/credits.tsx:138
 msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
 msgstr "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
 
-#: src/routes/_public/credits.tsx:138
-#~ msgid "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-#~ msgstr "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-
-#: src/routes/__root.tsx:39
+#: src/routes/__root.tsx:38
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 msgstr "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 
@@ -310,10 +293,6 @@ msgstr "The site itself collects nothing. Like any website, the hosts that serve
 #: src/routes/_public/about.tsx:20
 msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
 msgstr "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
-
-#: src/routes/_public/about.tsx:20
-#~ msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
-#~ msgstr "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
 
 #: src/components/portfolio/StackSection.tsx:42
 msgid "The tools I reach for across the stack, from the interface down to the data."
@@ -347,7 +326,7 @@ msgstr "Where I have built, shipped and operated software."
 msgid "Where I studied"
 msgstr "Where I studied"
 
-#: src/components/portfolio/WorkSection.tsx:283
+#: src/components/portfolio/WorkSection.tsx:285
 msgid "work"
 msgstr "work"
 
@@ -356,5 +335,5 @@ msgid "Work"
 msgstr "Work"
 
 #: src/routes/_public/privacy.tsx:77
-msgid "Your choices are remembered on your own device: the light/dark theme and the high-contrast setting in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
-msgstr "Your choices are remembered on your own device: the light/dark theme and the high-contrast setting in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
+msgid "Your choices are remembered on your own device: the light/dark theme in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
+msgstr "Your choices are remembered on your own device: the light/dark theme in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."

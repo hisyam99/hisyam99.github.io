@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import {
   FolderKanban,
@@ -9,7 +10,6 @@ import {
 } from 'lucide-react'
 import { useLingui } from '@lingui/react/macro'
 
-import { ContrastToggle } from '@/components/contrast-toggle'
 import { Logo } from '@/components/Logo'
 import { ModeToggle } from '@/components/mode-toggle'
 import { Button } from '@/components/ui/button'
@@ -36,30 +36,41 @@ function isActive(pathname: string, to: string) {
 }
 
 /**
- * The bottom dock, shown under `md` only: a fixed paper card on ink hairlines with the four destinations and a theme
- * button, each a 44px-plus target and padded clear of the home indicator. It is a sibling of `<header>` rather than
+ * The bottom dock, shown under `md` only: a fixed glass card on a hairline border with the four destinations and a
+ * theme button, each a 44px-plus target and padded clear of the home indicator. A soft indicator slides between the
+ * destinations (`transform` only) so the active page is legible at a glance. It is a sibling of `<header>` rather than
  * inside it, so the page has one banner landmark.
  */
 function Dock() {
   const { pathname } = useLocation()
   const { t } = useLingui()
+  // The indicator is a fifth equal column, so its index is the destination's position among the four nav items.
+  const activeIndex = Math.max(
+    0,
+    PRIMARY_NAV.findIndex((link) => isActive(pathname, link.to)),
+  )
 
   return (
     <nav
       aria-label={t`Main`}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="dock fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="mx-auto flex max-w-6xl items-stretch justify-around px-1">
+      <ul className="relative mx-auto flex max-w-6xl items-stretch">
+        <span
+          aria-hidden="true"
+          className="dock__indicator"
+          style={{ transform: `translateX(${activeIndex * 100}%)` }}
+        />
         {PRIMARY_NAV.map((link) => {
           const Icon = DOCK_ICONS[link.to] ?? House
           const active = isActive(pathname, link.to)
           return (
-            <li key={link.to} className="flex-1">
+            <li key={link.to} className="relative flex-1">
               <Link
                 to={link.to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-xs',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-xs transition-colors duration-300',
                   active ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >
@@ -69,7 +80,7 @@ function Dock() {
             </li>
           )
         })}
-        <li className="flex flex-1 items-stretch justify-center">
+        <li className="relative flex flex-1 items-stretch justify-center">
           <ModeToggle className="h-auto min-h-14 w-full rounded-none" />
         </li>
       </ul>
@@ -77,10 +88,33 @@ function Dock() {
   )
 }
 
-/** The top bar: wordmark, the primary nav (Work / About / Contact) and the language, contrast and theme controls. */
+/** The top bar: wordmark, the primary nav (Work / About / Contact) and the language and theme controls. */
 export function Header() {
   const { pathname } = useLocation()
   const { i18n, t } = useLingui()
+  // Past the first few pixels the bar becomes glass: more translucent, elevated and a touch shorter. One passive
+  // listener, rAF-throttled, toggles the `data-scrolled` state the stylesheet keys off.
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    let ticking = false
+    const update = () => {
+      ticking = false
+      setScrolled(window.scrollY > 8)
+    }
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(update)
+      } else {
+        update()
+      }
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const currentLocale = (i18n.locale || DEFAULT_LOCALE) as Locale
   const other = getOppositeLocale(currentLocale)
@@ -89,8 +123,11 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <header
+        data-scrolled={scrolled ? 'true' : undefined}
+        className="site-header fixed inset-x-0 top-0 z-40 border-b border-border"
+      >
+        <div className="site-header__bar mx-auto flex max-w-6xl items-center justify-between gap-4 px-5">
           <Logo to="/" />
 
           <nav
@@ -105,13 +142,13 @@ export function Header() {
                   to={link.to}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'inline-flex h-9 items-center rounded-md px-3 text-small',
+                    'inline-flex h-9 items-center rounded-md px-3 text-small transition-colors duration-300',
                     active
                       ? 'text-foreground'
                       : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {link.label}
+                  <span className="link-underline">{link.label}</span>
                 </Link>
               )
             })}
@@ -131,7 +168,6 @@ export function Header() {
                 {LOCALE_LABELS[other]}
               </span>
             </Button>
-            <ContrastToggle />
             <ModeToggle className="hidden md:inline-flex" />
           </div>
         </div>

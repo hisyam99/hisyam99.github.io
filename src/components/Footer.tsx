@@ -112,7 +112,7 @@ export function Footer() {
             </p>
             {PRIMARY_NAV.map((link) => (
               <Link key={link.to} to={link.to} className={linkClass}>
-                {link.label}
+                <span className="link-underline">{link.label}</span>
               </Link>
             ))}
           </nav>
@@ -158,10 +158,14 @@ export function Footer() {
         {/* Privacy and Credits are prerendered and in the sitemap but reachable from no other nav; surface them here. */}
         <nav className="flex gap-4" aria-label={t`Legal`}>
           <Link to="/privacy" className={linkClass}>
-            <Trans>Privacy</Trans>
+            <span className="link-underline">
+              <Trans>Privacy</Trans>
+            </span>
           </Link>
           <Link to="/credits" className={linkClass}>
-            <Trans>Credits</Trans>
+            <span className="link-underline">
+              <Trans>Credits</Trans>
+            </span>
           </Link>
         </nav>
       </div>

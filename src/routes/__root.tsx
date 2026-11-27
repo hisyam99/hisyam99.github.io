@@ -9,7 +9,6 @@ import { msg } from '@lingui/core/macro'
 
 import { NotFound } from '@/components/NotFound'
 import { ThemeProvider } from '@/components/theme-provider'
-import { getContrastScript } from '@/components/contrast-toggle'
 import { DEFAULT_LOCALE } from '@/lib/locale-constants'
 
 import '@fontsource-variable/bricolage-grotesque'
@@ -62,11 +61,6 @@ function RootDocument({ children }: Readonly<{ children: React.ReactNode }>) {
       <html lang={DEFAULT_LOCALE} suppressHydrationWarning>
         <head>
           <HeadContent />
-          {/* The high-contrast appearance has to land before first paint, like the theme does. */}
-          <script
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: getContrastScript() }}
-          />
         </head>
         <body className="font-sans antialiased">
           <ThemeProvider defaultTheme="system" storageKey="theme">

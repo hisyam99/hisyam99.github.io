@@ -47,6 +47,27 @@
   --ring: oklch(0.17 0 0);
   /* Emphasis ink for the crisp plotter framing (`border-frame`), distinct from the subtle `--border`. */
   --frame: oklch(0.17 0 0);
+
+  /*
+    Motion: one exponential ease-out family, no bounce or elastic. Durations stay inside the 180–700ms band; only
+    `transform`, `opacity` and `filter` ever animate. Every rule that uses these is doubled by a
+    `prefers-reduced-motion` alternative, so the tokens are inert there.
+  */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 400ms;
+  --dur-slow: 700ms;
+
+  /*
+    Glass and elevation. Blur is an ingredient, not a surface treatment: only the header, the dock and the reveal
+    transitions use it. Shadows are monochrome black alpha, so they read the same on paper and on ink.
+  */
+  --blur-glass: 1.1rem;
+  --blur-reveal: 8px;
+  --shadow-elevated:
+    0 1px 0 oklch(0 0 0 / 0.04), 0 18px 40px -26px oklch(0 0 0 / 0.4);
+  --shadow-lift: 0 32px 64px -30px oklch(0 0 0 / 0.4);
 }
 
 .dark {
@@ -146,6 +167,10 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-optical-sizing: auto;
+  }
+  /* In-page anchors (`#contact`) glide; the reduced-motion block neutralises it back to a jump. */
+  html {
+    scroll-behavior: smooth;
   }
   /*
     Display type is committed, not timid: the grotesque runs at 700 everywhere it is used as a heading (and on the
@@ -316,6 +341,121 @@
     display: flex;
     align-items: center;
   }
+
+  /*
+    The sticky header as glass: a translucent paper wash over the page, a hairline border and a real backdrop blur.
+    Once the page is scrolled (`data-scrolled='true'`, toggled by the Header's listener) it deepens the wash, lifts a
+    soft shadow and shortens the bar. Only compositor-friendly properties transition; nothing animates layout.
+  */
+  .site-header {
+    background-color: color-mix(in oklab, var(--background) 86%, transparent);
+    -webkit-backdrop-filter: blur(0.55rem);
+    backdrop-filter: blur(0.55rem);
+    transition:
+      background-color var(--dur-mid) var(--ease-out-expo),
+      border-color var(--dur-mid) var(--ease-out-expo),
+      box-shadow var(--dur-mid) var(--ease-out-expo),
+      -webkit-backdrop-filter var(--dur-mid) var(--ease-out-expo),
+      backdrop-filter var(--dur-mid) var(--ease-out-expo);
+  }
+  .site-header__bar {
+    height: 4rem;
+    transition: height var(--dur-mid) var(--ease-out-expo);
+  }
+  .site-header[data-scrolled='true'] {
+    background-color: color-mix(in oklab, var(--background) 68%, transparent);
+    border-bottom-color: color-mix(in oklab, var(--border) 60%, transparent);
+    box-shadow: var(--shadow-elevated);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+  }
+  .site-header[data-scrolled='true'] .site-header__bar {
+    height: 3.5rem;
+  }
+  @media (width < 48rem) {
+    /* The dock owns the bottom edge on phones; the top bar stays compact and does not change height. */
+    .site-header__bar,
+    .site-header[data-scrolled='true'] .site-header__bar {
+      height: 3.5rem;
+    }
+  }
+
+  /*
+    The mobile bottom dock as glass: the header's translucent wash and hairline, upside down. A single indicator
+    slides between the five equal columns with a `transform` transition (the fifth is the theme button).
+  */
+  .dock {
+    border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    background-color: color-mix(in oklab, var(--card) 78%, transparent);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+  }
+  .dock__indicator {
+    position: absolute;
+    inset-block: 0.4rem;
+    left: 0;
+    width: 20%;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+    pointer-events: none;
+    transition: transform var(--dur-mid) var(--ease-out-expo);
+  }
+
+  /*
+    A text link that grows its underline on hover: an absolutely positioned hairline scaled from the left, so it never
+    reflows the line and never shifts the surrounding text.
+  */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.16em;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-mid) var(--ease-out-expo);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /*
+    Work imagery: the framed screenshot lifts a soft shadow on hover and the image scales ~2% inside a clipped media
+    box (never the frame, so the registration marks stay crisp). The scroll parallax is a scroll-driven animation,
+    bounded to a few pixels and confined to `no-preference` + a real pointer.
+  */
+  .work-figure {
+    transition: box-shadow var(--dur-slow) var(--ease-out-expo);
+  }
+  .work-media {
+    display: block;
+    overflow: hidden;
+  }
+  .work-media__img {
+    display: block;
+    height: auto;
+    width: 100%;
+    transform: scale(var(--img-scale, 1));
+    transition:
+      transform var(--dur-slow) var(--ease-out-expo),
+      filter var(--dur-slow) var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .work-figure:hover .work-media__img {
+      --img-scale: 1.02;
+      filter: brightness(1.03);
+    }
+    .work-figure:hover {
+      box-shadow: var(--shadow-lift);
+    }
+  }
 }
 
 @keyframes marquee-scroll {
@@ -328,18 +468,25 @@
 }
 
 /*
-  The one signature interaction: a soft paper-darkening spotlight that follows the pointer over the hero and makes the
-  plotter grid read more strongly under the cursor. Purely pointer-driven — it never runs on its own, so it is not an
+  The one signature interaction: a soft paper-brightening bloom that follows the pointer over the hero. A wide wash
+  lifts the sheet (mixing it toward the page colour, which softens the grid) and a tighter ink tint gives it depth, so
+  the plotter reads more strongly under the cursor. Purely pointer-driven — it never runs on its own, so it is not an
   animation a reduced-motion user is subjected to, and it never hides content.
 */
 .hero-spot {
   opacity: 0;
-  background: radial-gradient(
-    circle 16rem at var(--spot-x, 50%) var(--spot-y, 0%),
-    color-mix(in oklab, var(--foreground) 9%, transparent),
-    transparent 72%
-  );
-  transition: opacity 0.45s ease;
+  background:
+    radial-gradient(
+      circle 24rem at var(--spot-x, 50%) var(--spot-y, 0%),
+      color-mix(in oklab, var(--background) 55%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      circle 15rem at var(--spot-x, 50%) var(--spot-y, 0%),
+      color-mix(in oklab, var(--foreground) 6%, transparent),
+      transparent 70%
+    );
+  transition: opacity var(--dur-slow) var(--ease-out-expo);
 }
 [data-spotlight='on'] .hero-spot {
   opacity: 1;
@@ -353,21 +500,61 @@
   from {
     transform: translateY(115%);
     opacity: 0;
+    filter: blur(var(--blur-reveal));
   }
   to {
     transform: translateY(0);
     opacity: 1;
+    filter: blur(0);
   }
 }
 
 @keyframes hero-fade {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: blur(0);
+  }
+}
+
+/* The grid settles in once on load: a whisper of blur and a 2% scale that resolves to the crisp sheet. */
+@keyframes plotter-settle {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Registration ticks snap into the corners just after a row's reveal. */
+@keyframes reg-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A bounded, scroll-driven drift for the work frames. */
+@keyframes work-parallax {
+  from {
+    transform: translateY(-7px);
+  }
+  to {
+    transform: translateY(7px);
   }
 }
 
@@ -382,13 +569,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero followers (lede, CTAs, socials, portrait) ease in just behind the masked headline lines. */
+  /* The plotter sheet resolves into place once, wherever it appears. */
+  .plotter-grid,
+  .plotter-grid-invert {
+    animation: plotter-settle var(--dur-slow) var(--ease-out-expo) both;
+  }
+
+  /* Hero followers (lede, meta list, CTAs, socials) ease in just behind the masked headline line. */
   .hero-fade {
-    animation: hero-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hero-fade var(--dur-slow) var(--ease-out-expo) both;
     animation-delay: var(--hero-delay, 0s);
   }
 
-  /* Hero mask-reveal: each line is wrapped in an overflow-hidden box; the inner span rises into place. */
+  /* Hero mask-reveal: the line sits in an overflow-hidden box; the inner span rises from blur into place. */
   .reveal-line {
     overflow: hidden;
     /* Pad the clip box past the ascenders/descenders (and pull it back) so tight leading never crops the glyphs. */
@@ -396,21 +589,43 @@
     margin-block: -0.12em -0.18em;
   }
   .reveal-line > span {
-    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hero-rise var(--dur-slow) var(--ease-out-expo) both;
     animation-delay: var(--reveal-delay, 0s);
   }
 
   /* Scroll arrivals, driven by IntersectionObserver: hidden only once JS marks the element `out`, then eased in. */
   [data-reveal='out'] {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
+    filter: blur(var(--blur-reveal));
   }
   [data-reveal='in'] {
     opacity: 1;
     transform: none;
+    filter: blur(0);
     transition:
-      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity var(--dur-slow) var(--ease-out-expo),
+      transform var(--dur-slow) var(--ease-out-expo),
+      filter var(--dur-slow) var(--ease-out-expo);
+  }
+
+  /* With a row revealed, its registration ticks snap into the corners. */
+  [data-reveal='in'] .reg-marks::before,
+  [data-reveal='in'] .reg-marks::after,
+  [data-reveal='in'] .reg-marks .reg-marks-inner::before,
+  [data-reveal='in'] .reg-marks .reg-marks-inner::after {
+    animation: reg-in var(--dur-slow) var(--ease-out-expo) 120ms both;
+  }
+
+  /* Bounded scroll parallax on the work frames, where the engine supports scroll-driven animation. */
+  @supports (animation-timeline: view()) {
+    @media (hover: hover) {
+      .work-figure {
+        animation: work-parallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
   }
 }
 
@@ -418,26 +633,6 @@
   .marquee__track {
     animation: none;
   }
-}
-
-/*
-  High-contrast appearance, toggled by `ContrastToggle` via `data-contrast='high'` on <html>. Push every boundary to
-  the emphasis ink and drop translucency: solid `--frame` borders/outlines and no blurs. Kept unlayered so it wins
-  over the utility classes that carry the default translucent treatment.
-*/
-[data-contrast='high'] {
-  --border: var(--frame);
-  --input: var(--frame);
-  --ring: var(--frame);
-}
-
-[data-contrast='high'] *,
-[data-contrast='high'] *::before,
-[data-contrast='high'] *::after {
-  border-color: var(--frame);
-  outline-color: var(--frame);
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
