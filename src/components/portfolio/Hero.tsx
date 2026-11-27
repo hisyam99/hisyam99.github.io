@@ -5,7 +5,14 @@ import { ArrowUpRight } from 'lucide-react'
 
 import { PlotterGrid, PlotterTicks } from '@/components/portfolio/PlotterGrid'
 import { Button } from '@/components/ui/button'
-import { CONTACT_EMAIL, OWNER_NAME, ROLE, SOCIALS, TAGLINE } from '@/lib/site'
+import {
+  CONTACT_EMAIL,
+  LOCATION,
+  OWNER_NAME,
+  ROLE,
+  SOCIALS,
+  TAGLINE,
+} from '@/lib/site'
 
 /**
  * The identity moment and the page's only `<h1>`. The composition is deliberately off the grid: on desktop the huge
@@ -17,8 +24,8 @@ import { CONTACT_EMAIL, OWNER_NAME, ROLE, SOCIALS, TAGLINE } from '@/lib/site'
  * the left. A soft pointer spotlight darkens the sheet under the cursor — the page's one signature interaction. The
  * headline mask-reveals on arrival; the lede, CTAs, socials and portrait follow in a short stagger.
  *
- * Identity strings (`OWNER_NAME`, `ROLE`, `TAGLINE`) come from `site.ts` and are rendered as data, not translated;
- * only the CTAs are UI chrome.
+ * Identity strings (`OWNER_NAME`, `ROLE`, `LOCATION`, `TAGLINE`) come from `site.ts` and are rendered as data, not
+ * translated; only the CTAs are UI chrome.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -72,6 +79,13 @@ export function Hero() {
                 <Trans>Designs that ship.</Trans>
               </span>
             </h1>
+
+            <p
+              className="hero-fade mt-5 text-small text-muted-foreground"
+              style={{ '--hero-delay': '0.24s' } as CSSProperties}
+            >
+              {LOCATION}
+            </p>
           </div>
 
           <div className="mt-10 md:col-span-4 md:col-start-9 md:row-start-1 md:row-end-3 md:z-30 md:mt-0 md:-mr-4 md:self-end md:translate-y-8 lg:-mr-6 lg:translate-y-12">

@@ -8,8 +8,34 @@ import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { PROJECTS, type Project } from '@/lib/profile'
 import { cn } from '@/lib/utils'
 
-/** The home page's selection: Reparin plus the two projects after it. */
-const FEATURED = PROJECTS.slice(0, 3)
+/** The projects the home page and the top of `/projects` lead with. */
+export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured)
+
+/**
+ * Intrinsic pixel dimensions of the real screenshots, keyed by slug. Two candidates ship per image
+ * (`-800` / `-1600`), so the markup states the largest as the intrinsic size and the browser keeps the right
+ * aspect ratio before the file loads. Kept here rather than in the content model, which carries only the paths.
+ */
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  'gihon-hris': { width: 1600, height: 933 },
+  reparin: { width: 1600, height: 900 },
+  sidifa: { width: 1600, height: 863 },
+}
+
+function imageDimensions(project: Project) {
+  return project.slug in IMAGE_DIMENSIONS
+    ? IMAGE_DIMENSIONS[project.slug]
+    : { width: 1600, height: 900 }
+}
+
+/** The mono meta line shared by every row: `year · kind`. */
+function Meta({ project }: Readonly<{ project: Project }>) {
+  return (
+    <p className="font-mono text-mono text-muted-foreground">
+      {project.year} · {project.kind}
+    </p>
+  )
+}
 
 function ProjectLinks({
   project,
@@ -52,48 +78,55 @@ function ProjectLinks({
 }
 
 /**
- * The flagship row: the one project with a real screenshot, wired left on desktop and stacked on mobile, inside a
- * registration-marked frame. The type column is the loud half — a big index figure over the role, then the name at
- * `--text-h2`, the heaviest heading on the page below the h1.
+ * A project with a real screenshot: the image framed with registration marks on one side, the type column on the
+ * other, alternating side row to row so the list never settles into a card grid. The type column is the loud half:
+ * the mono meta line, the name at `--text-h2`, the one-line summary, the plain stack and the links.
  */
-function FlagshipRow({
+function ImageRow({
   project,
+  flip,
   headingLevel,
-}: Readonly<{ project: Project; headingLevel: 'h2' | 'h3' }>) {
+}: Readonly<{
+  project: Project
+  flip: boolean
+  headingLevel: 'h2' | 'h3'
+}>) {
   const Heading = headingLevel
+  const { width, height } = imageDimensions(project)
+
   return (
     <Reveal className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
-      {project.image ? (
-        <figure className="reg-marks border border-frame bg-card md:col-span-7">
-          <span className="reg-marks-inner">
-            <img
-              src={project.image}
-              srcSet={
-                project.imageSmall
-                  ? `${project.imageSmall} 800w, ${project.image} 1600w`
-                  : undefined
-              }
-              sizes="(min-width: 768px) 55vw, 92vw"
-              width={1600}
-              height={900}
-              alt={project.imageAlt ?? project.name}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </span>
-        </figure>
-      ) : null}
+      <figure
+        className={cn(
+          'reg-marks border border-frame bg-card md:col-span-7',
+          flip && 'md:order-2 md:col-start-6',
+        )}
+      >
+        <span className="reg-marks-inner">
+          <img
+            src={project.image}
+            srcSet={
+              project.imageSmall
+                ? `${project.imageSmall} 800w, ${project.image} 1600w`
+                : undefined
+            }
+            sizes="(min-width: 768px) 56vw, 92vw"
+            width={width}
+            height={height}
+            alt={project.imageAlt ?? project.name}
+            loading="lazy"
+            className="block h-auto w-full"
+          />
+        </span>
+      </figure>
 
-      <div className="flex flex-col gap-4 md:col-span-5">
-        <div className="flex items-baseline gap-3">
-          <span
-            aria-hidden="true"
-            className="font-display text-h3 leading-none tabular-nums text-muted-foreground"
-          >
-            01
-          </span>
-          <p className="text-small text-muted-foreground">{project.role}</p>
-        </div>
+      <div
+        className={cn(
+          'flex flex-col gap-4 md:col-span-5',
+          flip ? 'md:order-1 md:col-start-1 md:row-start-1' : 'md:col-start-8',
+        )}
+      >
+        <Meta project={project} />
         <Heading className="font-display text-h2 leading-[0.98] tracking-[-0.04em] text-foreground">
           {project.name}
         </Heading>
@@ -110,9 +143,9 @@ function FlagshipRow({
 }
 
 /**
- * A typographic row — deliberately a different animal from the flagship. No image: a numbered catalogue line, with the
- * index figure in its own left margin, the name and summary in the middle and the role, stack and links running down a
- * right-hand column. It reads as an index, not as the flagship row with the picture removed.
+ * A project without a screenshot: a numbered catalogue line, deliberately a different animal from the image rows.
+ * The index figure sits in its own left margin, the name and summary in the middle, and the role, stack and links
+ * run down a right-hand column.
  */
 function ProjectRow({
   project,
@@ -136,6 +169,7 @@ function ProjectRow({
       </span>
 
       <div className="flex flex-col gap-3">
+        <Meta project={project} />
         <Heading className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
           {primary ? (
             <a
@@ -165,42 +199,73 @@ function ProjectRow({
 }
 
 /**
- * The editorial work rows shared by the home page's selection and the full `/projects` list. The first project with a
- * real screenshot leads as the flagship row; the rest are numbered typographic rows separated by a hairline, never a
- * card grid. `headingLevel` keeps the outline honest: `h3` under a section `h2` on the home page, `h2` under the page
- * `h1`.
+ * The editorial work rows shared by the home page's selection and the top of `/projects`. A project with a real
+ * screenshot leads as an image row (alternating side); one without falls back to the numbered typographic row. Never
+ * a card grid. `headingLevel` keeps the outline honest: `h3` under a section `h2` on the home page, `h2` under the
+ * page `h1`.
  */
 export function WorkRows({
   projects,
-  flagshipIndex = 0,
   headingLevel = 'h3',
 }: Readonly<{
   projects: readonly Project[]
-  flagshipIndex?: number
   headingLevel?: 'h2' | 'h3'
 }>) {
-  const flagship = projects[flagshipIndex]
-  const rest = projects
-    .map((project, index) => ({ project, number: index + 1 }))
-    .filter((_, index) => index !== flagshipIndex)
-
   return (
-    <>
-      {flagship ? (
-        <FlagshipRow project={flagship} headingLevel={headingLevel} />
-      ) : null}
-      <ul className="mt-14 flex flex-col">
-        {rest.map(({ project, number }) => (
-          <li key={project.slug} className="border-t border-border">
+    <div className="flex flex-col gap-16 md:gap-20">
+      {projects.map((project, index) =>
+        project.image ? (
+          <ImageRow
+            key={project.slug}
+            project={project}
+            flip={index % 2 === 1}
+            headingLevel={headingLevel}
+          />
+        ) : (
+          <div key={project.slug} className="border-t border-border">
             <ProjectRow
               project={project}
-              number={number}
+              number={index + 1}
               headingLevel={headingLevel}
             />
-          </li>
-        ))}
-      </ul>
-    </>
+          </div>
+        ),
+      )}
+    </div>
+  )
+}
+
+/**
+ * The rest of the catalogue, deliberately secondary to the image rows: a compact hairline list of
+ * `year · kind · name`, with a live or code link where one exists. Names stay `<h3>` under the section's `<h2>`.
+ */
+export function MoreWork({
+  projects,
+  headingLevel = 'h3',
+}: Readonly<{
+  projects: readonly Project[]
+  headingLevel?: 'h2' | 'h3'
+}>) {
+  const Heading = headingLevel
+
+  return (
+    <ul className="flex flex-col">
+      {projects.map((project) => (
+        <li key={project.slug} className="border-t border-border">
+          <div className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+              <p className="shrink-0 font-mono text-mono text-muted-foreground">
+                {project.year} · {project.kind}
+              </p>
+              <Heading className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
+                {project.name}
+              </Heading>
+            </div>
+            <ProjectLinks project={project} className="sm:justify-end" />
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -233,7 +298,7 @@ export function WorkSection() {
           </Link>
         </div>
 
-        <WorkRows projects={FEATURED} />
+        <WorkRows projects={FEATURED_PROJECTS} headingLevel="h3" />
       </div>
     </section>
   )

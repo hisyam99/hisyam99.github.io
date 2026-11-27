@@ -4,16 +4,16 @@ import { ArrowRight } from 'lucide-react'
 
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
-import { EXPERIENCE, SKILLS } from '@/lib/profile'
+import { ABOUT, EXPERIENCE, SKILLS } from '@/lib/profile'
 import { ROLE } from '@/lib/site'
 
 const FOCUS = SKILLS.map((skill) => skill.group).join(' · ')
 const CURRENT = EXPERIENCE[0]
 
 /**
- * A short "about" that points at the full story: an authored lede plus three plain data pairs read from the content
- * model (role, the skill groups and what is being built now). No label, no cards — just the statement and the facts,
- * which now sit as plain text under a hairline rather than under a mono label.
+ * A short "about" that points at the full story: the opening paragraph of `ABOUT` (owner copy, rendered as data)
+ * plus three plain data pairs read from the content model (role, the skill groups and what is being built now). No
+ * label, no cards — just the statement and the facts, which sit as plain text under a hairline.
  */
 export function AboutPreview() {
   return (
@@ -22,13 +22,7 @@ export function AboutPreview() {
       <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
         <SectionOpener
           title={<Trans>How I work</Trans>}
-          description={
-            <Trans>
-              I take products from an empty repository to production, treating
-              accessibility, internationalisation and performance as first-class
-              from the first commit.
-            </Trans>
-          }
+          description={ABOUT[0]}
         />
 
         <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-3">

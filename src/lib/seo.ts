@@ -13,9 +13,11 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
   OWNER_NAME,
+  PHONE,
   ROLE,
   SITE_URL,
   TAGLINE,
+  WAKATIME_URL,
 } from '@/lib/site'
 
 const PERSON_ID = `${SITE_URL}/#person`
@@ -66,7 +68,8 @@ export function buildStructuredData({
       jobTitle: ROLE,
       description: TAGLINE,
       email: CONTACT_EMAIL,
-      sameAs: [GITHUB_URL, LINKEDIN_URL],
+      telephone: PHONE,
+      sameAs: [GITHUB_URL, LINKEDIN_URL, WAKATIME_URL],
       worksFor: { '@id': ORG_ID },
     },
     {
@@ -76,7 +79,7 @@ export function buildStructuredData({
       url: `${SITE_URL}/`,
       email: CONTACT_EMAIL,
       founder: { '@id': PERSON_ID },
-      sameAs: [GITHUB_URL, LINKEDIN_URL],
+      sameAs: [GITHUB_URL, LINKEDIN_URL, WAKATIME_URL],
     },
     {
       '@type': 'WebSite',

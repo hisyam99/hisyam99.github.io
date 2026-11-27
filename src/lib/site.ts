@@ -1,38 +1,41 @@
 /**
- * Site-wide identity — the single source of truth for the owner's name, role, links and contact details.
+ * Every name, role, link and address the site shows, in one place.
  *
- * `SITE_URL` is inlined at build time (`PUBLIC_SITE_URL`, see `.env.example` and `src/global.d.ts`) and falls back to
- * the production origin when the variable is unset, so a dev/test run still reads a real origin.
- *
- * `TAGLINE` is a first-pass draft for owner review; everything else is fixed public identity.
+ * The site is a pure static bundle: no API calls, no secrets, nothing fetched at runtime. Only
+ * `SITE_URL` is configurable per build (`PUBLIC_SITE_URL`); everything else is committed content,
+ * sourced from the owner's CV.
  */
 
 export const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://hisyam.net'
 
 export const OWNER_NAME = 'Muhammad Hisyam Kamil'
 export const ROLE = 'Software Engineer'
+/** One-line positioning, used in the hero and the footer. */
 export const TAGLINE =
-  'I build fast, accessible web products end to end — from the interface down to the infrastructure behind it.'
+  'I design and build software end to end — web, mobile, iOS and AI — and I care how it holds up under real traffic.'
+/** Short location line, shown in the hero meta and the footer. */
+export const LOCATION = 'Central Jakarta, Indonesia'
 
-export const CONTACT_EMAIL = 'contact@hisyam.net'
+export const CONTACT_EMAIL = 'hisyam@kamil.my.id'
+export const PHONE = '+62 896-8085-5665'
+/** `tel:` needs the international number with no spaces or dashes. */
+export const PHONE_HREF = '+6289680855665'
 
 export const GITHUB_URL = 'https://github.com/hisyam99'
 export const LINKEDIN_URL = 'https://linkedin.com/in/hisyam99'
-
-/** Empty until the owner has a hosted résumé; consumers must tolerate the empty string rather than link nowhere. */
+export const WAKATIME_URL = 'https://wakatime.com/@hisyam99'
+/** Empty until a résumé file is published; the footer omits the link while it is empty. */
 export const RESUME_URL = ''
 
 export type Social = {
   label: string
   url: string
-  icon: 'github' | 'linkedin'
+  /** Keys into the icon map in the components; keep in step with `SOCIAL_ICONS`. */
+  icon: 'github' | 'linkedin' | 'wakatime' | 'mail'
 }
 
-/**
- * The public profiles shown in the footer and on the contact page. Only links we actually have today: no handle is
- * invented to pad the list. `label` is the English source rendered as data (a proper noun), so it is not translated.
- */
 export const SOCIALS: readonly Social[] = [
   { label: 'GitHub', url: GITHUB_URL, icon: 'github' },
   { label: 'LinkedIn', url: LINKEDIN_URL, icon: 'linkedin' },
+  { label: 'WakaTime', url: WAKATIME_URL, icon: 'wakatime' },
 ]

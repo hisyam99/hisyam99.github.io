@@ -7,10 +7,13 @@ import { EXPERIENCE } from '@/lib/profile'
 
 /**
  * The experience timeline as a numbered sequence — numbers are legitimate here because the entries are a real
- * chronological order, not decoration. The index is a display figure in its own margin; the period and role are plain
- * small text rather than mono labels.
+ * chronological order, not decoration. The index is a display figure in its own margin; the period and place are
+ * plain small text rather than mono labels. `limit` lets the home page open with the most recent roles while the
+ * about page tells the whole story.
  */
-export function ExperienceSection() {
+export function ExperienceSection({ limit }: Readonly<{ limit?: number }>) {
+  const entries = limit ? EXPERIENCE.slice(0, limit) : EXPERIENCE
+
   return (
     <section className="relative overflow-hidden border-b border-border">
       <PlotterGrid />
@@ -23,7 +26,7 @@ export function ExperienceSection() {
         />
 
         <ol className="flex flex-col">
-          {EXPERIENCE.map((entry, index) => (
+          {entries.map((entry, index) => (
             <li
               key={`${entry.org}-${entry.period}`}
               className="border-t border-border"
@@ -43,7 +46,7 @@ export function ExperienceSection() {
                     {entry.org}
                   </h3>
                   <p className="text-small text-muted-foreground">
-                    {entry.role}
+                    {entry.role} · {entry.place}
                   </p>
                   <p className="max-w-[56ch] text-body leading-relaxed text-foreground">
                     {entry.summary}
@@ -56,6 +59,11 @@ export function ExperienceSection() {
                       </li>
                     ))}
                   </ul>
+                  {entry.stack?.length ? (
+                    <p className="font-mono text-mono text-muted-foreground">
+                      {entry.stack.join(' · ')}
+                    </p>
+                  ) : null}
                 </div>
               </Reveal>
             </li>

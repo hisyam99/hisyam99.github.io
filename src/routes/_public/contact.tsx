@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
-import { CONTACT_EMAIL, SOCIALS } from '@/lib/site'
+import { CONTACT_EMAIL, LOCATION, PHONE, PHONE_HREF, SOCIALS } from '@/lib/site'
 
 export const Route = createFileRoute('/_public/contact')({
   head: ({ match }) =>
@@ -14,15 +14,19 @@ export const Route = createFileRoute('/_public/contact')({
       path: '/contact',
       title: match.context.i18n._(msg`Contact — Muhammad Hisyam Kamil`),
       description: match.context.i18n._(
-        msg`Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems.`,
+        msg`Contact Muhammad Hisyam Kamil by email or phone, or find him on GitHub, LinkedIn and WakaTime. Open to full-stack product work, collaborations and interesting problems.`,
       ),
     }),
   component: ContactPage,
 })
 
+const linkClass =
+  'group inline-flex w-fit items-center gap-2 font-display text-h3 text-foreground underline decoration-1 underline-offset-[6px] hover:decoration-2'
+
 /**
- * The two real ways to reach the owner: the contact address as a mailto, and each public profile in `SOCIALS`. The
- * social labels are the proper nouns from the model (rendered as data), matching how the Hero already shows them.
+ * The real ways to reach the owner: the contact address as a mailto, the phone number as a tel link, the location
+ * as plain text, and each public profile in `SOCIALS`. The identity strings and the social labels are proper nouns
+ * from the model (rendered as data), matching how the Hero already shows them; only the headings are chrome.
  */
 export function ContactPage() {
   return (
@@ -45,20 +49,35 @@ export function ContactPage() {
 
       <section>
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
-          <div className="flex flex-col gap-4">
-            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
-              <Trans>Email</Trans>
-            </h2>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="group inline-flex w-fit items-center gap-2 font-display text-h3 text-foreground underline decoration-1 underline-offset-[6px] hover:decoration-2"
-            >
-              {CONTACT_EMAIL}
-              <ArrowUpRight
-                className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
+          <div className="flex flex-col gap-9">
+            <div className="flex flex-col gap-4">
+              <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
+                <Trans>Email</Trans>
+              </h2>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+                {CONTACT_EMAIL}
+                <ArrowUpRight
+                  className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
+                <Trans>Phone</Trans>
+              </h2>
+              <a href={`tel:${PHONE_HREF}`} className={linkClass}>
+                {PHONE}
+              </a>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
+                <Trans>Based in</Trans>
+              </h2>
+              <p className="font-display text-h3 text-foreground">{LOCATION}</p>
+            </div>
           </div>
 
           <div className="flex flex-col gap-4">

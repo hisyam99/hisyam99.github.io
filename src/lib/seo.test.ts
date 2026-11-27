@@ -2,6 +2,7 @@ import { describe, expect, test } from '@rstest/core'
 
 import { PROJECTS } from '@/lib/profile'
 import { buildStructuredData, pageHead } from '@/lib/seo'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 const projectsSeo = {
   path: '/projects',
@@ -51,7 +52,7 @@ describe('buildStructuredData', () => {
     expect(ofType(graph, 'Organization')).toHaveLength(1)
 
     const person = ofType(graph, 'Person')[0]
-    expect(person?.['email']).toBe('contact@hisyam.net')
+    expect(person?.['email']).toBe(CONTACT_EMAIL)
     expect(person?.['worksFor']).toEqual({
       '@id': 'https://hisyam.net/#organization',
     })

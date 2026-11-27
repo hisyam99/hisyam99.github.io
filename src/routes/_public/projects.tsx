@@ -4,7 +4,7 @@ import { Trans } from '@lingui/react/macro'
 
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
-import { WorkRows } from '@/components/portfolio/WorkSection'
+import { MoreWork, WorkRows } from '@/components/portfolio/WorkSection'
 import { PROJECTS } from '@/lib/profile'
 import { pageHead } from '@/lib/seo'
 
@@ -14,17 +14,20 @@ export const Route = createFileRoute('/_public/projects')({
       path: '/projects',
       title: match.context.i18n._(msg`Projects — Muhammad Hisyam Kamil`),
       description: match.context.i18n._(
-        msg`Selected work from Muhammad Hisyam Kamil: the problem each project answers, the role taken, the stack behind it and where to see the live or source result.`,
+        msg`Selected work from Muhammad Hisyam Kamil: the problem each project answers, the role taken and the stack behind it, across web, mobile and iOS.`,
       ),
       projects: PROJECTS,
     }),
   component: ProjectsPage,
 })
 
+const FEATURED = PROJECTS.filter((project) => project.featured)
+const MORE = PROJECTS.filter((project) => !project.featured)
+
 /**
- * Every project from the content model, using the same editorial rows as the home page's selection so the two share
- * one presentation. The flagship leads with its real screenshot; the rest are typographic. The page owns the single
- * `<h1>`; each project title stays an `<h2>`.
+ * Every project from the content model. The featured work leads as the same editorial rows as the home page's
+ * selection — a real screenshot where one exists — and the rest follow as a deliberately secondary "More work"
+ * list. The page owns the single `<h1>`; the rows and the list names stay below it.
  */
 export function ProjectsPage() {
   return (
@@ -37,17 +40,32 @@ export function ProjectsPage() {
             title={<Trans>Projects</Trans>}
             description={
               <Trans>
-                Each project as a case study: the problem it answers, the role I
-                took, the stack behind it and where to see the result.
+                Selected work as case studies: the problem each project answers,
+                the role I took and the stack behind it.
               </Trans>
             }
           />
         </div>
       </section>
 
-      <section>
+      <section className="border-b border-border">
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
-          <WorkRows projects={PROJECTS} headingLevel="h2" />
+          <WorkRows projects={FEATURED} headingLevel="h2" />
+        </div>
+      </section>
+
+      <section>
+        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
+          <SectionOpener
+            title={<Trans>More work</Trans>}
+            description={
+              <Trans>
+                Smaller builds, experiments and internal tools from the same
+                catalogue.
+              </Trans>
+            }
+          />
+          <MoreWork projects={MORE} headingLevel="h3" />
         </div>
       </section>
     </>
