@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight } from 'lucide-react'
 
+import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
 import { CONTACT_EMAIL, SOCIALS } from '@/lib/site'
@@ -26,8 +27,9 @@ export const Route = createFileRoute('/_public/contact')({
 export function ContactPage() {
   return (
     <>
-      <section className="border-b border-frame">
-        <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-frame">
+        <PlotterGrid />
+        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
           <SectionOpener
             as="h1"
             title={<Trans>Get in touch</Trans>}
@@ -42,9 +44,9 @@ export function ContactPage() {
       </section>
 
       <section>
-        <div className="mx-auto grid max-w-5xl gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
           <div className="flex flex-col gap-4">
-            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>Email</Trans>
             </h2>
             <a
@@ -60,7 +62,7 @@ export function ContactPage() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>Elsewhere</Trans>
             </h2>
             <ul className="flex flex-col">

@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
 import { ExperienceSection } from '@/components/portfolio/ExperienceSection'
+import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { StackSection } from '@/components/portfolio/StackSection'
 import { EDUCATION } from '@/lib/profile'
@@ -28,8 +29,9 @@ export const Route = createFileRoute('/_public/about')({
 export function AboutPage() {
   return (
     <>
-      <section className="border-b border-frame">
-        <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-frame">
+        <PlotterGrid />
+        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
           <SectionOpener
             as="h1"
             title={<Trans>Muhammad Hisyam Kamil</Trans>}
@@ -44,8 +46,8 @@ export function AboutPage() {
       </section>
 
       <section className="border-b border-border">
-        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-16 md:py-24">
-          <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:py-24">
+          <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
             <Trans>Story</Trans>
           </h2>
           <p className="max-w-[62ch] text-body leading-relaxed text-muted-foreground">
@@ -70,20 +72,20 @@ export function AboutPage() {
       <ExperienceSection />
 
       <section className="border-b border-border">
-        <div className="mx-auto flex max-w-5xl flex-col gap-10 px-5 py-16 md:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
           <SectionOpener title={<Trans>Where I studied</Trans>} />
 
           <ul className="flex flex-col">
             {EDUCATION.map((entry) => (
               <li
                 key={`${entry.school}-${entry.period}`}
-                className="grid gap-2 border-t border-border py-6 min-[720px]:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] min-[720px]:gap-10"
+                className="grid gap-2 border-t border-border py-6 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-10"
               >
                 <div className="flex flex-col gap-1">
-                  <p className="font-mono text-mono text-muted-foreground">
+                  <p className="text-small text-muted-foreground">
                     {entry.period}
                   </p>
-                  <h3 className="font-display text-h3 leading-[1.05] tracking-[-0.02em] text-foreground">
+                  <h3 className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
                     {entry.school}
                   </h3>
                 </div>

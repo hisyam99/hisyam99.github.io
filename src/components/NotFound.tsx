@@ -10,7 +10,7 @@ export function NotFound() {
         className="plotter-grid pointer-events-none absolute inset-0"
       />
       <p className="relative font-mono text-mono text-muted-foreground">404</p>
-      <h1 className="relative font-display text-display leading-[0.98] tracking-[-0.03em] text-foreground">
+      <h1 className="relative font-display text-display leading-[0.94] tracking-[-0.04em] text-foreground">
         <Trans>Not found.</Trans>
       </h1>
       <p className="relative text-lead text-muted-foreground">

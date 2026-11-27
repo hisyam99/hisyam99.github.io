@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
+import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
 import { CONTACT_EMAIL } from '@/lib/site'
@@ -23,8 +24,9 @@ export const Route = createFileRoute('/_public/privacy')({
 export function PrivacyPage() {
   return (
     <>
-      <section className="border-b border-frame">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-frame">
+        <PlotterGrid />
+        <div className="relative mx-auto max-w-3xl px-5 py-16 md:py-24">
           <SectionOpener
             as="h1"
             title={<Trans>Privacy</Trans>}
@@ -40,7 +42,7 @@ export function PrivacyPage() {
       <section>
         <div className="mx-auto flex max-w-3xl flex-col px-5 py-16 md:py-24">
           <div className="flex flex-col gap-3 pb-10">
-            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>The short version</Trans>
             </h2>
             <p className="text-body leading-relaxed text-muted-foreground">
@@ -53,7 +55,7 @@ export function PrivacyPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border py-10">
-            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>What is collected</Trans>
             </h2>
             <p className="text-body leading-relaxed text-muted-foreground">
@@ -68,7 +70,7 @@ export function PrivacyPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border py-10">
-            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>What your browser remembers</Trans>
             </h2>
             <p className="text-body leading-relaxed text-muted-foreground">
@@ -84,7 +86,7 @@ export function PrivacyPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border py-10">
-            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+            <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>Email and external links</Trans>
             </h2>
             <p className="text-body leading-relaxed text-muted-foreground">

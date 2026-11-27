@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { FileText, Mail } from 'lucide-react'
+import { FileText } from 'lucide-react'
 
 import { Logo } from '@/components/Logo'
 import { PRIMARY_NAV } from '@/lib/nav'
@@ -64,67 +64,73 @@ export function Footer() {
   const { t } = useLingui()
 
   return (
-    <footer className="border-t border-frame bg-surface">
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="flex flex-col gap-3">
-          <Logo to="/" />
-          <p className="max-w-[34ch] text-small leading-relaxed text-muted-foreground">
-            {TAGLINE}
-          </p>
-        </div>
+    <footer className="border-t border-frame">
+      <div className="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+        {/* The close: the one action, set as the largest thing in the footer. */}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="group block w-fit font-display text-[clamp(1.9rem,6vw,4rem)] leading-[0.95] tracking-[-0.04em] break-words text-foreground decoration-2 underline-offset-[0.18em] hover:underline"
+        >
+          {CONTACT_EMAIL}
+        </a>
 
-        <nav className="flex flex-col gap-3 text-small" aria-label={t`Footer`}>
-          <p className="font-mono text-mono text-muted-foreground">
-            <Trans>Explore</Trans>
-          </p>
-          {PRIMARY_NAV.map((link) => (
-            <Link key={link.to} to={link.to} className={linkClass}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="mt-14 grid gap-10 pb-14 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="flex flex-col gap-3">
+            <Logo to="/" />
+            <p className="max-w-[34ch] text-small leading-relaxed text-muted-foreground">
+              {TAGLINE}
+            </p>
+          </div>
 
-        <div className="flex flex-col gap-3 text-small">
-          <p className="font-mono text-mono text-muted-foreground">
-            <Trans>Get in touch</Trans>
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className={`inline-flex items-center gap-2 ${linkClass}`}
+          <nav
+            className="flex flex-col gap-3 text-small"
+            aria-label={t`Footer`}
           >
-            <Mail className="size-3.5" aria-hidden="true" />
-            {CONTACT_EMAIL}
-          </a>
-          {SOCIALS.map((social) => {
-            const Icon = SOCIAL_ICONS[social.icon]
-            return (
+            <p className="text-small text-muted-foreground">
+              <Trans>Explore</Trans>
+            </p>
+            {PRIMARY_NAV.map((link) => (
+              <Link key={link.to} to={link.to} className={linkClass}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-3 text-small">
+            <p className="text-small text-muted-foreground">
+              <Trans>Elsewhere</Trans>
+            </p>
+            {SOCIALS.map((social) => {
+              const Icon = SOCIAL_ICONS[social.icon]
+              return (
+                <a
+                  key={social.url}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={`inline-flex items-center gap-2 ${linkClass}`}
+                >
+                  <Icon className="size-3.5" />
+                  {social.label}
+                </a>
+              )
+            })}
+            {RESUME_URL ? (
               <a
-                key={social.url}
-                href={social.url}
+                href={RESUME_URL}
                 target="_blank"
                 rel="noreferrer noopener"
                 className={`inline-flex items-center gap-2 ${linkClass}`}
               >
-                <Icon className="size-3.5" />
-                {social.label}
+                <FileText className="size-3.5" aria-hidden="true" />
+                <Trans>Résumé</Trans>
               </a>
-            )
-          })}
-          {RESUME_URL ? (
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noreferrer noopener"
-              className={`inline-flex items-center gap-2 ${linkClass}`}
-            >
-              <FileText className="size-3.5" aria-hidden="true" />
-              <Trans>Résumé</Trans>
-            </a>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border px-5 py-6 font-mono text-mono text-muted-foreground">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border px-5 py-6 text-small text-muted-foreground">
         <p>
           &copy; <CurrentYear /> {OWNER_NAME}
         </p>

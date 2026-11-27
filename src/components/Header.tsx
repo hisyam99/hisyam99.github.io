@@ -49,7 +49,7 @@ function Dock() {
       aria-label={t`Main`}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="mx-auto flex max-w-5xl items-stretch justify-around px-1">
+      <ul className="mx-auto flex max-w-6xl items-stretch justify-around px-1">
         {PRIMARY_NAV.map((link) => {
           const Icon = DOCK_ICONS[link.to] ?? House
           const active = isActive(pathname, link.to)
@@ -59,7 +59,7 @@ function Dock() {
                 to={link.to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 px-1 font-mono text-mono',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-xs',
                   active ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >
@@ -90,7 +90,7 @@ export function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <Logo to="/" />
 
           <nav

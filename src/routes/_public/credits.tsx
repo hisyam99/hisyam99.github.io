@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import type { ReactNode } from 'react'
 
+import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
 import { OWNER_NAME } from '@/lib/site'
@@ -83,12 +84,12 @@ function CreditList({ items }: Readonly<{ items: readonly Credit[] }>) {
           <dt className="text-body text-foreground">
             {item.name}
             {item.detail ? (
-              <span className="mt-0.5 block font-mono text-mono text-muted-foreground">
+              <span className="mt-0.5 block text-small text-muted-foreground">
                 {item.detail}
               </span>
             ) : null}
           </dt>
-          <dd className="shrink-0 font-mono text-mono text-muted-foreground">
+          <dd className="shrink-0 text-small text-muted-foreground">
             {item.license}
           </dd>
         </div>
@@ -103,7 +104,7 @@ function CreditGroup({
 }: Readonly<{ title: ReactNode; items: readonly Credit[] }>) {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+      <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
         {title}
       </h2>
       <CreditList items={items} />
@@ -114,8 +115,9 @@ function CreditGroup({
 export function CreditsPage() {
   return (
     <>
-      <section className="border-b border-frame">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-frame">
+        <PlotterGrid />
+        <div className="relative mx-auto max-w-3xl px-5 py-16 md:py-24">
           <SectionOpener
             as="h1"
             title={<Trans>Credits</Trans>}

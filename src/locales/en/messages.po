@@ -7,11 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/portfolio/WorkSection.tsx:177
+#: src/components/portfolio/WorkSection.tsx:221
 msgid "A few things I have designed, built and shipped."
 msgstr "A few things I have designed, built and shipped."
 
-#: src/routes/_public/about.tsx:37
+#: src/routes/_public/about.tsx:39
 msgid "A software engineer who works across the whole product, from the interface down to the infrastructure behind it."
 msgstr "A software engineer who works across the whole product, from the interface down to the infrastructure behind it."
 
@@ -19,11 +19,11 @@ msgstr "A software engineer who works across the whole product, from the interfa
 msgid "About"
 msgstr "About"
 
-#: src/routes/_public/about.tsx:15
+#: src/routes/_public/about.tsx:16
 msgid "About — Muhammad Hisyam Kamil"
 msgstr "About — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/WorkSection.tsx:184
+#: src/components/portfolio/WorkSection.tsx:228
 msgid "All projects"
 msgstr "All projects"
 
@@ -31,15 +31,15 @@ msgstr "All projects"
 msgid "Back to home"
 msgstr "Back to home"
 
-#: src/routes/_public/credits.tsx:148
+#: src/routes/_public/credits.tsx:150
 msgid "Build, test and tooling"
 msgstr "Build, test and tooling"
 
-#: src/routes/_public/credits.tsx:135
+#: src/routes/_public/credits.tsx:137
 msgid "Built and written by"
 msgstr "Built and written by"
 
-#: src/components/portfolio/WorkSection.tsx:37
+#: src/components/portfolio/WorkSection.tsx:47
 msgid "Code"
 msgstr "Code"
 
@@ -51,20 +51,20 @@ msgstr "Code"
 msgid "Contact"
 msgstr "Contact"
 
-#: src/routes/_public/contact.tsx:14
+#: src/routes/_public/contact.tsx:15
 msgid "Contact — Muhammad Hisyam Kamil"
 msgstr "Contact — Muhammad Hisyam Kamil"
 
-#: src/routes/_public/contact.tsx:16
+#: src/routes/_public/contact.tsx:17
 msgid "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 
-#: src/components/Footer.tsx:137
-#: src/routes/_public/credits.tsx:121
+#: src/components/Footer.tsx:147
+#: src/routes/_public/credits.tsx:123
 msgid "Credits"
 msgstr "Credits"
 
-#: src/routes/_public/credits.tsx:14
+#: src/routes/_public/credits.tsx:15
 msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Credits — Muhammad Hisyam Kamil"
 
@@ -72,11 +72,11 @@ msgstr "Credits — Muhammad Hisyam Kamil"
 #~ msgid "Currently building"
 #~ msgstr "Currently building"
 
-#: src/components/portfolio/Hero.tsx:36
+#: src/components/portfolio/Hero.tsx:72
 msgid "Designs that ship."
 msgstr "Designs that ship."
 
-#: src/routes/_public/projects.tsx:37
+#: src/routes/_public/projects.tsx:39
 msgid "Each project as a case study: the problem it answers, the role I took, the stack behind it and where to see the result."
 msgstr "Each project as a case study: the problem it answers, the role I took, the stack behind it and where to see the result."
 
@@ -84,27 +84,27 @@ msgstr "Each project as a case study: the problem it answers, the role I took, t
 #~ msgid "Education"
 #~ msgstr "Education"
 
-#: src/routes/_public/contact.tsx:64
+#: src/routes/_public/contact.tsx:66
 msgid "Elsewhere"
 msgstr "Elsewhere"
 
-#: src/routes/_public/contact.tsx:48
+#: src/routes/_public/contact.tsx:50
 msgid "Email"
 msgstr "Email"
 
-#: src/routes/_public/privacy.tsx:88
+#: src/routes/_public/privacy.tsx:90
 msgid "Email and external links"
 msgstr "Email and external links"
 
-#: src/routes/_public/credits.tsx:123
+#: src/routes/_public/credits.tsx:125
 msgid "Everything this site is built with, and the open-source licences each piece is released under."
 msgstr "Everything this site is built with, and the open-source licences each piece is released under."
 
-#: src/components/portfolio/ExperienceSection.tsx:16
+#: src/components/portfolio/ExperienceSection.tsx:19
 msgid "Experience"
 msgstr "Experience"
 
-#: src/components/Footer.tsx:78
+#: src/components/Footer.tsx:87
 msgid "Explore"
 msgstr "Explore"
 
@@ -112,20 +112,20 @@ msgstr "Explore"
 #~ msgid "Featured projects"
 #~ msgstr "Featured projects"
 
-#: src/components/portfolio/AboutPreview.tsx:40
+#: src/components/portfolio/AboutPreview.tsx:43
 msgid "Focus"
 msgstr "Focus"
 
-#: src/routes/_public/credits.tsx:142
+#: src/routes/_public/credits.tsx:144
 msgid "Fonts and marks"
 msgstr "Fonts and marks"
 
-#: src/components/Footer.tsx:76
+#: src/components/Footer.tsx:85
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/Footer.tsx:89
-#: src/routes/_public/contact.tsx:33
+#: src/components/Footer.tsx:98
+#: src/routes/_public/contact.tsx:35
 msgid "Get in touch"
 msgstr "Get in touch"
 
@@ -137,27 +137,27 @@ msgstr "Get in touch"
 msgid "Home"
 msgstr "Home"
 
-#: src/components/portfolio/AboutPreview.tsx:21
+#: src/components/portfolio/AboutPreview.tsx:24
 msgid "How I work"
 msgstr "How I work"
 
-#: src/routes/_public/privacy.tsx:15
+#: src/routes/_public/privacy.tsx:16
 msgid "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 msgstr "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 
-#: src/routes/_public/about.tsx:52
+#: src/routes/_public/about.tsx:54
 msgid "I like the whole path of a product: shaping the interface, modelling the data and getting it to production. Most of my work is TypeScript and Go, and I care as much about how it feels to use as about how it holds up under real traffic."
 msgstr "I like the whole path of a product: shaping the interface, modelling the data and getting it to production. Most of my work is TypeScript and Go, and I care as much about how it feels to use as about how it holds up under real traffic."
 
-#: src/components/portfolio/AboutPreview.tsx:23
+#: src/components/portfolio/AboutPreview.tsx:26
 msgid "I take products from an empty repository to production, treating accessibility, internationalisation and performance as first-class from the first commit."
 msgstr "I take products from an empty repository to production, treating accessibility, internationalisation and performance as first-class from the first commit."
 
-#: src/routes/_public/about.tsx:60
+#: src/routes/_public/about.tsx:62
 msgid "I write for the people who come after me — accessible markup, internationalisation and a fast first paint are part of the definition of done, not a later clean-up. Building and running my own products keeps that feedback loop honest."
 msgstr "I write for the people who come after me — accessible markup, internationalisation and a fast first paint are part of the definition of done, not a later clean-up. Building and running my own products keeps that feedback loop honest."
 
-#: src/routes/_public/privacy.tsx:91
+#: src/routes/_public/privacy.tsx:93
 msgid "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 msgstr "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 
@@ -166,13 +166,13 @@ msgstr "If you email me, your message and address are handled by an email provid
 msgid "Increase contrast"
 msgstr "Increase contrast"
 
-#: src/routes/_public/privacy.tsx:107
+#: src/routes/_public/privacy.tsx:109
 msgid "Last updated November 2026."
 msgstr "Last updated November 2026."
 
-#: src/components/Footer.tsx:132
-#: src/routes/_public/credits.tsx:18
-#: src/routes/_public/privacy.tsx:17
+#: src/components/Footer.tsx:142
+#: src/routes/_public/credits.tsx:19
+#: src/routes/_public/privacy.tsx:18
 msgid "Legal"
 msgstr "Legal"
 
@@ -180,7 +180,7 @@ msgstr "Legal"
 #~ msgid "Let's build something"
 #~ msgstr "Let's build something"
 
-#: src/components/portfolio/ContactCta.tsx:15
+#: src/components/portfolio/ContactCta.tsx:18
 msgid "Let's build something."
 msgstr "Let's build something."
 
@@ -188,16 +188,16 @@ msgstr "Let's build something."
 #~ msgid "LinkedIn"
 #~ msgstr "LinkedIn"
 
-#: src/components/portfolio/WorkSection.tsx:22
+#: src/components/portfolio/WorkSection.tsx:32
 msgid "Live"
 msgstr "Live"
 
 #: src/components/Header.tsx:49
-#: src/components/Header.tsx:96
+#: src/components/Header.tsx:98
 msgid "Main"
 msgstr "Main"
 
-#: src/components/portfolio/AboutPreview.tsx:59
+#: src/components/portfolio/AboutPreview.tsx:62
 msgid "More about me"
 msgstr "More about me"
 
@@ -205,16 +205,16 @@ msgstr "More about me"
 #~ msgid "More ways to reach me"
 #~ msgstr "More ways to reach me"
 
-#: src/routes/_public/about.tsx:35
+#: src/routes/_public/about.tsx:37
 msgid "Muhammad Hisyam Kamil"
 msgstr "Muhammad Hisyam Kamil"
 
 #: src/routes/__root.tsx:34
-#: src/routes/_public/index.tsx:17
+#: src/routes/_public/index.tsx:18
 msgid "Muhammad Hisyam Kamil — Software Engineer"
 msgstr "Muhammad Hisyam Kamil — Software Engineer"
 
-#: src/routes/_public/index.tsx:20
+#: src/routes/_public/index.tsx:21
 msgid "Muhammad Hisyam Kamil is a software engineer who builds fast, accessible web products end to end — from the interface down to the infrastructure behind it."
 msgstr "Muhammad Hisyam Kamil is a software engineer who builds fast, accessible web products end to end — from the interface down to the infrastructure behind it."
 
@@ -222,15 +222,19 @@ msgstr "Muhammad Hisyam Kamil is a software engineer who builds fast, accessible
 msgid "Not found."
 msgstr "Not found."
 
-#: src/components/portfolio/AboutPreview.tsx:46
+#: src/components/portfolio/AboutPreview.tsx:49
 msgid "Now"
 msgstr "Now"
 
-#: src/components/portfolio/ContactCta.tsx:19
+#: src/components/portfolio/Statement.tsx:13
+msgid "One person, the whole path: interface, data, production."
+msgstr "One person, the whole path: interface, data, production."
+
+#: src/components/portfolio/ContactCta.tsx:22
 msgid "Open to full-stack product work, collaborations and interesting problems."
 msgstr "Open to full-stack product work, collaborations and interesting problems."
 
-#: src/routes/_public/contact.tsx:35
+#: src/routes/_public/contact.tsx:37
 msgid "Open to full-stack product work, collaborations and interesting problems. Email is the fastest way to reach me."
 msgstr "Open to full-stack product work, collaborations and interesting problems. Email is the fastest way to reach me."
 
@@ -238,20 +242,20 @@ msgstr "Open to full-stack product work, collaborations and interesting problems
 #~ msgid "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
 #~ msgstr "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
 
-#: src/components/Footer.tsx:134
-#: src/routes/_public/privacy.tsx:30
+#: src/components/Footer.tsx:144
+#: src/routes/_public/privacy.tsx:32
 msgid "Privacy"
 msgstr "Privacy"
 
-#: src/routes/_public/privacy.tsx:13
+#: src/routes/_public/privacy.tsx:14
 msgid "Privacy — Muhammad Hisyam Kamil"
 msgstr "Privacy — Muhammad Hisyam Kamil"
 
-#: src/routes/_public/projects.tsx:35
+#: src/routes/_public/projects.tsx:37
 msgid "Projects"
 msgstr "Projects"
 
-#: src/routes/_public/projects.tsx:14
+#: src/routes/_public/projects.tsx:15
 msgid "Projects — Muhammad Hisyam Kamil"
 msgstr "Projects — Muhammad Hisyam Kamil"
 
@@ -259,27 +263,27 @@ msgstr "Projects — Muhammad Hisyam Kamil"
 #~ msgid "Result"
 #~ msgstr "Result"
 
-#: src/components/Footer.tsx:121
+#: src/components/Footer.tsx:130
 msgid "Résumé"
 msgstr "Résumé"
 
-#: src/components/portfolio/AboutPreview.tsx:34
+#: src/components/portfolio/AboutPreview.tsx:37
 msgid "Role"
 msgstr "Role"
 
-#: src/routes/_public/credits.tsx:144
+#: src/routes/_public/credits.tsx:146
 msgid "Runtime libraries"
 msgstr "Runtime libraries"
 
-#: src/components/portfolio/Hero.tsx:53
+#: src/components/portfolio/Hero.tsx:115
 msgid "See the work"
 msgstr "See the work"
 
-#: src/components/portfolio/WorkSection.tsx:175
+#: src/components/portfolio/WorkSection.tsx:219
 msgid "Selected work"
 msgstr "Selected work"
 
-#: src/routes/_public/projects.tsx:16
+#: src/routes/_public/projects.tsx:17
 msgid "Selected work from Muhammad Hisyam Kamil: the problem each project answers, the role taken, the stack behind it and where to see the live or source result."
 msgstr "Selected work from Muhammad Hisyam Kamil: the problem each project answers, the role taken, the stack behind it and where to see the live or source result."
 
@@ -291,12 +295,12 @@ msgstr "Selected work from Muhammad Hisyam Kamil: the problem each project answe
 #~ msgid "Stack"
 #~ msgstr "Stack"
 
-#: src/routes/_public/about.tsx:49
+#: src/routes/_public/about.tsx:51
 msgid "Story"
 msgstr "Story"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:124
+#: src/components/Header.tsx:127
 msgid "Switch language to {0}"
 msgstr "Switch language to {0}"
 
@@ -305,15 +309,15 @@ msgstr "Switch language to {0}"
 msgid "Switch theme"
 msgstr "Switch theme"
 
-#: src/components/portfolio/StackSection.tsx:37
+#: src/components/portfolio/StackSection.tsx:40
 msgid "Tech stack"
 msgstr "Tech stack"
 
-#: src/routes/_public/credits.tsx:16
+#: src/routes/_public/credits.tsx:17
 msgid "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."
 msgstr "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."
 
-#: src/routes/_public/credits.tsx:136
+#: src/routes/_public/credits.tsx:138
 msgid "The imagery is the owner's own portrait and a screenshot of Reparin; everything else the site draws on is listed below."
 msgstr "The imagery is the owner's own portrait and a screenshot of Reparin; everything else the site draws on is listed below."
 
@@ -321,11 +325,11 @@ msgstr "The imagery is the owner's own portrait and a screenshot of Reparin; eve
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 msgstr "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 
-#: src/routes/_public/privacy.tsx:44
+#: src/routes/_public/privacy.tsx:46
 msgid "The short version"
 msgstr "The short version"
 
-#: src/routes/_public/privacy.tsx:60
+#: src/routes/_public/privacy.tsx:62
 msgid "The site itself collects nothing. Like any website, the hosts that serve it may keep standard request logs — such as your IP address and browser user agent — for security and operations. Those logs are written by the hosting provider, not by this site, and are not used to identify or profile you."
 msgstr "The site itself collects nothing. Like any website, the hosts that serve it may keep standard request logs — such as your IP address and browser user agent — for security and operations. Those logs are written by the hosting provider, not by this site, and are not used to identify or profile you."
 
@@ -333,15 +337,15 @@ msgstr "The site itself collects nothing. Like any website, the hosts that serve
 #~ msgid "The site ships no photography, illustration, audio or video, and everything else it draws on is listed below."
 #~ msgstr "The site ships no photography, illustration, audio or video, and everything else it draws on is listed below."
 
-#: src/routes/_public/about.tsx:17
+#: src/routes/_public/about.tsx:18
 msgid "The story, experience, education and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
 msgstr "The story, experience, education and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
 
-#: src/components/portfolio/StackSection.tsx:39
+#: src/components/portfolio/StackSection.tsx:42
 msgid "The tools I reach for across the stack, from the interface down to the data."
 msgstr "The tools I reach for across the stack, from the interface down to the data."
 
-#: src/routes/_public/privacy.tsx:47
+#: src/routes/_public/privacy.tsx:49
 msgid "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
 msgstr "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
 
@@ -369,27 +373,27 @@ msgstr "This page could not be found."
 #~ msgid "View projects"
 #~ msgstr "View projects"
 
-#: src/routes/_public/privacy.tsx:57
+#: src/routes/_public/privacy.tsx:59
 msgid "What is collected"
 msgstr "What is collected"
 
-#: src/routes/_public/privacy.tsx:32
+#: src/routes/_public/privacy.tsx:34
 msgid "What this site does and does not collect, in plain language."
 msgstr "What this site does and does not collect, in plain language."
 
-#: src/routes/_public/privacy.tsx:72
+#: src/routes/_public/privacy.tsx:74
 msgid "What your browser remembers"
 msgstr "What your browser remembers"
 
-#: src/components/portfolio/ExperienceSection.tsx:18
+#: src/components/portfolio/ExperienceSection.tsx:21
 msgid "Where I have built, shipped and operated software."
 msgstr "Where I have built, shipped and operated software."
 
-#: src/routes/_public/about.tsx:74
+#: src/routes/_public/about.tsx:76
 msgid "Where I studied"
 msgstr "Where I studied"
 
-#: src/components/portfolio/WorkSection.tsx:174
+#: src/components/portfolio/WorkSection.tsx:218
 msgid "work"
 msgstr "work"
 
@@ -397,6 +401,6 @@ msgstr "work"
 msgid "Work"
 msgstr "Work"
 
-#: src/routes/_public/privacy.tsx:75
+#: src/routes/_public/privacy.tsx:77
 msgid "Your choices are remembered on your own device: the light/dark theme and the high-contrast setting in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
 msgstr "Your choices are remembered on your own device: the light/dark theme and the high-contrast setting in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."

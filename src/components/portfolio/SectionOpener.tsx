@@ -27,13 +27,13 @@ export function SectionOpener({
 }: SectionOpenerProps) {
   const titleClass =
     Heading === 'h1'
-      ? 'font-display text-display leading-[0.98] tracking-[-0.03em] text-foreground'
-      : 'font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground'
+      ? 'font-display text-display leading-[0.94] tracking-[-0.04em] text-foreground'
+      : 'font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground'
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       {label || index ? (
-        <p className="flex items-baseline gap-3 font-mono text-mono text-muted-foreground">
+        <p className="flex items-baseline gap-3 font-mono text-[0.6875rem] tracking-[0.08em] text-muted-foreground">
           {index ? <span className="tabular-nums">{index}</span> : null}
           {label ? <span className="lowercase">{label}</span> : null}
         </p>

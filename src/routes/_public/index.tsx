@@ -6,6 +6,7 @@ import { ContactCta } from '@/components/portfolio/ContactCta'
 import { ExperienceSection } from '@/components/portfolio/ExperienceSection'
 import { Hero } from '@/components/portfolio/Hero'
 import { StackSection } from '@/components/portfolio/StackSection'
+import { Statement } from '@/components/portfolio/Statement'
 import { WorkSection } from '@/components/portfolio/WorkSection'
 import { pageHead } from '@/lib/seo'
 
@@ -28,6 +29,7 @@ export function HomePage() {
     <>
       <Hero />
       <WorkSection />
+      <Statement />
       <StackSection />
       <ExperienceSection />
       <AboutPreview />

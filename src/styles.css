@@ -129,9 +129,9 @@
   and the tightest tracking is -0.03em (above the -0.04em floor).
 */
 @theme {
-  --text-display: clamp(2.75rem, 5vw + 1.15rem, 5.5rem);
-  --text-h2: clamp(1.9rem, 2.5vw + 0.9rem, 3.15rem);
-  --text-h3: clamp(1.4rem, 1.1vw + 0.75rem, 1.9rem);
+  --text-display: clamp(3rem, 5.6vw + 1.1rem, 6rem);
+  --text-h2: clamp(2rem, 2.6vw + 1rem, 3.4rem);
+  --text-h3: clamp(1.45rem, 1.1vw + 0.8rem, 2.05rem);
   --text-lead: clamp(1.075rem, 0.4vw + 0.9rem, 1.25rem);
   --text-body: clamp(0.95rem, 0.2vw + 0.9rem, 1.05rem);
   --text-small: 0.875rem;
@@ -147,13 +147,18 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-optical-sizing: auto;
   }
+  /*
+    Display type is committed, not timid: the grotesque runs at 700 everywhere it is used as a heading (and on the
+    marquee), which is the loudest weight the site uses. Tracking is set tight per component (the display floor is
+    -0.04em) and `text-wrap: balance` keeps the long headings from leaving an orphan.
+  */
   h1,
   h2,
   h3,
   h4,
   .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     font-optical-sizing: auto;
   }
   h1,
@@ -169,36 +174,66 @@
 
 @layer components {
   /*
-    The plotter grid: one coarse graph-paper field of 30px cells drawn as two 1px rails in ~5% ink, faded out by a
-    radial mask so it never competes with the type. Used as a hero/section backdrop.
+    The plotter sheet: a real graph-paper field, not a hint of one. A minor rail every 30px in ~7% ink, a major rail
+    every 150px in ~11%, both faded by a radial mask so the grid is unmistakable in the body of a section and dies off
+    at the edges. `.plotter-grid-invert` swaps the ink for paper so the same motif reads on the inverted CTA band.
   */
-  .plotter-grid {
+  .plotter-grid,
+  .plotter-grid-invert {
+    --grid-minor: color-mix(in oklab, var(--foreground) 7%, transparent);
+    --grid-major: color-mix(in oklab, var(--foreground) 11%, transparent);
     background-image:
       repeating-linear-gradient(
         to right,
-        color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px,
+        var(--grid-major) 0 1px,
+        transparent 1px 150px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        var(--grid-major) 0 1px,
+        transparent 1px 150px
+      ),
+      repeating-linear-gradient(
+        to right,
+        var(--grid-minor) 0 1px,
         transparent 1px 30px
       ),
       repeating-linear-gradient(
         to bottom,
-        color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px,
+        var(--grid-minor) 0 1px,
         transparent 1px 30px
       );
     -webkit-mask-image: radial-gradient(
-      ellipse 90% 80% at 28% 18%,
-      oklch(0 0 0) 0%,
-      transparent 72%
+      ellipse 125% 105% at 50% 22%,
+      oklch(0 0 0) 42%,
+      transparent 94%
     );
     mask-image: radial-gradient(
-      ellipse 90% 80% at 28% 18%,
-      oklch(0 0 0) 0%,
-      transparent 72%
+      ellipse 125% 105% at 50% 22%,
+      oklch(0 0 0) 42%,
+      transparent 94%
+    );
+  }
+
+  .plotter-grid-invert {
+    --grid-minor: color-mix(in oklab, var(--background) 8%, transparent);
+    --grid-major: color-mix(in oklab, var(--background) 12%, transparent);
+    -webkit-mask-image: radial-gradient(
+      ellipse 130% 120% at 50% 40%,
+      oklch(0 0 0) 35%,
+      transparent 95%
+    );
+    mask-image: radial-gradient(
+      ellipse 130% 120% at 50% 40%,
+      oklch(0 0 0) 35%,
+      transparent 95%
     );
   }
 
   /*
-    Registration crop marks on a framed image: four L-shaped ticks at the corners, drawn with the outer element's
-    ::before/::after and an inner `.reg-marks-inner` span's own pseudos. The frame itself is a plain `border-frame`.
+    Registration crop marks on a framed image: four L-shaped ticks that sit *outside* the frame corners, 2px thick with
+    14px arms, drawn with the outer element's ::before/::after and an inner `.reg-marks-inner` span's own pseudos. The
+    frame itself is a plain `border-frame`.
   */
   .reg-marks {
     position: relative;
@@ -213,33 +248,33 @@
   .reg-marks .reg-marks-inner::after {
     content: '';
     position: absolute;
-    width: 0.7rem;
-    height: 0.7rem;
+    width: 0.875rem;
+    height: 0.875rem;
     pointer-events: none;
   }
   .reg-marks::before {
-    top: -1px;
-    left: -1px;
-    border-top: 1px solid var(--frame);
-    border-left: 1px solid var(--frame);
+    top: -0.375rem;
+    left: -0.375rem;
+    border-top: 2px solid var(--frame);
+    border-left: 2px solid var(--frame);
   }
   .reg-marks::after {
-    top: -1px;
-    right: -1px;
-    border-top: 1px solid var(--frame);
-    border-right: 1px solid var(--frame);
+    top: -0.375rem;
+    right: -0.375rem;
+    border-top: 2px solid var(--frame);
+    border-right: 2px solid var(--frame);
   }
   .reg-marks .reg-marks-inner::before {
-    bottom: -1px;
-    left: -1px;
-    border-bottom: 1px solid var(--frame);
-    border-left: 1px solid var(--frame);
+    bottom: -0.375rem;
+    left: -0.375rem;
+    border-bottom: 2px solid var(--frame);
+    border-left: 2px solid var(--frame);
   }
   .reg-marks .reg-marks-inner::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 1px solid var(--frame);
-    border-right: 1px solid var(--frame);
+    bottom: -0.375rem;
+    right: -0.375rem;
+    border-bottom: 2px solid var(--frame);
+    border-right: 2px solid var(--frame);
   }
 
   /* A single full-width hairline in emphasis ink. Used as a whole-section divider, never on every block. */
@@ -275,6 +310,24 @@
 }
 
 /*
+  The one signature interaction: a soft paper-darkening spotlight that follows the pointer over the hero and makes the
+  plotter grid read more strongly under the cursor. Purely pointer-driven — it never runs on its own, so it is not an
+  animation a reduced-motion user is subjected to, and it never hides content.
+*/
+.hero-spot {
+  opacity: 0;
+  background: radial-gradient(
+    circle 16rem at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in oklab, var(--foreground) 9%, transparent),
+    transparent 72%
+  );
+  transition: opacity 0.45s ease;
+}
+[data-spotlight='on'] .hero-spot {
+  opacity: 1;
+}
+
+/*
   Motion. Everything here is an enhancement: the base rules leave content visible, and only `prefers-reduced-motion:
   no-preference` turns the arrivals on, so a reduced-motion or no-CSS browser still sees a complete page.
 */
@@ -300,6 +353,16 @@
   }
 }
 
+/*
+  The reveal box is structural, not motion: `display: block` on the box and its line span keeps the intended line breaks
+  whether or not motion is allowed, so a reduced-motion user reads the same composition. Only the clip box and the rise
+  are behind the motion preference.
+*/
+.reveal-line,
+.reveal-line > span {
+  display: block;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Hero followers (lede, CTAs, socials, portrait) ease in just behind the masked headline lines. */
   .hero-fade {
@@ -307,16 +370,14 @@
     animation-delay: var(--hero-delay, 0s);
   }
 
-  /* Hero mask-reveal: each headline line is wrapped in an overflow-hidden box; the inner span rises into place. */
+  /* Hero mask-reveal: each line is wrapped in an overflow-hidden box; the inner span rises into place. */
   .reveal-line {
-    display: block;
     overflow: hidden;
     /* Pad the clip box past the ascenders/descenders (and pull it back) so tight leading never crops the glyphs. */
     padding-block: 0.12em 0.18em;
     margin-block: -0.12em -0.18em;
   }
   .reveal-line > span {
-    display: block;
     animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: var(--reveal-delay, 0s);
   }
@@ -369,5 +430,26 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* The spotlight is interaction, not animation, so it stays — but it snaps instead of easing. */
+  .hero-spot {
+    transition: none;
+  }
+}
+
+/*
+  The mobile bottom dock is fixed over the page, so the document reserves its height: a jump to an anchor (`#contact`)
+  must not land underneath it. `--dock-height` is the 56px target row; the safe-area inset is added on top. Matches the
+  `md:hidden` dock, hence the max-width query.
+*/
+:root {
+  --dock-height: 3.5rem;
+}
+
+@media (width < 48rem) {
+  html {
+    scroll-padding-bottom: calc(
+      var(--dock-height) + env(safe-area-inset-bottom)
+    );
   }
 }

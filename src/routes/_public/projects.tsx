@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
+import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { WorkRows } from '@/components/portfolio/WorkSection'
 import { PROJECTS } from '@/lib/profile'
@@ -28,8 +29,9 @@ export const Route = createFileRoute('/_public/projects')({
 export function ProjectsPage() {
   return (
     <>
-      <section className="border-b border-frame">
-        <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-frame">
+        <PlotterGrid />
+        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
           <SectionOpener
             as="h1"
             title={<Trans>Projects</Trans>}
@@ -44,7 +46,7 @@ export function ProjectsPage() {
       </section>
 
       <section>
-        <div className="mx-auto max-w-5xl px-5 py-12 md:py-16">
+        <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
           <WorkRows projects={PROJECTS} headingLevel="h2" />
         </div>
       </section>

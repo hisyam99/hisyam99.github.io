@@ -9,9 +9,15 @@ export const Route = createFileRoute('/_public')({
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    /*
+      `pt-16` on `<main>` clears the fixed header. Below `md` the fixed bottom dock covers the viewport bottom, so the
+      page reserves the dock height plus the safe-area inset *below the footer* — the last row on every page (including
+      the footer colophon) sits clear of the dock instead of behind it. The matching `scroll-padding-bottom` lives in
+      `styles.css`.
+    */
+    <div className="flex min-h-screen flex-col pb-[calc(var(--dock-height)_+_env(safe-area-inset-bottom)_+_1.25rem)] md:pb-0">
       <Header />
-      <main className="flex-1 pt-16 pb-20 md:pb-0">
+      <main className="flex-1 pt-16">
         <Outlet />
       </main>
       <Footer />
