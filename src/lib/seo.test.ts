@@ -44,12 +44,22 @@ describe('buildStructuredData', () => {
   const ofType = (graph: readonly Record<string, unknown>[], type: string) =>
     graph.filter((node) => node['@type'] === type)
 
-  test('always describes the Person and the WebSite, with Person as publisher', () => {
+  test('always describes the Person, Organization and WebSite, wired together', () => {
     const graph = nodes(projectsSeo)
 
     expect(ofType(graph, 'Person')).toHaveLength(1)
+    expect(ofType(graph, 'Organization')).toHaveLength(1)
+
+    const person = ofType(graph, 'Person')[0]
+    expect(person?.['email']).toBe('contact@hisyam.net')
+    expect(person?.['worksFor']).toEqual({
+      '@id': 'https://hisyam.net/#organization',
+    })
+
     const website = ofType(graph, 'WebSite')[0]
-    expect(website?.['publisher']).toEqual({ '@id': 'https://hisyam.net/#person' })
+    expect(website?.['publisher']).toEqual({
+      '@id': 'https://hisyam.net/#organization',
+    })
   })
 
   test('uses ProfilePage on the home page and WebPage elsewhere', () => {

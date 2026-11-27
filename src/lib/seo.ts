@@ -1,10 +1,10 @@
 /**
  * Everything a crawler needs, in one place, per page.
  *
- * The graph follows the shape search engines expect today: one `Person` (the owner) and one `WebSite` for the whole
- * site, the page itself (`ProfilePage` on `/`, `WebPage` elsewhere), a `BreadcrumbList` that spells out where a
- * subpage sits, and an `ItemList` of the projects on `/projects`. A page states its **own** canonical: pointing every
- * page at the home page would keep the subpages out of the index.
+ * The graph follows the shape search engines expect today: one `Person` (the owner), one `Organization` (his practice)
+ * and one `WebSite` for the whole site, the page itself (`ProfilePage` on `/`, `WebPage` elsewhere), a `BreadcrumbList`
+ * that spells out where a subpage sits, and an `ItemList` of the projects on `/projects`. A page states its **own**
+ * canonical: pointing every page at the home page would keep the subpages out of the index.
  */
 
 import type { Project } from '@/lib/profile'
@@ -19,6 +19,7 @@ import {
 } from '@/lib/site'
 
 const PERSON_ID = `${SITE_URL}/#person`
+const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
 
 /**
@@ -45,7 +46,7 @@ function absolute(path: string) {
   return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`
 }
 
-/** The JSON-LD graph for one page: `Person` + `WebSite` everywhere, the page node, its breadcrumb trail and items. */
+/** The JSON-LD graph for one page: `Person` + `Organization` + `WebSite` everywhere, the page node, its breadcrumb trail and items. */
 export function buildStructuredData({
   path,
   title,
@@ -64,7 +65,17 @@ export function buildStructuredData({
       url: `${SITE_URL}/`,
       jobTitle: ROLE,
       description: TAGLINE,
-      email: `mailto:${CONTACT_EMAIL}`,
+      email: CONTACT_EMAIL,
+      sameAs: [GITHUB_URL, LINKEDIN_URL],
+      worksFor: { '@id': ORG_ID },
+    },
+    {
+      '@type': 'Organization',
+      '@id': ORG_ID,
+      name: OWNER_NAME,
+      url: `${SITE_URL}/`,
+      email: CONTACT_EMAIL,
+      founder: { '@id': PERSON_ID },
       sameAs: [GITHUB_URL, LINKEDIN_URL],
     },
     {
@@ -73,7 +84,7 @@ export function buildStructuredData({
       url: `${SITE_URL}/`,
       name: `${OWNER_NAME} — ${ROLE}`,
       inLanguage: 'en',
-      publisher: { '@id': PERSON_ID },
+      publisher: { '@id': ORG_ID },
     },
     path === '/'
       ? {
@@ -159,7 +170,7 @@ export function pageHead(seo: PageSeo): {
       content:
         'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     },
-    { property: 'og:type', content: 'website' },
+    { property: 'og:type', content: seo.path === '/' ? 'profile' : 'website' },
     { property: 'og:site_name', content: OWNER_NAME },
     { property: 'og:url', content: url },
     { property: 'og:title', content: seo.title },
