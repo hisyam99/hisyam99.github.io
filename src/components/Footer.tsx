@@ -4,18 +4,20 @@ import { Link } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { FileText, Mail } from 'lucide-react'
 
+import { Logo } from '@/components/Logo'
 import { PRIMARY_NAV } from '@/lib/nav'
 import {
   CONTACT_EMAIL,
   OWNER_NAME,
   RESUME_URL,
   SOCIALS,
+  TAGLINE,
   type Social,
 } from '@/lib/site'
 
 /**
- * Accessible name per social is the visible label from `SOCIALS` (a proper noun rendered as data, like the Hero and the
- * contact page). The brand marks are inline so the site does not pull in a second icon set for two glyphs.
+ * Accessible name per social is the visible label from `SOCIALS` (a proper noun rendered as data, like the Hero). The
+ * brand marks are inline so the site does not pull in a second icon set for two glyphs.
  */
 const SOCIAL_ICONS: Record<
   Social['icon'],
@@ -62,14 +64,17 @@ export function Footer() {
   const { t } = useLingui()
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="flex flex-col gap-2">
-          <p className="font-display text-lg text-foreground">{OWNER_NAME}</p>
+    <footer className="border-t border-frame bg-surface">
+      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="flex flex-col gap-3">
+          <Logo to="/" />
+          <p className="max-w-[34ch] text-small leading-relaxed text-muted-foreground">
+            {TAGLINE}
+          </p>
         </div>
 
-        <nav className="flex flex-col gap-2 text-sm" aria-label={t`Footer`}>
-          <p className="font-display text-foreground">
+        <nav className="flex flex-col gap-3 text-small" aria-label={t`Footer`}>
+          <p className="font-mono text-mono text-muted-foreground">
             <Trans>Explore</Trans>
           </p>
           {PRIMARY_NAV.map((link) => (
@@ -79,8 +84,8 @@ export function Footer() {
           ))}
         </nav>
 
-        <div className="flex flex-col gap-2 text-sm">
-          <p className="font-display text-foreground">
+        <div className="flex flex-col gap-3 text-small">
+          <p className="font-mono text-mono text-muted-foreground">
             <Trans>Get in touch</Trans>
           </p>
           <a
@@ -119,7 +124,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 pb-8 text-xs text-muted-foreground">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border px-5 py-6 font-mono text-mono text-muted-foreground">
         <p>
           &copy; <CurrentYear /> {OWNER_NAME}
         </p>

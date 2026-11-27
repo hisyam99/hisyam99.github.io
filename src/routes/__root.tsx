@@ -12,8 +12,9 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { getContrastScript } from '@/components/contrast-toggle'
 import { activateLocale, getStoredLocale } from '@/i18n'
 
-import '@fontsource-variable/plus-jakarta-sans'
-import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/hanken-grotesk'
+import '@fontsource-variable/jetbrains-mono'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRouteWithContext<{

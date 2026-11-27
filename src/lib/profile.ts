@@ -15,7 +15,12 @@ export type Project = {
   role: string
   stack: readonly string[]
   links: { live?: string; code?: string }
+  /** Real screenshot, when one exists. Only Reparin has one; the other rows are typographic. */
   image?: string
+  /** Smaller sibling of `image`, used as the `srcset` candidate for narrow viewports. */
+  imageSmall?: string
+  /** Descriptive alt for `image`. In English like the rest of this file, and rendered as data. */
+  imageAlt?: string
 }
 
 export const PROJECTS: readonly Project[] = [
@@ -30,6 +35,9 @@ export const PROJECTS: readonly Project[] = [
       live: 'https://reparin.my.id',
       code: 'https://github.com/hisyam99/reparin',
     },
+    image: '/work/reparin-1600.png',
+    imageSmall: '/work/reparin-800.png',
+    imageAlt: 'The Reparin marketplace home page',
   },
   {
     slug: 'reparatech',

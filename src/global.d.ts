@@ -1,4 +1,6 @@
-declare module '@fontsource-variable/plus-jakarta-sans'
+declare module '@fontsource-variable/bricolage-grotesque'
+declare module '@fontsource-variable/hanken-grotesk'
+declare module '@fontsource-variable/jetbrains-mono'
 
 /**
  * The build-time environment. Every one of these is inlined into the bundle by `rsbuild build` — nothing is read at

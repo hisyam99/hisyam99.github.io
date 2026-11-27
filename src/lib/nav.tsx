@@ -6,7 +6,7 @@ import { Trans } from '@lingui/react/macro'
  */
 export const PRIMARY_NAV = [
   { to: '/' as const, label: <Trans>Home</Trans> },
-  { to: '/projects' as const, label: <Trans>Projects</Trans> },
+  { to: '/projects' as const, label: <Trans>Work</Trans> },
   { to: '/about' as const, label: <Trans>About</Trans> },
   { to: '/contact' as const, label: <Trans>Contact</Trans> },
 ]

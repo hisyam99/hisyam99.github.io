@@ -3,7 +3,7 @@ import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight } from 'lucide-react'
 
-import { SectionHeading } from '@/components/portfolio/SectionHeading'
+import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
 import { CONTACT_EMAIL, SOCIALS } from '@/lib/site'
 
@@ -28,9 +28,8 @@ export function ContactPage() {
     <>
       <section className="border-b border-frame">
         <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
-          <SectionHeading
+          <SectionOpener
             as="h1"
-            eyebrow={<Trans>Contact</Trans>}
             title={<Trans>Get in touch</Trans>}
             description={
               <Trans>
@@ -45,19 +44,23 @@ export function ContactPage() {
       <section>
         <div className="mx-auto grid max-w-5xl gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
           <div className="flex flex-col gap-4">
-            <h2 className="font-display text-2xl text-foreground">
+            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
               <Trans>Email</Trans>
             </h2>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex w-fit items-center gap-2 border-b border-frame pb-0.5 font-display text-xl text-foreground transition-colors hover:text-muted-foreground md:text-2xl"
+              className="group inline-flex w-fit items-center gap-2 font-display text-h3 text-foreground underline decoration-1 underline-offset-[6px] hover:decoration-2"
             >
               {CONTACT_EMAIL}
+              <ArrowUpRight
+                className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h2 className="font-display text-2xl text-foreground">
+            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
               <Trans>Elsewhere</Trans>
             </h2>
             <ul className="flex flex-col">
@@ -67,11 +70,11 @@ export function ContactPage() {
                     href={social.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group flex items-center justify-between gap-4 py-4 text-foreground transition-colors hover:text-muted-foreground"
+                    className="group flex items-center justify-between gap-4 py-4 text-foreground hover:text-muted-foreground"
                   >
-                    <span className="font-display text-lg">{social.label}</span>
+                    <span className="font-display text-h3">{social.label}</span>
                     <ArrowUpRight
-                      className="size-4 shrink-0"
+                      className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </a>

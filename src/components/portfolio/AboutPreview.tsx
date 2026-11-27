@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
+import { ArrowRight } from 'lucide-react'
 
-import { SectionHeading } from '@/components/portfolio/SectionHeading'
+import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { EXPERIENCE, SKILLS } from '@/lib/profile'
 import { ROLE } from '@/lib/site'
 
@@ -9,15 +10,14 @@ const FOCUS = SKILLS.map((skill) => skill.group).join(' · ')
 const CURRENT = EXPERIENCE[0]
 
 /**
- * A short "about" that points at the full story: an authored lede plus three facts read from the content model
- * (role, the skill groups and what is currently being built).
+ * A short "about" that points at the full story: an authored lede plus three plain data pairs read from the content
+ * model (role, the skill groups and what is being built now). No label, no cards — just the statement and the facts.
  */
 export function AboutPreview() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto flex max-w-5xl flex-col gap-10 px-5 py-16 md:py-24">
-        <SectionHeading
-          eyebrow={<Trans>About</Trans>}
+        <SectionOpener
           title={<Trans>How I work</Trans>}
           description={
             <Trans>
@@ -28,24 +28,24 @@ export function AboutPreview() {
           }
         />
 
-        <dl className="grid gap-6 sm:grid-cols-3">
-          <div className="flex flex-col gap-1 border-t border-frame pt-4">
-            <dt className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
+        <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+          <div className="flex flex-col gap-2 border-t border-frame pt-4">
+            <dt className="font-mono text-mono text-muted-foreground">
               <Trans>Role</Trans>
             </dt>
-            <dd className="text-sm text-foreground">{ROLE}</dd>
+            <dd className="text-body text-foreground">{ROLE}</dd>
           </div>
-          <div className="flex flex-col gap-1 border-t border-frame pt-4">
-            <dt className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
+          <div className="flex flex-col gap-2 border-t border-frame pt-4">
+            <dt className="font-mono text-mono text-muted-foreground">
               <Trans>Focus</Trans>
             </dt>
-            <dd className="text-sm text-foreground">{FOCUS}</dd>
+            <dd className="text-body text-foreground">{FOCUS}</dd>
           </div>
-          <div className="flex flex-col gap-1 border-t border-frame pt-4">
-            <dt className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
-              <Trans>Currently building</Trans>
+          <div className="flex flex-col gap-2 border-t border-frame pt-4">
+            <dt className="font-mono text-mono text-muted-foreground">
+              <Trans>Now</Trans>
             </dt>
-            <dd className="text-sm text-foreground">
+            <dd className="text-body text-foreground">
               {CURRENT ? CURRENT.org : null}
             </dd>
           </div>
@@ -54,9 +54,13 @@ export function AboutPreview() {
         <p>
           <Link
             to="/about"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="group inline-flex items-center gap-1 text-small text-muted-foreground hover:text-foreground"
           >
-            <Trans>More about me</Trans> <span aria-hidden="true">→</span>
+            <Trans>More about me</Trans>
+            <ArrowRight
+              className="size-3.5 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </p>
       </div>

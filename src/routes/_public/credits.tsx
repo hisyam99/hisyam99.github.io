@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
+import type { ReactNode } from 'react'
 
-import { SectionHeading } from '@/components/portfolio/SectionHeading'
+import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
 import { OWNER_NAME } from '@/lib/site'
 
@@ -28,13 +29,18 @@ type Credit = { name: string; detail?: string; license: string }
 
 const FONTS: readonly Credit[] = [
   {
-    name: 'Plus Jakarta Sans (variable)',
-    detail: '@fontsource-variable/plus-jakarta-sans · Tokotype',
+    name: 'Bricolage Grotesque (variable)',
+    detail: '@fontsource-variable/bricolage-grotesque · Mathieu Triay',
     license: 'OFL 1.1',
   },
   {
-    name: 'Space Grotesk (variable)',
-    detail: '@fontsource-variable/space-grotesk · Florian Karsten',
+    name: 'Hanken Grotesk (variable)',
+    detail: '@fontsource-variable/hanken-grotesk · Alfredo Marco Pradil',
+    license: 'OFL 1.1',
+  },
+  {
+    name: 'JetBrains Mono (variable)',
+    detail: '@fontsource-variable/jetbrains-mono · JetBrains',
     license: 'OFL 1.1',
   },
   {
@@ -68,21 +74,21 @@ const TOOLING: readonly Credit[] = [
 
 function CreditList({ items }: Readonly<{ items: readonly Credit[] }>) {
   return (
-    <dl className="grid gap-px overflow-hidden rounded-lg border border-frame bg-border sm:grid-cols-2">
+    <dl className="flex flex-col">
       {items.map((item) => (
         <div
           key={item.name}
-          className="flex flex-col gap-1 bg-card p-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+          className="flex flex-col gap-1 border-t border-border py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
         >
-          <dt className="text-sm text-foreground">
+          <dt className="text-body text-foreground">
             {item.name}
             {item.detail ? (
-              <span className="mt-0.5 block font-mono text-xs text-muted-foreground">
+              <span className="mt-0.5 block font-mono text-mono text-muted-foreground">
                 {item.detail}
               </span>
             ) : null}
           </dt>
-          <dd className="shrink-0 font-mono text-xs text-muted-foreground">
+          <dd className="shrink-0 font-mono text-mono text-muted-foreground">
             {item.license}
           </dd>
         </div>
@@ -91,14 +97,27 @@ function CreditList({ items }: Readonly<{ items: readonly Credit[] }>) {
   )
 }
 
+function CreditGroup({
+  title,
+  items,
+}: Readonly<{ title: ReactNode; items: readonly Credit[] }>) {
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
+        {title}
+      </h2>
+      <CreditList items={items} />
+    </div>
+  )
+}
+
 export function CreditsPage() {
   return (
     <>
       <section className="border-b border-frame">
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
-          <SectionHeading
+          <SectionOpener
             as="h1"
-            eyebrow={<Trans>Colophon</Trans>}
             title={<Trans>Credits</Trans>}
             description={
               <Trans>
@@ -112,34 +131,23 @@ export function CreditsPage() {
 
       <section>
         <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-16 md:py-24">
-          <p className="max-w-3xl leading-relaxed text-muted-foreground">
+          <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
             <Trans>Built and written by</Trans> {OWNER_NAME}.{' '}
             <Trans>
-              The site ships no photography, illustration, audio or video, and
-              everything else it draws on is listed below.
+              The imagery is the owner's own portrait and a screenshot of
+              Reparin; everything else the site draws on is listed below.
             </Trans>
           </p>
 
-          <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl text-foreground">
-              <Trans>Fonts and marks</Trans>
-            </h2>
-            <CreditList items={FONTS} />
-          </div>
-
-          <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl text-foreground">
-              <Trans>Runtime libraries</Trans>
-            </h2>
-            <CreditList items={RUNTIME} />
-          </div>
-
-          <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl text-foreground">
-              <Trans>Build, test and tooling</Trans>
-            </h2>
-            <CreditList items={TOOLING} />
-          </div>
+          <CreditGroup title={<Trans>Fonts and marks</Trans>} items={FONTS} />
+          <CreditGroup
+            title={<Trans>Runtime libraries</Trans>}
+            items={RUNTIME}
+          />
+          <CreditGroup
+            title={<Trans>Build, test and tooling</Trans>}
+            items={TOOLING}
+          />
         </div>
       </section>
     </>

@@ -1,6 +1,12 @@
-import { useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
-import { Languages, Menu, X } from 'lucide-react'
+import {
+  FolderKanban,
+  House,
+  Languages,
+  Mail,
+  UserRound,
+  type LucideIcon,
+} from 'lucide-react'
 import { useLingui } from '@lingui/react/macro'
 
 import { ContrastToggle } from '@/components/contrast-toggle'
@@ -17,91 +23,121 @@ import {
 import { PRIMARY_NAV } from '@/lib/nav'
 import { cn } from '@/lib/utils'
 
-/** The fixed shell bar: wordmark, primary nav, the three controls and the mobile menu. */
-export function Header() {
-  const { pathname } = useLocation()
-  const { i18n, t } = useLingui()
-  const [open, setOpen] = useState(false)
+/** Icons for the mobile bottom dock, keyed by destination. */
+const DOCK_ICONS: Record<string, LucideIcon> = {
+  '/': House,
+  '/projects': FolderKanban,
+  '/about': UserRound,
+  '/contact': Mail,
+}
 
-  const currentLocale = (i18n.locale || DEFAULT_LOCALE) as Locale
-  const other = getOppositeLocale(currentLocale)
+function isActive(pathname: string, to: string) {
+  return to === '/' ? pathname === '/' : pathname.startsWith(to)
+}
+
+/**
+ * The bottom dock, shown under `md` only: a fixed paper card on ink hairlines with the four destinations and a theme
+ * button, each a 44px-plus target and padded clear of the home indicator. It is a sibling of `<header>` rather than
+ * inside it, so the page has one banner landmark.
+ */
+function Dock() {
+  const { pathname } = useLocation()
+  const { t } = useLingui()
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto grid h-16 max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-        <div className="min-w-0">
-          <Logo to="/" />
-        </div>
-
-        <nav className="hidden items-center gap-1 md:flex" aria-label={t`Main`}>
-          {PRIMARY_NAV.map((link) => {
-            const active =
-              link.to === '/' ? pathname === '/' : pathname.startsWith(link.to)
-            return (
-              // Typed router links: `/projects`, `/about` and `/contact` exist as of Task 6, so the nav navigates
-              // client-side without a full document load.
+    <nav
+      aria-label={t`Main`}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+    >
+      <ul className="mx-auto flex max-w-5xl items-stretch justify-around px-1">
+        {PRIMARY_NAV.map((link) => {
+          const Icon = DOCK_ICONS[link.to] ?? House
+          const active = isActive(pathname, link.to)
+          return (
+            <li key={link.to} className="flex-1">
               <Link
-                key={link.to}
                 to={link.to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex h-9 items-center rounded-lg px-3 text-sm transition-colors',
-                  active
-                    ? 'bg-accent text-accent-foreground'
-                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 px-1 font-mono text-mono',
+                  active ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >
+                <Icon className="size-5" aria-hidden="true" />
                 {link.label}
               </Link>
-            )
-          })}
-        </nav>
+            </li>
+          )
+        })}
+        <li className="flex flex-1 items-stretch justify-center">
+          <ModeToggle className="h-auto min-h-14 w-full rounded-none" />
+        </li>
+      </ul>
+    </nav>
+  )
+}
 
-        <div className="flex items-center justify-end gap-1.5">
-          <Button
-            variant="outline"
-            size="icon-sm"
-            className="w-auto gap-1.5 px-3"
-            onClick={() => activateLocale(i18n, other)}
-            title={LOCALE_LABELS[other]}
-            aria-label={t`Switch language to ${LOCALE_LABELS[other]}`}
-          >
-            <Languages className="size-4" />
-            <span className="font-display min-w-4 text-center text-[12px] leading-none">
-              {LOCALE_LABELS[other]}
-            </span>
-          </Button>
-          <ContrastToggle />
-          <ModeToggle />
-          <Button
-            variant="outline"
-            size="icon-sm"
-            className="md:hidden"
-            aria-expanded={open}
-            aria-label={t`Toggle navigation menu`}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
-          </Button>
-        </div>
-      </div>
+/** The top bar: wordmark, the primary nav (Work / About / Contact) and the language, contrast and theme controls. */
+export function Header() {
+  const { pathname } = useLocation()
+  const { i18n, t } = useLingui()
 
-      {open ? (
-        <div className="border-t border-border bg-surface px-5 py-4 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label={t`Main`}>
-            {PRIMARY_NAV.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
+  const currentLocale = (i18n.locale || DEFAULT_LOCALE) as Locale
+  const other = getOppositeLocale(currentLocale)
+  // The desktop bar drops Home (the wordmark is the way home); the dock keeps all four destinations.
+  const desktopNav = PRIMARY_NAV.filter((link) => link.to !== '/')
+
+  return (
+    <>
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5">
+          <Logo to="/" />
+
+          <nav
+            className="hidden items-center gap-1 md:flex"
+            aria-label={t`Main`}
+          >
+            {desktopNav.map((link) => {
+              const active = isActive(pathname, link.to)
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'inline-flex h-9 items-center rounded-md px-3 text-small',
+                    active
+                      ? 'text-foreground'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </nav>
+
+          <div className="flex items-center gap-1.5">
+            <Button
+              variant="outline"
+              size="icon-sm"
+              className="w-auto gap-1.5 px-3"
+              onClick={() => activateLocale(i18n, other)}
+              title={LOCALE_LABELS[other]}
+              aria-label={t`Switch language to ${LOCALE_LABELS[other]}`}
+            >
+              <Languages className="size-4" />
+              <span className="font-display min-w-4 text-center text-[12px] leading-none">
+                {LOCALE_LABELS[other]}
+              </span>
+            </Button>
+            <ContrastToggle />
+            <ModeToggle className="hidden md:inline-flex" />
+          </div>
         </div>
-      ) : null}
-    </header>
+      </header>
+
+      <Dock />
+    </>
   )
 }

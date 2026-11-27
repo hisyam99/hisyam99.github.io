@@ -8,17 +8,15 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/components/portfolio/FeaturedProjects.tsx:24
+#: src/components/portfolio/WorkSection.tsx:177
 msgid "A few things I have designed, built and shipped."
 msgstr "Beberapa hal yang saya rancang, bangun, dan luncurkan."
 
-#: src/routes/_public/about.tsx:38
+#: src/routes/_public/about.tsx:37
 msgid "A software engineer who works across the whole product, from the interface down to the infrastructure behind it."
 msgstr "Seorang software engineer yang menggarap seluruh produk, dari antarmuka sampai infrastruktur di baliknya."
 
-#: src/components/portfolio/AboutPreview.tsx:20
 #: src/lib/nav.tsx:10
-#: src/routes/_public/about.tsx:35
 msgid "About"
 msgstr "Tentang"
 
@@ -26,33 +24,31 @@ msgstr "Tentang"
 msgid "About — Muhammad Hisyam Kamil"
 msgstr "Tentang — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/FeaturedProjects.tsx:31
+#: src/components/portfolio/WorkSection.tsx:184
 msgid "All projects"
 msgstr "Semua proyek"
 
-#: src/components/NotFound.tsx:12
+#: src/components/NotFound.tsx:23
 msgid "Back to home"
 msgstr "Kembali ke beranda"
 
-#: src/routes/_public/credits.tsx:139
+#: src/routes/_public/credits.tsx:148
 msgid "Build, test and tooling"
 msgstr "Build, tes, dan perkakas"
 
-#: src/routes/_public/credits.tsx:116
+#: src/routes/_public/credits.tsx:135
 msgid "Built and written by"
 msgstr "Dibangun dan ditulis oleh"
 
-#: src/components/portfolio/FeaturedProjects.tsx:83
+#: src/components/portfolio/WorkSection.tsx:37
 msgid "Code"
 msgstr "Kode"
 
 #: src/routes/_public/credits.tsx:101
-msgid "Colophon"
-msgstr "Kolofon"
+#~ msgid "Colophon"
+#~ msgstr "Kolofon"
 
-#: src/components/portfolio/ContactCta.tsx:18
 #: src/lib/nav.tsx:11
-#: src/routes/_public/contact.tsx:33
 msgid "Contact"
 msgstr "Kontak"
 
@@ -64,70 +60,73 @@ msgstr "Kontak — Muhammad Hisyam Kamil"
 msgid "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Hubungi Muhammad Hisyam Kamil lewat email, atau temukan dia di GitHub dan LinkedIn. Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
 
-#: src/components/Footer.tsx:132
-#: src/routes/_public/credits.tsx:102
+#: src/components/Footer.tsx:137
+#: src/routes/_public/credits.tsx:121
 msgid "Credits"
 msgstr "Kredit"
 
-#: src/routes/_public/credits.tsx:13
+#: src/routes/_public/credits.tsx:14
 msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Kredit — Muhammad Hisyam Kamil"
 
 #: src/components/portfolio/AboutPreview.tsx:46
-msgid "Currently building"
-msgstr "Sedang dibangun"
+#~ msgid "Currently building"
+#~ msgstr "Sedang dibangun"
 
-#: src/routes/_public/projects.tsx:39
+#: src/components/portfolio/Hero.tsx:36
+msgid "Designs that ship."
+msgstr "Desain yang benar-benar dirilis."
+
+#: src/routes/_public/projects.tsx:37
 msgid "Each project as a case study: the problem it answers, the role I took, the stack behind it and where to see the result."
 msgstr "Setiap proyek sebagai studi kasus: masalah yang dijawabnya, peran yang saya ambil, stack di baliknya, dan di mana hasilnya bisa dilihat."
 
 #: src/routes/_public/about.tsx:76
-msgid "Education"
-msgstr "Pendidikan"
+#~ msgid "Education"
+#~ msgstr "Pendidikan"
 
-#: src/routes/_public/contact.tsx:61
+#: src/routes/_public/contact.tsx:64
 msgid "Elsewhere"
 msgstr "Di tempat lain"
 
-#: src/routes/_public/contact.tsx:49
+#: src/routes/_public/contact.tsx:48
 msgid "Email"
 msgstr "Email"
 
-#: src/routes/_public/privacy.tsx:89
+#: src/routes/_public/privacy.tsx:88
 msgid "Email and external links"
 msgstr "Email dan tautan eksternal"
 
-#: src/routes/_public/credits.tsx:104
+#: src/routes/_public/credits.tsx:123
 msgid "Everything this site is built with, and the open-source licences each piece is released under."
 msgstr "Semua yang dipakai untuk membangun situs ini, dan lisensi open-source masing-masing komponennya."
 
-#: src/components/portfolio/Experience.tsx:16
+#: src/components/portfolio/ExperienceSection.tsx:16
 msgid "Experience"
 msgstr "Pengalaman"
 
-#: src/components/Footer.tsx:73
+#: src/components/Footer.tsx:78
 msgid "Explore"
 msgstr "Jelajahi"
 
 #: src/components/portfolio/FeaturedProjects.tsx:22
-msgid "Featured projects"
-msgstr "Proyek unggulan"
+#~ msgid "Featured projects"
+#~ msgstr "Proyek unggulan"
 
 #: src/components/portfolio/AboutPreview.tsx:40
 msgid "Focus"
 msgstr "Fokus"
 
-#: src/routes/_public/credits.tsx:125
+#: src/routes/_public/credits.tsx:142
 msgid "Fonts and marks"
 msgstr "Font dan lambang"
 
-#: src/components/Footer.tsx:71
+#: src/components/Footer.tsx:76
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/Footer.tsx:84
-#: src/components/portfolio/Hero.tsx:28
-#: src/routes/_public/contact.tsx:34
+#: src/components/Footer.tsx:89
+#: src/routes/_public/contact.tsx:33
 msgid "Get in touch"
 msgstr "Hubungi saya"
 
@@ -147,7 +146,7 @@ msgstr "Cara saya bekerja"
 msgid "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 msgstr "Bagaimana portofolio statis ini menangani data Anda: tanpa akun, tanpa analitik, dan tanpa pelacakan, dan hanya preferensi yang diingat oleh browser Anda sendiri."
 
-#: src/routes/_public/about.tsx:53
+#: src/routes/_public/about.tsx:52
 msgid "I like the whole path of a product: shaping the interface, modelling the data and getting it to production. Most of my work is TypeScript and Go, and I care as much about how it feels to use as about how it holds up under real traffic."
 msgstr "Saya menyukai keseluruhan alur sebuah produk: membentuk antarmuka, memodelkan data, dan membawanya ke produksi. Sebagian besar pekerjaan saya adalah TypeScript dan Go, dan saya peduli sama besar pada bagaimana rasanya dipakai maupun bagaimana ia bertahan di bawah trafik nyata."
 
@@ -155,11 +154,11 @@ msgstr "Saya menyukai keseluruhan alur sebuah produk: membentuk antarmuka, memod
 msgid "I take products from an empty repository to production, treating accessibility, internationalisation and performance as first-class from the first commit."
 msgstr "Saya membawa produk dari repositori kosong sampai produksi, memperlakukan aksesibilitas, internasionalisasi, dan performa sebagai prioritas utama sejak commit pertama."
 
-#: src/routes/_public/about.tsx:61
+#: src/routes/_public/about.tsx:60
 msgid "I write for the people who come after me — accessible markup, internationalisation and a fast first paint are part of the definition of done, not a later clean-up. Building and running my own products keeps that feedback loop honest."
 msgstr "Saya menulis untuk orang-orang yang datang setelah saya — markup yang aksesibel, internasionalisasi, dan first paint yang cepat adalah bagian dari definisi selesai, bukan pembersihan belakangan. Membangun dan menjalankan produk sendiri menjaga umpan balik itu tetap jujur."
 
-#: src/routes/_public/privacy.tsx:92
+#: src/routes/_public/privacy.tsx:91
 msgid "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 msgstr "Jika Anda mengirim email kepada saya, pesan dan alamat Anda ditangani oleh penyedia email agar saya bisa membalas. Tautan ke GitHub, LinkedIn, dan situs lain membawa Anda ke layanan dengan kebijakan privasi masing-masing, yang tidak saya kendalikan."
 
@@ -168,32 +167,34 @@ msgstr "Jika Anda mengirim email kepada saya, pesan dan alamat Anda ditangani ol
 msgid "Increase contrast"
 msgstr "Tingkatkan kontras"
 
-#: src/routes/_public/privacy.tsx:108
+#: src/routes/_public/privacy.tsx:107
 msgid "Last updated November 2026."
 msgstr "Terakhir diperbarui November 2026."
 
-#: src/components/Footer.tsx:127
-#: src/routes/_public/credits.tsx:17
+#: src/components/Footer.tsx:132
+#: src/routes/_public/credits.tsx:18
 #: src/routes/_public/privacy.tsx:17
-#: src/routes/_public/privacy.tsx:30
 msgid "Legal"
 msgstr "Legal"
 
 #: src/components/portfolio/ContactCta.tsx:19
-msgid "Let's build something"
-msgstr "Mari membangun sesuatu"
+#~ msgid "Let's build something"
+#~ msgstr "Mari membangun sesuatu"
+
+#: src/components/portfolio/ContactCta.tsx:15
+msgid "Let's build something."
+msgstr "Mari membangun sesuatu."
 
 #: src/components/Footer.tsx:59
 #~ msgid "LinkedIn"
 #~ msgstr "LinkedIn"
 
-#: src/components/portfolio/FeaturedProjects.tsx:72
-#: src/routes/_public/projects.tsx:116
+#: src/components/portfolio/WorkSection.tsx:22
 msgid "Live"
 msgstr "Live"
 
-#: src/components/Header.tsx:36
-#: src/components/Header.tsx:91
+#: src/components/Header.tsx:49
+#: src/components/Header.tsx:96
 msgid "Main"
 msgstr "Utama"
 
@@ -202,14 +203,14 @@ msgid "More about me"
 msgstr "Selengkapnya tentang saya"
 
 #: src/components/portfolio/ContactCta.tsx:34
-msgid "More ways to reach me"
-msgstr "Cara lain menghubungi saya"
+#~ msgid "More ways to reach me"
+#~ msgstr "Cara lain menghubungi saya"
 
-#: src/routes/_public/about.tsx:36
+#: src/routes/_public/about.tsx:35
 msgid "Muhammad Hisyam Kamil"
 msgstr "Muhammad Hisyam Kamil"
 
-#: src/routes/__root.tsx:33
+#: src/routes/__root.tsx:34
 #: src/routes/_public/index.tsx:17
 msgid "Muhammad Hisyam Kamil — Software Engineer"
 msgstr "Muhammad Hisyam Kamil — Software Engineer"
@@ -218,16 +219,28 @@ msgstr "Muhammad Hisyam Kamil — Software Engineer"
 msgid "Muhammad Hisyam Kamil is a software engineer who builds fast, accessible web products end to end — from the interface down to the infrastructure behind it."
 msgstr "Muhammad Hisyam Kamil adalah software engineer yang membangun produk web yang cepat dan aksesibel secara menyeluruh — dari antarmuka sampai infrastruktur di baliknya."
 
-#: src/routes/_public/contact.tsx:36
+#: src/components/NotFound.tsx:14
+msgid "Not found."
+msgstr "Tidak ditemukan."
+
+#: src/components/portfolio/AboutPreview.tsx:46
+msgid "Now"
+msgstr "Sekarang"
+
+#: src/components/portfolio/ContactCta.tsx:19
+msgid "Open to full-stack product work, collaborations and interesting problems."
+msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
+
+#: src/routes/_public/contact.tsx:35
 msgid "Open to full-stack product work, collaborations and interesting problems. Email is the fastest way to reach me."
 msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik. Email adalah cara tercepat untuk menghubungi saya."
 
 #: src/components/portfolio/ContactCta.tsx:21
-msgid "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
-msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik. Cara tercepat untuk menghubungi saya adalah email."
+#~ msgid "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
+#~ msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik. Cara tercepat untuk menghubungi saya adalah email."
 
-#: src/components/Footer.tsx:129
-#: src/routes/_public/privacy.tsx:31
+#: src/components/Footer.tsx:134
+#: src/routes/_public/privacy.tsx:30
 msgid "Privacy"
 msgstr "Privasi"
 
@@ -235,8 +248,7 @@ msgstr "Privasi"
 msgid "Privacy — Muhammad Hisyam Kamil"
 msgstr "Privasi — Muhammad Hisyam Kamil"
 
-#: src/lib/nav.tsx:9
-#: src/routes/_public/projects.tsx:37
+#: src/routes/_public/projects.tsx:35
 msgid "Projects"
 msgstr "Proyek"
 
@@ -245,24 +257,26 @@ msgid "Projects — Muhammad Hisyam Kamil"
 msgstr "Proyek — Muhammad Hisyam Kamil"
 
 #: src/routes/_public/projects.tsx:102
-msgid "Result"
-msgstr "Hasil"
+#~ msgid "Result"
+#~ msgstr "Hasil"
 
-#: src/components/Footer.tsx:116
+#: src/components/Footer.tsx:121
 msgid "Résumé"
 msgstr "Resume"
 
 #: src/components/portfolio/AboutPreview.tsx:34
-#: src/routes/_public/projects.tsx:77
 msgid "Role"
 msgstr "Peran"
 
-#: src/routes/_public/credits.tsx:132
+#: src/routes/_public/credits.tsx:144
 msgid "Runtime libraries"
 msgstr "Pustaka runtime"
 
-#: src/components/portfolio/FeaturedProjects.tsx:21
-#: src/routes/_public/projects.tsx:36
+#: src/components/portfolio/Hero.tsx:53
+msgid "See the work"
+msgstr "Lihat karya"
+
+#: src/components/portfolio/WorkSection.tsx:175
 msgid "Selected work"
 msgstr "Karya pilihan"
 
@@ -271,19 +285,19 @@ msgid "Selected work from Muhammad Hisyam Kamil: the problem each project answer
 msgstr "Karya pilihan dari Muhammad Hisyam Kamil: masalah yang dijawab setiap proyek, peran yang diambil, stack di baliknya, dan di mana hasil live atau sumbernya bisa dilihat."
 
 #: src/routes/_public/projects.tsx:127
-msgid "Source"
-msgstr "Sumber"
+#~ msgid "Source"
+#~ msgstr "Sumber"
 
 #: src/routes/_public/projects.tsx:86
-msgid "Stack"
-msgstr "Stack"
+#~ msgid "Stack"
+#~ msgstr "Stack"
 
-#: src/routes/_public/about.tsx:50
+#: src/routes/_public/about.tsx:49
 msgid "Story"
 msgstr "Kisah"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:67
+#: src/components/Header.tsx:124
 msgid "Switch language to {0}"
 msgstr "Ganti bahasa ke {0}"
 
@@ -292,86 +306,98 @@ msgstr "Ganti bahasa ke {0}"
 msgid "Switch theme"
 msgstr "Ganti tema"
 
-#: src/components/portfolio/TechStack.tsx:16
+#: src/components/portfolio/StackSection.tsx:37
 msgid "Tech stack"
 msgstr "Tech stack"
 
-#: src/routes/_public/credits.tsx:15
+#: src/routes/_public/credits.tsx:16
 msgid "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."
 msgstr "Font, lambang ikon, pustaka, dan alat build yang dipakai portofolio ini, serta lisensi open-source masing-masing komponennya."
 
-#: src/routes/__root.tsx:39
+#: src/routes/_public/credits.tsx:136
+msgid "The imagery is the owner's own portrait and a screenshot of Reparin; everything else the site draws on is listed below."
+msgstr "Gambar yang ditampilkan adalah potret pemilik dan tangkapan layar Reparin; segala hal lain yang dipakai situs ini tercantum di bawah."
+
+#: src/routes/__root.tsx:40
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 msgstr "Portofolio pribadi Muhammad Hisyam Kamil, seorang software engineer."
 
-#: src/routes/_public/privacy.tsx:45
+#: src/routes/_public/privacy.tsx:44
 msgid "The short version"
 msgstr "Versi singkat"
 
-#: src/routes/_public/privacy.tsx:61
+#: src/routes/_public/privacy.tsx:60
 msgid "The site itself collects nothing. Like any website, the hosts that serve it may keep standard request logs — such as your IP address and browser user agent — for security and operations. Those logs are written by the hosting provider, not by this site, and are not used to identify or profile you."
 msgstr "Situs ini sendiri tidak mengumpulkan apa pun. Seperti situs web lain, host yang melayaninya mungkin menyimpan log permintaan standar — seperti alamat IP dan user agent browser Anda — untuk keamanan dan operasional. Log tersebut ditulis oleh penyedia hosting, bukan oleh situs ini, dan tidak digunakan untuk mengidentifikasi atau memprofilkan Anda."
 
 #: src/routes/_public/credits.tsx:117
-msgid "The site ships no photography, illustration, audio or video, and everything else it draws on is listed below."
-msgstr "Situs ini tidak menyertakan fotografi, ilustrasi, audio, atau video, dan semua hal lain yang digunakannya tercantum di bawah."
+#~ msgid "The site ships no photography, illustration, audio or video, and everything else it draws on is listed below."
+#~ msgstr "Situs ini tidak menyertakan fotografi, ilustrasi, audio, atau video, dan semua hal lain yang digunakannya tercantum di bawah."
 
 #: src/routes/_public/about.tsx:17
 msgid "The story, experience, education and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production."
 msgstr "Kisah, pengalaman, pendidikan, dan keahlian Muhammad Hisyam Kamil — bagaimana ia membawa produk dari repositori kosong sampai produksi."
 
-#: src/components/portfolio/TechStack.tsx:18
+#: src/components/portfolio/StackSection.tsx:39
 msgid "The tools I reach for across the stack, from the interface down to the data."
 msgstr "Alat-alat yang saya gunakan di sepanjang stack, dari antarmuka sampai data."
 
-#: src/routes/_public/privacy.tsx:48
+#: src/routes/_public/privacy.tsx:47
 msgid "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
 msgstr "Ini adalah situs statis. Tidak ada akun, tidak ada formulir kontak, tidak ada analitik, dan tidak ada iklan, dan tidak ada yang Anda lakukan di sini yang dikirim ke server yang dioperasikan situs ini."
 
-#: src/components/NotFound.tsx:9
+#: src/components/NotFound.tsx:17
 msgid "This page could not be found."
 msgstr "Halaman ini tidak dapat ditemukan."
 
 #: src/components/Header.tsx:81
-msgid "Toggle navigation menu"
-msgstr "Buka/tutup menu navigasi"
+#~ msgid "Toggle navigation menu"
+#~ msgstr "Buka/tutup menu navigasi"
 
 #: src/components/portfolio/TechStack.tsx:15
-msgid "Toolbox"
-msgstr "Perkakas"
+#~ msgid "Toolbox"
+#~ msgstr "Perkakas"
 
 #: src/components/portfolio/Experience.tsx:15
-msgid "Track record"
-msgstr "Rekam jejak"
+#~ msgid "Track record"
+#~ msgstr "Rekam jejak"
 
 #: src/components/Footer.tsx:60
 #~ msgid "Twitter"
 #~ msgstr "Twitter"
 
 #: src/components/portfolio/Hero.tsx:25
-msgid "View projects"
-msgstr "Lihat proyek"
+#~ msgid "View projects"
+#~ msgstr "Lihat proyek"
 
-#: src/routes/_public/privacy.tsx:58
+#: src/routes/_public/privacy.tsx:57
 msgid "What is collected"
 msgstr "Apa yang dikumpulkan"
 
-#: src/routes/_public/privacy.tsx:33
+#: src/routes/_public/privacy.tsx:32
 msgid "What this site does and does not collect, in plain language."
 msgstr "Apa yang dikumpulkan dan tidak dikumpulkan situs ini, dengan bahasa sederhana."
 
-#: src/routes/_public/privacy.tsx:73
+#: src/routes/_public/privacy.tsx:72
 msgid "What your browser remembers"
 msgstr "Apa yang diingat browser Anda"
 
-#: src/components/portfolio/Experience.tsx:18
+#: src/components/portfolio/ExperienceSection.tsx:18
 msgid "Where I have built, shipped and operated software."
 msgstr "Di mana saya membangun, meluncurkan, dan mengoperasikan perangkat lunak."
 
-#: src/routes/_public/about.tsx:77
+#: src/routes/_public/about.tsx:74
 msgid "Where I studied"
 msgstr "Di mana saya menempuh pendidikan"
 
-#: src/routes/_public/privacy.tsx:76
+#: src/components/portfolio/WorkSection.tsx:174
+msgid "work"
+msgstr "karya"
+
+#: src/lib/nav.tsx:9
+msgid "Work"
+msgstr "Karya"
+
+#: src/routes/_public/privacy.tsx:75
 msgid "Your choices are remembered on your own device: the light/dark theme and the high-contrast setting in the browser's local storage, and the language you pick in a small cookie. They exist only so the site looks the way you left it, are read back only by this site, and are never used to identify you. Clearing your browser data removes them."
 msgstr "Pilihan Anda diingat di perangkat Anda sendiri: tema terang/gelap dan pengaturan kontras tinggi di local storage browser, serta bahasa yang Anda pilih dalam cookie kecil. Semuanya hanya ada agar situs tampil seperti saat Anda tinggalkan, hanya dibaca kembali oleh situs ini, dan tidak pernah digunakan untuk mengidentifikasi Anda. Menghapus data browser akan menghilangkannya."

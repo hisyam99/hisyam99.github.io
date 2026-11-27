@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
-import { SectionHeading } from '@/components/portfolio/SectionHeading'
+import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { pageHead } from '@/lib/seo'
 import { CONTACT_EMAIL } from '@/lib/site'
 
@@ -25,9 +25,8 @@ export function PrivacyPage() {
     <>
       <section className="border-b border-frame">
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
-          <SectionHeading
+          <SectionOpener
             as="h1"
-            eyebrow={<Trans>Legal</Trans>}
             title={<Trans>Privacy</Trans>}
             description={
               <Trans>
@@ -41,10 +40,10 @@ export function PrivacyPage() {
       <section>
         <div className="mx-auto flex max-w-3xl flex-col px-5 py-16 md:py-24">
           <div className="flex flex-col gap-3 pb-10">
-            <h2 className="font-display text-2xl text-foreground">
+            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
               <Trans>The short version</Trans>
             </h2>
-            <p className="leading-relaxed text-muted-foreground">
+            <p className="text-body leading-relaxed text-muted-foreground">
               <Trans>
                 This is a static site. There are no accounts, no contact forms,
                 no analytics and no advertising, and nothing you do here is sent
@@ -54,10 +53,10 @@ export function PrivacyPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border py-10">
-            <h2 className="font-display text-2xl text-foreground">
+            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
               <Trans>What is collected</Trans>
             </h2>
-            <p className="leading-relaxed text-muted-foreground">
+            <p className="text-body leading-relaxed text-muted-foreground">
               <Trans>
                 The site itself collects nothing. Like any website, the hosts
                 that serve it may keep standard request logs — such as your IP
@@ -69,10 +68,10 @@ export function PrivacyPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border py-10">
-            <h2 className="font-display text-2xl text-foreground">
+            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
               <Trans>What your browser remembers</Trans>
             </h2>
-            <p className="leading-relaxed text-muted-foreground">
+            <p className="text-body leading-relaxed text-muted-foreground">
               <Trans>
                 Your choices are remembered on your own device: the light/dark
                 theme and the high-contrast setting in the browser's local
@@ -85,10 +84,10 @@ export function PrivacyPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border py-10">
-            <h2 className="font-display text-2xl text-foreground">
+            <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
               <Trans>Email and external links</Trans>
             </h2>
-            <p className="leading-relaxed text-muted-foreground">
+            <p className="text-body leading-relaxed text-muted-foreground">
               <Trans>
                 If you email me, your message and address are handled by an
                 email provider so that I can reply. Links to GitHub, LinkedIn

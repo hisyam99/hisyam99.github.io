@@ -3,10 +3,10 @@ import { msg } from '@lingui/core/macro'
 
 import { AboutPreview } from '@/components/portfolio/AboutPreview'
 import { ContactCta } from '@/components/portfolio/ContactCta'
-import { Experience } from '@/components/portfolio/Experience'
-import { FeaturedProjects } from '@/components/portfolio/FeaturedProjects'
+import { ExperienceSection } from '@/components/portfolio/ExperienceSection'
 import { Hero } from '@/components/portfolio/Hero'
-import { TechStack } from '@/components/portfolio/TechStack'
+import { StackSection } from '@/components/portfolio/StackSection'
+import { WorkSection } from '@/components/portfolio/WorkSection'
 import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/_public/')({
@@ -27,9 +27,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <TechStack />
-      <FeaturedProjects />
-      <Experience />
+      <WorkSection />
+      <StackSection />
+      <ExperienceSection />
       <AboutPreview />
       <ContactCta />
     </>

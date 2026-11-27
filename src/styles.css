@@ -3,94 +3,96 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Neutral Monochrome identity — see `docs/superpowers/plans/2026-11-27-look-choice.md`: near-white paper in light,
-  near-black ink in dark, crisp borders and almost no colour; the typography carries the look. Every colour lives in
-  this file and nowhere else; no hex literals in components and no second theming layer.
+  Ink & Plotter — the site's visual system: true-neutral monochrome, ink on cold off-white paper, one coarse
+  plotter/graph-paper grid, registration crop marks and big confident display type. Every colour lives in this
+  file and nowhere else; there is no hex or rgb literal in any component, and no second theming layer.
+
+  The palette is a true neutral (chroma 0), not warm cream: light is paper (`oklch(0.965 0 0)`), dark is ink
+  (`oklch(0.155 0 0)`). See `docs/superpowers/plans/2026-11-27-redesign-spec.md`.
 */
 :root {
   --radius: 0.35rem;
 
-  --background: oklch(0.97 0.002 90);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.965 0 0);
+  --foreground: oklch(0.17 0 0);
 
-  --surface: oklch(0.985 0 0);
-  --surface-elev: oklch(1 0 0);
+  --card: oklch(0.99 0 0);
+  --card-foreground: oklch(0.17 0 0);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.17 0 0);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  /* A slightly recessed surface, one step behind paper. */
+  --surface: oklch(0.93 0 0);
 
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(0.97 0.002 90);
-  --secondary: oklch(0.92 0.002 90);
-  --secondary-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.17 0 0);
+  --primary-foreground: oklch(0.97 0 0);
+  /* `secondary`/`accent` are the muted neutral: the site has exactly one non-ink tone, never a second accent. */
+  --secondary: oklch(0.92 0 0);
+  --secondary-foreground: oklch(0.17 0 0);
 
-  --muted: oklch(0.92 0.002 90);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.92 0.002 90);
-  --accent-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.92 0 0);
+  --muted-foreground: oklch(0.44 0 0);
+  --accent: oklch(0.92 0 0);
+  --accent-foreground: oklch(0.17 0 0);
 
   /* No status colours on the site: only errors keep a single readable red, the rest borrow neutral tones. */
   --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-foreground: oklch(0.97 0 0);
   --success: var(--foreground);
   --warning: var(--muted-foreground);
   --info: var(--foreground);
 
-  --border: oklch(0.85 0 0);
-  --input: oklch(0.85 0 0);
-  --ring: oklch(0.145 0 0);
-  /* Emphasis ink for crisp editorial borders (`border-frame`), distinct from the subtle `--border`. */
-  --frame: oklch(0.145 0 0);
+  --border: oklch(0.86 0 0);
+  --input: oklch(0.86 0 0);
+  --ring: oklch(0.17 0 0);
+  /* Emphasis ink for the crisp plotter framing (`border-frame`), distinct from the subtle `--border`. */
+  --frame: oklch(0.17 0 0);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.97 0.002 90);
+  --background: oklch(0.155 0 0);
+  --foreground: oklch(0.95 0 0);
 
-  --surface: oklch(0.205 0 0);
-  --surface-elev: oklch(0.269 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.95 0 0);
 
-  --card: oklch(0.185 0 0);
-  --card-foreground: oklch(0.97 0.002 90);
-  --popover: oklch(0.185 0 0);
-  --popover-foreground: oklch(0.97 0.002 90);
+  --surface: oklch(0.19 0 0);
 
-  --primary: oklch(0.97 0.002 90);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.23 0 0);
-  --secondary-foreground: oklch(0.97 0.002 90);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.17 0 0);
+  --secondary: oklch(0.24 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
 
-  --muted: oklch(0.23 0 0);
+  --muted: oklch(0.24 0 0);
   --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.23 0 0);
-  --accent-foreground: oklch(0.97 0.002 90);
+  --accent: oklch(0.24 0 0);
+  --accent-foreground: oklch(0.95 0 0);
 
   --destructive: oklch(0.62 0.22 27);
-  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-foreground: oklch(0.97 0 0);
   --success: var(--foreground);
   --warning: var(--muted-foreground);
   --info: var(--foreground);
 
-  --border: oklch(0.32 0 0);
-  --input: oklch(0.32 0 0);
-  --ring: oklch(0.97 0.002 90);
-  --frame: oklch(0.92 0 0);
+  --border: oklch(0.31 0 0);
+  --input: oklch(0.31 0 0);
+  --ring: oklch(0.95 0 0);
+  --frame: oklch(0.9 0 0);
 }
 
 @theme inline {
   --font-display:
-    'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans:
-    'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', monospace;
+    'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   --font-heading: var(--font-display);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-surface-elev: var(--surface-elev);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -121,6 +123,21 @@
   --radius-3xl: calc(var(--radius) + 12px);
 }
 
+/*
+  The fluid type scale. The display steps climb at a ratio above 1.33 (display → h2 → h3); `lead`, `body` and
+  `small` are the supporting reading sizes beneath them. `--text-display` tops out at 5.5rem (under the 6rem cap)
+  and the tightest tracking is -0.03em (above the -0.04em floor).
+*/
+@theme {
+  --text-display: clamp(2.75rem, 5vw + 1.15rem, 5.5rem);
+  --text-h2: clamp(1.9rem, 2.5vw + 0.9rem, 3.15rem);
+  --text-h3: clamp(1.4rem, 1.1vw + 0.75rem, 1.9rem);
+  --text-lead: clamp(1.075rem, 0.4vw + 0.9rem, 1.25rem);
+  --text-body: clamp(0.95rem, 0.2vw + 0.9rem, 1.05rem);
+  --text-small: 0.875rem;
+  --text-mono: 0.75rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -128,6 +145,7 @@
   html,
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-optical-sizing: auto;
   }
   h1,
   h2,
@@ -136,11 +154,11 @@
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;
+    font-optical-sizing: auto;
   }
   h1,
   h2,
   h3 {
-    letter-spacing: 0.002em;
     text-wrap: balance;
   }
   button:not(:disabled),
@@ -149,10 +167,184 @@
   }
 }
 
+@layer components {
+  /*
+    The plotter grid: one coarse graph-paper field of 30px cells drawn as two 1px rails in ~5% ink, faded out by a
+    radial mask so it never competes with the type. Used as a hero/section backdrop.
+  */
+  .plotter-grid {
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px,
+        transparent 1px 30px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px,
+        transparent 1px 30px
+      );
+    -webkit-mask-image: radial-gradient(
+      ellipse 90% 80% at 28% 18%,
+      oklch(0 0 0) 0%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      ellipse 90% 80% at 28% 18%,
+      oklch(0 0 0) 0%,
+      transparent 72%
+    );
+  }
+
+  /*
+    Registration crop marks on a framed image: four L-shaped ticks at the corners, drawn with the outer element's
+    ::before/::after and an inner `.reg-marks-inner` span's own pseudos. The frame itself is a plain `border-frame`.
+  */
+  .reg-marks {
+    position: relative;
+  }
+  .reg-marks .reg-marks-inner {
+    position: relative;
+    display: block;
+  }
+  .reg-marks::before,
+  .reg-marks::after,
+  .reg-marks .reg-marks-inner::before,
+  .reg-marks .reg-marks-inner::after {
+    content: '';
+    position: absolute;
+    width: 0.7rem;
+    height: 0.7rem;
+    pointer-events: none;
+  }
+  .reg-marks::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--frame);
+    border-left: 1px solid var(--frame);
+  }
+  .reg-marks::after {
+    top: -1px;
+    right: -1px;
+    border-top: 1px solid var(--frame);
+    border-right: 1px solid var(--frame);
+  }
+  .reg-marks .reg-marks-inner::before {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 1px solid var(--frame);
+    border-left: 1px solid var(--frame);
+  }
+  .reg-marks .reg-marks-inner::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid var(--frame);
+    border-right: 1px solid var(--frame);
+  }
+
+  /* A single full-width hairline in emphasis ink. Used as a whole-section divider, never on every block. */
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--frame);
+  }
+
+  /* The inverted stack band: ink plate, paper text, one slow continuous scroll. */
+  .marquee {
+    overflow: hidden;
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 42s linear infinite;
+  }
+  .marquee__group {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /*
-  High-contrast appearance, toggled by `ContrastToggle` via `data-contrast='high'` on <html>. Push every boundary
-  to the emphasis ink and drop translucency: solid `--frame` borders/outlines and no blurs. Kept unlayered so it
-  wins over the utility classes that carry the default translucent treatment.
+  Motion. Everything here is an enhancement: the base rules leave content visible, and only `prefers-reduced-motion:
+  no-preference` turns the arrivals on, so a reduced-motion or no-CSS browser still sees a complete page.
+*/
+@keyframes hero-rise {
+  from {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero followers (lede, CTAs, socials, portrait) ease in just behind the masked headline lines. */
+  .hero-fade {
+    animation: hero-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--hero-delay, 0s);
+  }
+
+  /* Hero mask-reveal: each headline line is wrapped in an overflow-hidden box; the inner span rises into place. */
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+    /* Pad the clip box past the ascenders/descenders (and pull it back) so tight leading never crops the glyphs. */
+    padding-block: 0.12em 0.18em;
+    margin-block: -0.12em -0.18em;
+  }
+  .reveal-line > span {
+    display: block;
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--reveal-delay, 0s);
+  }
+
+  /* Scroll arrivals, driven by IntersectionObserver: hidden only once JS marks the element `out`, then eased in. */
+  [data-reveal='out'] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  [data-reveal='in'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}
+
+/*
+  High-contrast appearance, toggled by `ContrastToggle` via `data-contrast='high'` on <html>. Push every boundary to
+  the emphasis ink and drop translucency: solid `--frame` borders/outlines and no blurs. Kept unlayered so it wins
+  over the utility classes that carry the default translucent treatment.
 */
 [data-contrast='high'] {
   --border: var(--frame);
@@ -167,11 +359,6 @@
   outline-color: var(--frame);
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-}
-
-/* The fixed header is the only translucent surface: make it fully opaque under high contrast. */
-[data-contrast='high'] .backdrop-blur-xl {
-  background-color: var(--background);
 }
 
 @media (prefers-reduced-motion: reduce) {

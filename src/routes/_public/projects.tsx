@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
-import { ArrowUpRight, Code2 } from 'lucide-react'
 
-import { SectionHeading } from '@/components/portfolio/SectionHeading'
+import { SectionOpener } from '@/components/portfolio/SectionOpener'
+import { WorkRows } from '@/components/portfolio/WorkSection'
 import { PROJECTS } from '@/lib/profile'
 import { pageHead } from '@/lib/seo'
 
@@ -21,19 +21,17 @@ export const Route = createFileRoute('/_public/projects')({
 })
 
 /**
- * Every project from the content model as a case study. The model carries one prose field (`summary`), the role and
- * the stack, so the card reads as: the summary sets the problem, and a labelled row gives the role, the stack and the
- * result (the live/source links). Each project is already a link target only through those external links — a
- * `/projects/$slug` page is deliberately omitted because there is no per-project content beyond this to fill it.
+ * Every project from the content model, using the same editorial rows as the home page's selection so the two share
+ * one presentation. The flagship leads with its real screenshot; the rest are typographic. The page owns the single
+ * `<h1>`; each project title stays an `<h2>`.
  */
 export function ProjectsPage() {
   return (
     <>
       <section className="border-b border-frame">
         <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
-          <SectionHeading
+          <SectionOpener
             as="h1"
-            eyebrow={<Trans>Selected work</Trans>}
             title={<Trans>Projects</Trans>}
             description={
               <Trans>
@@ -46,95 +44,8 @@ export function ProjectsPage() {
       </section>
 
       <section>
-        <div className="mx-auto max-w-5xl px-5">
-          <ol className="flex flex-col">
-            {PROJECTS.map((project, index) => (
-              <li
-                key={project.slug}
-                className="border-b border-border last:border-b-0"
-              >
-                <article className="grid gap-6 py-12 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10">
-                  <p
-                    className="font-mono text-sm text-muted-foreground"
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </p>
-
-                  <div className="flex flex-col gap-6">
-                    <div className="flex flex-col gap-3">
-                      <h2 className="font-display text-2xl text-foreground md:text-3xl">
-                        {project.name}
-                      </h2>
-                      <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    <dl className="grid gap-6 sm:grid-cols-3">
-                      <div className="flex flex-col gap-2 border-t border-frame pt-3">
-                        <dt className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
-                          <Trans>Role</Trans>
-                        </dt>
-                        <dd className="text-sm text-foreground">
-                          {project.role}
-                        </dd>
-                      </div>
-
-                      <div className="flex flex-col gap-2 border-t border-frame pt-3">
-                        <dt className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
-                          <Trans>Stack</Trans>
-                        </dt>
-                        <dd className="flex flex-wrap gap-1.5">
-                          {project.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-sm border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </dd>
-                      </div>
-
-                      <div className="flex flex-col gap-2 border-t border-frame pt-3">
-                        <dt className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
-                          <Trans>Result</Trans>
-                        </dt>
-                        <dd className="flex flex-wrap items-center gap-4 text-sm">
-                          {project.links.live ? (
-                            <a
-                              href={project.links.live}
-                              target="_blank"
-                              rel="noreferrer noopener"
-                              className="inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-muted-foreground"
-                            >
-                              <ArrowUpRight
-                                className="size-4"
-                                aria-hidden="true"
-                              />
-                              <Trans>Live</Trans>
-                            </a>
-                          ) : null}
-                          {project.links.code ? (
-                            <a
-                              href={project.links.code}
-                              target="_blank"
-                              rel="noreferrer noopener"
-                              className="inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-muted-foreground"
-                            >
-                              <Code2 className="size-4" aria-hidden="true" />
-                              <Trans>Source</Trans>
-                            </a>
-                          ) : null}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ol>
+        <div className="mx-auto max-w-5xl px-5 py-12 md:py-16">
+          <WorkRows projects={PROJECTS} headingLevel="h2" />
         </div>
       </section>
     </>

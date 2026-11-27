@@ -2,9 +2,9 @@ import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
-import { Experience } from '@/components/portfolio/Experience'
-import { SectionHeading } from '@/components/portfolio/SectionHeading'
-import { TechStack } from '@/components/portfolio/TechStack'
+import { ExperienceSection } from '@/components/portfolio/ExperienceSection'
+import { SectionOpener } from '@/components/portfolio/SectionOpener'
+import { StackSection } from '@/components/portfolio/StackSection'
 import { EDUCATION } from '@/lib/profile'
 import { pageHead } from '@/lib/seo'
 
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/_public/about')({
 
 /**
  * The full about: an authored story, then the experience timeline and the skills from the content model. The
- * `Experience` and `TechStack` sections are reused verbatim from the home page rather than re-rendered here, so the
+ * `ExperienceSection` and `StackSection` are reused verbatim from the home page rather than re-rendered here, so the
  * model has one presentation. Education is the one small section authored in this file.
  */
 export function AboutPage() {
@@ -30,9 +30,8 @@ export function AboutPage() {
     <>
       <section className="border-b border-frame">
         <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
-          <SectionHeading
+          <SectionOpener
             as="h1"
-            eyebrow={<Trans>About</Trans>}
             title={<Trans>Muhammad Hisyam Kamil</Trans>}
             description={
               <Trans>
@@ -46,10 +45,10 @@ export function AboutPage() {
 
       <section className="border-b border-border">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-16 md:py-24">
-          <h2 className="font-display text-3xl leading-tight text-foreground md:text-4xl">
+          <h2 className="font-display text-h2 leading-[1.02] tracking-[-0.02em] text-foreground">
             <Trans>Story</Trans>
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground">
+          <p className="max-w-[62ch] text-body leading-relaxed text-muted-foreground">
             <Trans>
               I like the whole path of a product: shaping the interface,
               modelling the data and getting it to production. Most of my work
@@ -57,7 +56,7 @@ export function AboutPage() {
               as about how it holds up under real traffic.
             </Trans>
           </p>
-          <p className="text-base leading-relaxed text-muted-foreground">
+          <p className="max-w-[62ch] text-body leading-relaxed text-muted-foreground">
             <Trans>
               I write for the people who come after me — accessible markup,
               internationalisation and a fast first paint are part of the
@@ -68,37 +67,36 @@ export function AboutPage() {
         </div>
       </section>
 
-      <Experience />
+      <ExperienceSection />
 
       <section className="border-b border-border">
         <div className="mx-auto flex max-w-5xl flex-col gap-10 px-5 py-16 md:py-24">
-          <SectionHeading
-            eyebrow={<Trans>Education</Trans>}
-            title={<Trans>Where I studied</Trans>}
-          />
+          <SectionOpener title={<Trans>Where I studied</Trans>} />
 
           <ul className="flex flex-col">
             {EDUCATION.map((entry) => (
               <li
                 key={`${entry.school}-${entry.period}`}
-                className="grid gap-2 border-t border-border py-6 md:grid-cols-[minmax(0,1fr)_2fr] md:gap-10"
+                className="grid gap-2 border-t border-border py-6 min-[720px]:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] min-[720px]:gap-10"
               >
                 <div className="flex flex-col gap-1">
-                  <p className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
+                  <p className="font-mono text-mono text-muted-foreground">
                     {entry.period}
                   </p>
-                  <h3 className="font-display text-lg text-foreground">
+                  <h3 className="font-display text-h3 leading-[1.05] tracking-[-0.02em] text-foreground">
                     {entry.school}
                   </h3>
                 </div>
-                <p className="text-sm text-muted-foreground">{entry.program}</p>
+                <p className="text-body text-muted-foreground">
+                  {entry.program}
+                </p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <TechStack />
+      <StackSection />
     </>
   )
 }

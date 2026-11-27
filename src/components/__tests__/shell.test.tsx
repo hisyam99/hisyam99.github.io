@@ -73,13 +73,13 @@ describe('app shell', () => {
     const headings = await screen.findAllByRole('heading', { level: 1 })
 
     expect(headings).toHaveLength(1)
-    expect(headings[0]?.textContent).toContain('Muhammad Hisyam Kamil')
+    expect(headings[0]?.textContent).toContain('Designs that ship.')
   })
 
-  test('shows a Projects nav link in the header', async () => {
+  test('shows a Work nav link in the header', async () => {
     renderHome()
 
     const header = await screen.findByRole('banner')
-    expect(within(header).getByRole('link', { name: 'Projects' })).toBeTruthy()
+    expect(within(header).getByRole('link', { name: 'Work' })).toBeTruthy()
   })
 })
