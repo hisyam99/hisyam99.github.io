@@ -276,8 +276,12 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "Font, lambang ikon, pustaka, dan alat build yang dipakai portofolio ini, serta lisensi open-source masing-masing komponennya."
 
 #: src/routes/_public/credits.tsx:138
-msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
-msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, panel admin I-Lab, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
+msgid "The imagery is screenshots of Aduan Boyolali, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
+msgstr "Gambar-gambarnya adalah tangkapan layar Aduan Boyolali, panel admin I-Lab, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
+
+#: src/routes/_public/credits.tsx:138
+#~ msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
+#~ msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, panel admin I-Lab, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
 
 #: src/routes/__root.tsx:38
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."

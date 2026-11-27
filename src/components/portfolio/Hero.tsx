@@ -66,7 +66,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-16 md:pt-28 md:pb-24">
-        <h1 className="reveal-line font-display text-display leading-[0.94] tracking-[-0.04em] text-foreground">
+        <h1 className="reveal-line font-display text-h2 leading-[1.06] tracking-[-0.03em] text-foreground">
           <span style={{ animationDelay: '0.06s' } as CSSProperties}>
             {OWNER_NAME}
           </span>
