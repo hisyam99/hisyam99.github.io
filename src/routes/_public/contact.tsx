@@ -33,12 +33,6 @@ export const Route = createFileRoute('/_public/contact')({
   component: ContactPage,
 })
 
-/** The three letters the card shows instead of a photograph: the owner's initials, never a headshot. */
-const MONOGRAM = OWNER_NAME.split(/\s+/)
-  .map((part) => part[0])
-  .join('')
-  .slice(0, 3)
-
 type ContactLink = {
   key: string
   href: string
@@ -58,7 +52,7 @@ function delay(seconds: number) {
 
 /**
  * The contact page as a single premium digital card — the page a stranger opens after tapping the owner's NFC tag,
- * almost always on a phone. One centred glass plate on the plotter sheet holds the monogram, the name and role, the
+ * almost always on a phone. One centred glass plate on the plotter sheet holds the name and role, the
  * `Save to contacts` vCard download (the point of the card), and a full-width list of tap rows: each profile in
  * `SOCIALS` order, then Email and Phone. The whole card reveals in a short blur-to-sharp stagger.
  *
@@ -110,10 +104,7 @@ export function ContactPage() {
                 className="hero-fade relative flex flex-col gap-5"
                 style={delay(0.05)}
               >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-frame font-display text-small tracking-[0.08em] text-foreground">
-                    {MONOGRAM}
-                  </span>
+                <div className="flex items-center justify-end">
                   <span className="font-mono text-mono text-muted-foreground">
                     <Trans>digital card</Trans>
                   </span>
