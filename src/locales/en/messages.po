@@ -19,7 +19,7 @@ msgstr "About"
 msgid "About — Muhammad Hisyam Kamil"
 msgstr "About — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/WorkSection.tsx:295
+#: src/components/portfolio/WorkSection.tsx:296
 msgid "All projects"
 msgstr "All projects"
 
@@ -40,7 +40,7 @@ msgstr "Build, test and tooling"
 msgid "Built and written by"
 msgstr "Built and written by"
 
-#: src/components/portfolio/WorkSection.tsx:73
+#: src/components/portfolio/WorkSection.tsx:74
 msgid "Code"
 msgstr "Code"
 
@@ -148,7 +148,7 @@ msgstr "Legal"
 msgid "Let's build something."
 msgstr "Let's build something."
 
-#: src/components/portfolio/WorkSection.tsx:58
+#: src/components/portfolio/WorkSection.tsx:59
 msgid "Live"
 msgstr "Live"
 
@@ -240,11 +240,11 @@ msgstr "Runtime libraries"
 msgid "See the work"
 msgstr "See the work"
 
-#: src/components/portfolio/WorkSection.tsx:288
+#: src/components/portfolio/WorkSection.tsx:289
 msgid "Selected projects and the part I played in each."
 msgstr "Selected projects and the part I played in each."
 
-#: src/components/portfolio/WorkSection.tsx:286
+#: src/components/portfolio/WorkSection.tsx:287
 msgid "Selected work"
 msgstr "Selected work"
 
@@ -283,8 +283,12 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."
 
 #: src/routes/_public/credits.tsx:138
-msgid "The imagery is screenshots of Aduan Boyolali, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
-msgstr "The imagery is screenshots of Aduan Boyolali, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
+msgid "The imagery is screenshots of Aduan Boyolali, SI-DIFA, Neomi and the I-Lab admin panel; everything else the site draws on is listed below."
+msgstr "The imagery is screenshots of Aduan Boyolali, SI-DIFA, Neomi and the I-Lab admin panel; everything else the site draws on is listed below."
+
+#: src/routes/_public/credits.tsx:138
+#~ msgid "The imagery is screenshots of Aduan Boyolali, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
+#~ msgstr "The imagery is screenshots of Aduan Boyolali, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
 
 #: src/routes/_public/credits.tsx:138
 #~ msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
@@ -334,7 +338,7 @@ msgstr "What your browser remembers"
 #~ msgid "Where I have built, shipped and operated software."
 #~ msgstr "Where I have built, shipped and operated software."
 
-#: src/components/portfolio/ExperienceSection.tsx:25
+#: src/components/portfolio/ExperienceSection.tsx:24
 msgid "Where I have worked."
 msgstr "Where I have worked."
 
@@ -342,7 +346,7 @@ msgstr "Where I have worked."
 msgid "Where I studied"
 msgstr "Where I studied"
 
-#: src/components/portfolio/WorkSection.tsx:285
+#: src/components/portfolio/WorkSection.tsx:286
 msgid "work"
 msgstr "work"
 

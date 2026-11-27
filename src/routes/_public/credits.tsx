@@ -136,8 +136,8 @@ export function CreditsPage() {
           <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
             <Trans>Built and written by</Trans> {OWNER_NAME}.{' '}
             <Trans>
-              The imagery is screenshots of Aduan Boyolali, the I-Lab admin
-              panel and SI-DIFA; everything else the site draws on is listed
+              The imagery is screenshots of Aduan Boyolali, SI-DIFA, Neomi and
+              the I-Lab admin panel; everything else the site draws on is listed
               below.
             </Trans>
           </p>
