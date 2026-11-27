@@ -3,7 +3,8 @@ import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
-import { SectionOpener } from '@/components/portfolio/SectionOpener'
+import { Reveal } from '@/components/portfolio/Reveal'
+import { StatementHeading } from '@/components/portfolio/StatementHeading'
 import { pageHead } from '@/lib/seo'
 import { CONTACT_EMAIL } from '@/lib/site'
 
@@ -20,28 +21,30 @@ export const Route = createFileRoute('/_public/privacy')({
   component: PrivacyPage,
 })
 
-/** The privacy note: a static site with no accounts, no analytics and no tracking, in plain language. */
+/** The privacy note: a static site with no accounts, no analytics and no tracking, opened on the shared statement. */
 export function PrivacyPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-frame">
         <PlotterGrid />
-        <div className="relative mx-auto max-w-3xl px-5 py-16 md:py-24">
-          <SectionOpener
-            as="h1"
-            title={<Trans>Privacy</Trans>}
-            description={
-              <Trans>
-                What this site does and does not collect, in plain language.
-              </Trans>
-            }
+        <div className="relative mx-auto flex max-w-3xl flex-col gap-6 px-5 py-16 md:py-24">
+          <StatementHeading
+            className="max-w-[22ch]"
+            lead={<Trans>Privacy</Trans>}
+            aside={<Trans>in plain language</Trans>}
+            meta={<Trans>no accounts · no tracking</Trans>}
           />
+          <p className="max-w-[54ch] text-lead leading-relaxed text-muted-foreground">
+            <Trans>
+              What this site does and does not collect, without the legalese.
+            </Trans>
+          </p>
         </div>
       </section>
 
       <section>
         <div className="mx-auto flex max-w-3xl flex-col px-5 py-16 md:py-24">
-          <div className="flex flex-col gap-3 pb-10">
+          <Reveal className="flex flex-col gap-3 pb-10">
             <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>The short version</Trans>
             </h2>
@@ -52,9 +55,9 @@ export function PrivacyPage() {
                 to a server this site operates.
               </Trans>
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3 border-t border-border py-10">
+          <Reveal className="flex flex-col gap-3 border-t border-border py-10">
             <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>What is collected</Trans>
             </h2>
@@ -67,9 +70,9 @@ export function PrivacyPage() {
                 site, and are not used to identify or profile you.
               </Trans>
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3 border-t border-border py-10">
+          <Reveal className="flex flex-col gap-3 border-t border-border py-10">
             <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>What your browser remembers</Trans>
             </h2>
@@ -82,9 +85,9 @@ export function PrivacyPage() {
                 identify you. Clearing your browser data removes them.
               </Trans>
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3 border-t border-border py-10">
+          <Reveal className="flex flex-col gap-3 border-t border-border py-10">
             <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
               <Trans>Email and external links</Trans>
             </h2>
@@ -102,7 +105,7 @@ export function PrivacyPage() {
             >
               {CONTACT_EMAIL}
             </a>
-          </div>
+          </Reveal>
 
           <p className="border-t border-border pt-10 text-sm text-muted-foreground">
             <Trans>Last updated November 2026.</Trans>

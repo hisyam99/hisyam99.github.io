@@ -23,19 +23,27 @@ export const PHONE_HREF = '+6289680855665'
 
 export const GITHUB_URL = 'https://github.com/hisyam99'
 export const LINKEDIN_URL = 'https://linkedin.com/in/hisyam99'
+export const INSTAGRAM_URL = 'https://instagram.com/hisyam_net'
 export const WAKATIME_URL = 'https://wakatime.com/@hisyam99'
 /** Empty until a résumé file is published; the footer omits the link while it is empty. */
 export const RESUME_URL = ''
+/** The card people save to their phone when they scan the NFC tag on the contact page. */
+export const VCARD_URL = '/hisyam-kamil.vcf'
 
 export type Social = {
   label: string
   url: string
-  /** Keys into the icon map in the components; keep in step with `SOCIAL_ICONS`. */
-  icon: 'github' | 'linkedin' | 'wakatime' | 'mail'
+  /** Keys into the shared icon map in `SocialIcon.tsx`; keep in step with it. */
+  icon: 'github' | 'linkedin' | 'instagram' | 'wakatime' | 'mail' | 'phone'
 }
 
+/**
+ * The profiles, LinkedIn first — the order matters twice over: it is how the Hero, the Footer and the contact card
+ * list them, and LinkedIn is the one a recruiter reaches for first.
+ */
 export const SOCIALS: readonly Social[] = [
-  { label: 'GitHub', url: GITHUB_URL, icon: 'github' },
   { label: 'LinkedIn', url: LINKEDIN_URL, icon: 'linkedin' },
+  { label: 'GitHub', url: GITHUB_URL, icon: 'github' },
+  { label: 'Instagram', url: INSTAGRAM_URL, icon: 'instagram' },
   { label: 'WakaTime', url: WAKATIME_URL, icon: 'wakatime' },
 ]

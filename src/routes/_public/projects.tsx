@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro'
 
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
+import { StatementHeading } from '@/components/portfolio/StatementHeading'
 import { MoreWork, WorkRows } from '@/components/portfolio/WorkSection'
 import { PROJECTS } from '@/lib/profile'
 import { pageHead } from '@/lib/seo'
@@ -25,26 +26,29 @@ const FEATURED = PROJECTS.filter((project) => project.featured)
 const MORE = PROJECTS.filter((project) => !project.featured)
 
 /**
- * Every project from the content model. The featured work leads as the same editorial rows as the home page's
- * selection — a real screenshot where one exists — and the rest follow as a deliberately secondary "More work"
- * list. The page owns the single `<h1>`; the rows and the list names stay below it.
+ * Every project from the content model. The page opens on the mixed-font statement rather than a plain title — the
+ * same sans-serif/italic/mono specimen as the home hero and the other secondary pages — then the featured work leads
+ * as the same editorial rows as the home page's selection (a real screenshot where one exists) and the rest follow as
+ * a deliberately secondary "More work" list. The page owns the single `<h1>`; the rows and the list names stay below it.
  */
 export function ProjectsPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-frame">
         <PlotterGrid />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <SectionOpener
-            as="h1"
-            title={<Trans>Projects</Trans>}
-            description={
-              <Trans>
-                Selected work as case studies: the problem each project answers,
-                the role I took and the stack behind it.
-              </Trans>
-            }
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:py-24">
+          <StatementHeading
+            className="max-w-[24ch]"
+            lead={<Trans>Selected work</Trans>}
+            aside={<Trans>as case studies</Trans>}
+            meta={<Trans>web · mobile · iOS</Trans>}
           />
+          <p className="max-w-[54ch] text-lead leading-relaxed text-muted-foreground">
+            <Trans>
+              The problem each project answers, the role I took and the stack
+              behind it.
+            </Trans>
+          </p>
         </div>
       </section>
 

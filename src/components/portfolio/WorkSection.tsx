@@ -254,8 +254,8 @@ export function MoreWork({
   return (
     <ul className="flex flex-col">
       {projects.map((project) => (
-        <li key={project.slug} className="border-t border-border">
-          <div className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+        <li key={project.slug}>
+          <Reveal className="flex flex-col gap-2 border-t border-border py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
               <p className="shrink-0 font-mono text-mono text-muted-foreground">
                 {project.year} · {project.kind}
@@ -265,7 +265,7 @@ export function MoreWork({
               </Heading>
             </div>
             <ProjectLinks project={project} className="sm:justify-end" />
-          </div>
+          </Reveal>
         </li>
       ))}
     </ul>

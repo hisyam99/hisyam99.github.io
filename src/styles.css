@@ -403,6 +403,49 @@
   }
 
   /*
+    The contact page's digital card: one glass plate centred in the plotter sheet. It is the site's glass recipe (a
+    translucent `--card` wash, a real backdrop blur, a hairline border — the same ingredients as the header and the
+    dock) used here as a surface rather than a bar. A bounded top glow sits behind the type so the plate reads as lit
+    from above, and the only other accent is the pressed state on its tap rows below.
+  */
+  .contact-card {
+    position: relative;
+    border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+    background-color: color-mix(in oklab, var(--card) 74%, transparent);
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Emphasis ink at a whisper above the card, masked away before it can read as a decorative gradient. */
+  .contact-glow {
+    background: radial-gradient(
+      ellipse 62% 46% at 50% 0%,
+      color-mix(in oklab, var(--foreground) 8%, transparent),
+      transparent 72%
+    );
+  }
+
+  /*
+    One tap row on the card: full-width, a leading icon plate, the label and an optional value, and a trailing arrow.
+    The wash and the pressed state are the row's whole affordance — no coloured brand fills; the icons stay monochrome.
+  */
+  .contact-row {
+    transition: background-color var(--dur-fast) var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .contact-row:hover {
+      background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+    }
+  }
+  .contact-row:focus-visible {
+    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  }
+  .contact-row:active {
+    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+
+  /*
     A text link that grows its underline on hover: an absolutely positioned hairline scaled from the left, so it never
     reflows the line and never shifts the surrounding text.
   */

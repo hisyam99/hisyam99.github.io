@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kamil;Muhammad Hisyam;;;
+FN:Muhammad Hisyam Kamil
+TITLE:Software Engineer
+EMAIL;TYPE=INTERNET:hisyam@kamil.my.id
+TEL;TYPE=CELL:+6289680855665
+URL:https://hisyam.net
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/hisyam99
+X-SOCIALPROFILE;TYPE=github:https://github.com/hisyam99
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/hisyam_net
+ADR;TYPE=WORK:;;;Central Jakarta;;;Indonesia
+NOTE:Software engineer across web, mobile, iOS and AI.
+END:VCARD

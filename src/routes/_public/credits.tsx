@@ -4,7 +4,8 @@ import { Trans } from '@lingui/react/macro'
 import type { ReactNode } from 'react'
 
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
-import { SectionOpener } from '@/components/portfolio/SectionOpener'
+import { Reveal } from '@/components/portfolio/Reveal'
+import { StatementHeading } from '@/components/portfolio/StatementHeading'
 import { pageHead } from '@/lib/seo'
 import { OWNER_NAME } from '@/lib/site'
 
@@ -103,12 +104,12 @@ function CreditGroup({
   items,
 }: Readonly<{ title: ReactNode; items: readonly Credit[] }>) {
   return (
-    <div className="flex flex-col gap-4">
+    <Reveal className="flex flex-col gap-4">
       <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
         {title}
       </h2>
       <CreditList items={items} />
-    </div>
+    </Reveal>
   )
 }
 
@@ -117,30 +118,34 @@ export function CreditsPage() {
     <>
       <section className="relative overflow-hidden border-b border-frame">
         <PlotterGrid />
-        <div className="relative mx-auto max-w-3xl px-5 py-16 md:py-24">
-          <SectionOpener
-            as="h1"
-            title={<Trans>Credits</Trans>}
-            description={
-              <Trans>
-                Everything this site is built with, and the open-source licences
-                each piece is released under.
-              </Trans>
-            }
+        <div className="relative mx-auto flex max-w-3xl flex-col gap-6 px-5 py-16 md:py-24">
+          <StatementHeading
+            className="max-w-[24ch]"
+            lead={<Trans>Credits</Trans>}
+            aside={<Trans>everything it is built on</Trans>}
+            meta={<Trans>fonts · marks · libraries</Trans>}
           />
+          <p className="max-w-[54ch] text-lead leading-relaxed text-muted-foreground">
+            <Trans>
+              Everything this site is built with, and the open-source licences
+              each piece is released under.
+            </Trans>
+          </p>
         </div>
       </section>
 
       <section>
         <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-16 md:py-24">
-          <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
-            <Trans>Built and written by</Trans> {OWNER_NAME}.{' '}
-            <Trans>
-              The imagery is screenshots of Aduan Boyolali, SI-DIFA, Neomi and
-              the I-Lab admin panel; everything else the site draws on is listed
-              below.
-            </Trans>
-          </p>
+          <Reveal>
+            <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
+              <Trans>Built and written by</Trans> {OWNER_NAME}.{' '}
+              <Trans>
+                The imagery is screenshots of Aduan Boyolali, SI-DIFA, Neomi and
+                the I-Lab admin panel; everything else the site draws on is
+                listed below.
+              </Trans>
+            </p>
+          </Reveal>
 
           <CreditGroup title={<Trans>Fonts and marks</Trans>} items={FONTS} />
           <CreditGroup
