@@ -1,0 +1,59 @@
+# Builds the prerendered static site and publishes it to GitHub Pages.
+#
+# This deploys the CONTENTS of `dist/client` as plain files: every route is already a real `index.html` and an
+# unknown path answers the real `404.html`, so no SPA fallback is configured here or in the artifact. Cloudflare Pages
+# is the other target; see DEPLOY.md for both.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Read the repository, publish to Pages, and mint the OIDC token `deploy-pages` uses.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. `cancel-in-progress: false` lets a running deploy finish rather than leave Pages half
+# updated.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build and prerender
+        env:
+          PUBLIC_SITE_URL: https://hisyam.net
+        run: bun lingui compile && bun run build:static
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

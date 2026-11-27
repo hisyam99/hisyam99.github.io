@@ -1,0 +1,7 @@
+# A crawler may take everything that is public. Every page is prerendered, so there is nothing to discover by
+# crawling beyond the sitemap.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hisyam.net/sitemap.xml

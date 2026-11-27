@@ -1,0 +1,14 @@
+# Muhammad Hisyam Kamil
+
+> Software engineer who builds fast, accessible web products end to end.
+
+Muhammad Hisyam Kamil's personal portfolio: projects, experience and a way to get in touch.
+
+## Pages
+
+- [Home](https://hisyam.net/): introduction, featured projects and contact
+- [Projects](https://hisyam.net/projects): the projects, with links to live sites and source
+- [About](https://hisyam.net/about): background, experience and the stack
+- [Contact](https://hisyam.net/contact): how to get in touch
+- [Privacy](https://hisyam.net/privacy): the privacy policy
+- [Credits](https://hisyam.net/credits): fonts, libraries and their licences

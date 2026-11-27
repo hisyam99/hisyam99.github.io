@@ -1,0 +1,10 @@
+{
+  "name": "Muhammad Hisyam Kamil",
+  "short_name": "Muhammad Hisyam Kamil",
+  "description": "The personal portfolio of Muhammad Hisyam Kamil, a software engineer.",
+  "id": "https://hisyam.net/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en"
+}
