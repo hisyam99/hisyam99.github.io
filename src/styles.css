@@ -170,6 +170,16 @@
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
   }
+  /*
+    Keyboard focus is explicit everywhere, not left to the browser default: a 2px ring in `--ring` held off the element
+    by 2px. `--ring` tracks the theme's emphasis ink, so it reads on paper and on ink; the inverted CTA band remaps it
+    to the page colour with `.invert-focus`. `Button` keeps its own ring utility (and its `outline-none` suppresses
+    this outline), so the two never double up.
+  */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
@@ -281,6 +291,14 @@
   .rule {
     border: 0;
     border-top: 1px solid var(--frame);
+  }
+
+  /*
+    The inverted ink band flips the keyboard focus ring to the page colour, so a focused link stays visible against the
+    ink plate instead of drawing an ink ring on ink.
+  */
+  .invert-focus {
+    --ring: var(--background);
   }
 
   /* The inverted stack band: ink plate, paper text, one slow continuous scroll. */
@@ -449,7 +467,7 @@
 @media (width < 48rem) {
   html {
     scroll-padding-bottom: calc(
-      var(--dock-height) + env(safe-area-inset-bottom)
+      var(--dock-height) + env(safe-area-inset-bottom) + 1.25rem
     );
   }
 }

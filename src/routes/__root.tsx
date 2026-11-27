@@ -10,7 +10,7 @@ import { msg } from '@lingui/core/macro'
 import { NotFound } from '@/components/NotFound'
 import { ThemeProvider } from '@/components/theme-provider'
 import { getContrastScript } from '@/components/contrast-toggle'
-import { activateLocale, getStoredLocale } from '@/i18n'
+import { DEFAULT_LOCALE } from '@/lib/locale-constants'
 
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/hanken-grotesk'
@@ -20,9 +20,8 @@ import appCss from '../styles.css?url'
 export const Route = createRootRouteWithContext<{
   i18n: I18n
 }>()({
-  beforeLoad: async ({ context }) => {
-    activateLocale(context.i18n, getStoredLocale())
-  },
+  // No `beforeLoad` locale activation: the prerendered HTML is always `DEFAULT_LOCALE`, and the stored choice is
+  // applied after hydration by `useStoredLocale`, called from inside the page tree (see `src/i18n.ts`).
   // Fallback <head> only: the fallback title and description. Canonical, Open Graph and structured data are added
   // per page (see the route heads), not here.
   head: ({ match }) => ({
@@ -55,7 +54,12 @@ function RootDocument({ children }: Readonly<{ children: React.ReactNode }>) {
 
   return (
     <I18nProvider i18n={i18n}>
-      <html lang={i18n.locale || 'en'} suppressHydrationWarning>
+      {/*
+        `lang` is a constant, never the live locale: React only writes attributes whose props change, so this stays
+        "en" in the tree and never fights the value `activateLocale` sets on `document.documentElement` after
+        hydration. `suppressHydrationWarning` covers the attribute the client updates.
+      */}
+      <html lang={DEFAULT_LOCALE} suppressHydrationWarning>
         <head>
           <HeadContent />
           {/* The high-contrast appearance has to land before first paint, like the theme does. */}

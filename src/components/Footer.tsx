@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { FileText } from 'lucide-react'
+import { FileText, ArrowUpRight } from 'lucide-react'
 
 import { Logo } from '@/components/Logo'
 import { PRIMARY_NAV } from '@/lib/nav'
@@ -66,13 +66,26 @@ export function Footer() {
   return (
     <footer className="border-t border-frame">
       <div className="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-        {/* The close: the one action, set as the largest thing in the footer. */}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="group block w-fit font-display text-[clamp(1.9rem,6vw,4rem)] leading-[0.95] tracking-[-0.04em] break-words text-foreground decoration-2 underline-offset-[0.18em] hover:underline"
-        >
-          {CONTACT_EMAIL}
-        </a>
+        {/*
+          The email is deliberately secondary here: the home page's inverted CTA band owns the big-email moment, so the
+          footer sets a labelled link at heading scale — present and strong, but not a repeat of the display-scale
+          address above.
+        */}
+        <div className="flex flex-col gap-2">
+          <p className="text-small text-muted-foreground">
+            <Trans>Email</Trans>
+          </p>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="group inline-flex w-fit items-center gap-2 font-display text-h3 tracking-[-0.02em] break-words text-foreground decoration-1 underline-offset-[6px] hover:underline"
+          >
+            {CONTACT_EMAIL}
+            <ArrowUpRight
+              className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
 
         <div className="mt-14 grid gap-10 pb-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-3">

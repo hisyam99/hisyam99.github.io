@@ -1,11 +1,15 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
-import { createI18n, getStoredLocale } from './i18n'
+import { createI18n } from './i18n'
+import { DEFAULT_LOCALE } from './lib/locale-constants'
 import { NotFound } from './components/NotFound'
 
 export function getRouter() {
-  const locale = getStoredLocale()
-  const i18n = createI18n(locale)
+  // The prerendered HTML is always `DEFAULT_LOCALE` — a static host has no request cookie to read — so the router
+  // must build its i18n with the same locale the first client render uses. The stored choice is applied after
+  // hydration by `useStoredLocale` (see `src/i18n.ts`); reading the cookie here would make the first render disagree
+  // with the served HTML.
+  const i18n = createI18n(DEFAULT_LOCALE)
 
   const router = createTanStackRouter({
     routeTree,

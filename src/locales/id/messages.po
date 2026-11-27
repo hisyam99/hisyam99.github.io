@@ -28,7 +28,7 @@ msgstr "Tentang — Muhammad Hisyam Kamil"
 msgid "All projects"
 msgstr "Semua proyek"
 
-#: src/components/NotFound.tsx:23
+#: src/components/NotFound.tsx:28
 msgid "Back to home"
 msgstr "Kembali ke beranda"
 
@@ -60,7 +60,7 @@ msgstr "Kontak — Muhammad Hisyam Kamil"
 msgid "Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems."
 msgstr "Hubungi Muhammad Hisyam Kamil lewat email, atau temukan dia di GitHub dan LinkedIn. Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
 
-#: src/components/Footer.tsx:147
+#: src/components/Footer.tsx:156
 #: src/routes/_public/credits.tsx:123
 msgid "Credits"
 msgstr "Kredit"
@@ -85,10 +85,12 @@ msgstr "Setiap proyek sebagai studi kasus: masalah yang dijawabnya, peran yang s
 #~ msgid "Education"
 #~ msgstr "Pendidikan"
 
+#: src/components/Footer.tsx:114
 #: src/routes/_public/contact.tsx:66
 msgid "Elsewhere"
 msgstr "Di tempat lain"
 
+#: src/components/Footer.tsx:76
 #: src/routes/_public/contact.tsx:50
 msgid "Email"
 msgstr "Email"
@@ -105,7 +107,7 @@ msgstr "Semua yang dipakai untuk membangun situs ini, dan lisensi open-source ma
 msgid "Experience"
 msgstr "Pengalaman"
 
-#: src/components/Footer.tsx:87
+#: src/components/Footer.tsx:103
 msgid "Explore"
 msgstr "Jelajahi"
 
@@ -121,11 +123,10 @@ msgstr "Fokus"
 msgid "Fonts and marks"
 msgstr "Font dan lambang"
 
-#: src/components/Footer.tsx:85
+#: src/components/Footer.tsx:100
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/Footer.tsx:98
 #: src/routes/_public/contact.tsx:35
 msgid "Get in touch"
 msgstr "Hubungi saya"
@@ -171,7 +172,7 @@ msgstr "Tingkatkan kontras"
 msgid "Last updated November 2026."
 msgstr "Terakhir diperbarui November 2026."
 
-#: src/components/Footer.tsx:142
+#: src/components/Footer.tsx:151
 #: src/routes/_public/credits.tsx:19
 #: src/routes/_public/privacy.tsx:18
 msgid "Legal"
@@ -181,7 +182,7 @@ msgstr "Legal"
 #~ msgid "Let's build something"
 #~ msgstr "Mari membangun sesuatu"
 
-#: src/components/portfolio/ContactCta.tsx:18
+#: src/components/portfolio/ContactCta.tsx:20
 msgid "Let's build something."
 msgstr "Mari membangun sesuatu."
 
@@ -210,7 +211,7 @@ msgstr "Selengkapnya tentang saya"
 msgid "Muhammad Hisyam Kamil"
 msgstr "Muhammad Hisyam Kamil"
 
-#: src/routes/__root.tsx:34
+#: src/routes/__root.tsx:33
 #: src/routes/_public/index.tsx:18
 msgid "Muhammad Hisyam Kamil — Software Engineer"
 msgstr "Muhammad Hisyam Kamil — Software Engineer"
@@ -219,7 +220,7 @@ msgstr "Muhammad Hisyam Kamil — Software Engineer"
 msgid "Muhammad Hisyam Kamil is a software engineer who builds fast, accessible web products end to end — from the interface down to the infrastructure behind it."
 msgstr "Muhammad Hisyam Kamil adalah software engineer yang membangun produk web yang cepat dan aksesibel secara menyeluruh — dari antarmuka sampai infrastruktur di baliknya."
 
-#: src/components/NotFound.tsx:14
+#: src/components/NotFound.tsx:19
 msgid "Not found."
 msgstr "Tidak ditemukan."
 
@@ -231,7 +232,7 @@ msgstr "Sekarang"
 msgid "One person, the whole path: interface, data, production."
 msgstr "Satu orang, seluruh jalurnya: antarmuka, data, produksi."
 
-#: src/components/portfolio/ContactCta.tsx:22
+#: src/components/portfolio/ContactCta.tsx:24
 msgid "Open to full-stack product work, collaborations and interesting problems."
 msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
 
@@ -243,7 +244,7 @@ msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang 
 #~ msgid "Open to full-stack product work, collaborations and interesting problems. The fastest way to reach me is email."
 #~ msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik. Cara tercepat untuk menghubungi saya adalah email."
 
-#: src/components/Footer.tsx:144
+#: src/components/Footer.tsx:153
 #: src/routes/_public/privacy.tsx:32
 msgid "Privacy"
 msgstr "Privasi"
@@ -264,7 +265,7 @@ msgstr "Proyek — Muhammad Hisyam Kamil"
 #~ msgid "Result"
 #~ msgstr "Hasil"
 
-#: src/components/Footer.tsx:130
+#: src/components/Footer.tsx:139
 msgid "Résumé"
 msgstr "Resume"
 
@@ -276,7 +277,7 @@ msgstr "Peran"
 msgid "Runtime libraries"
 msgstr "Pustaka runtime"
 
-#: src/components/portfolio/Hero.tsx:115
+#: src/components/portfolio/Hero.tsx:113
 msgid "See the work"
 msgstr "Lihat karya"
 
@@ -322,7 +323,7 @@ msgstr "Font, lambang ikon, pustaka, dan alat build yang dipakai portofolio ini,
 msgid "The imagery is the owner's own portrait and a screenshot of Reparin; everything else the site draws on is listed below."
 msgstr "Gambar yang ditampilkan adalah potret pemilik dan tangkapan layar Reparin; segala hal lain yang dipakai situs ini tercantum di bawah."
 
-#: src/routes/__root.tsx:40
+#: src/routes/__root.tsx:39
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 msgstr "Portofolio pribadi Muhammad Hisyam Kamil, seorang software engineer."
 
@@ -350,7 +351,7 @@ msgstr "Alat-alat yang saya gunakan di sepanjang stack, dari antarmuka sampai da
 msgid "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
 msgstr "Ini adalah situs statis. Tidak ada akun, tidak ada formulir kontak, tidak ada analitik, dan tidak ada iklan, dan tidak ada yang Anda lakukan di sini yang dikirim ke server yang dioperasikan situs ini."
 
-#: src/components/NotFound.tsx:17
+#: src/components/NotFound.tsx:22
 msgid "This page could not be found."
 msgstr "Halaman ini tidak dapat ditemukan."
 

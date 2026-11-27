@@ -1,8 +1,13 @@
 import { Link } from '@tanstack/react-router'
-import { Trans } from '@lingui/react/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
+
+import { useStoredLocale } from '@/i18n'
 
 /** The not-found page, prerendered to a real `404.html`. One `<h1>`, on the plotter grid, back home. */
 export function NotFound() {
+  const { i18n } = useLingui()
+  useStoredLocale(i18n)
+
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center gap-5 overflow-hidden bg-background px-4 text-center">
       <div

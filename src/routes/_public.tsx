@@ -1,13 +1,19 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { useLingui } from '@lingui/react/macro'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { useStoredLocale } from '@/i18n'
 
 export const Route = createFileRoute('/_public')({
   component: PublicLayout,
 })
 
 export function PublicLayout() {
+  const { i18n } = useLingui()
+  // Applied here rather than in the root shell so it runs after this match subtree has hydrated (see `useStoredLocale`).
+  useStoredLocale(i18n)
+
   return (
     /*
       `pt-16` on `<main>` clears the fixed header. Below `md` the fixed bottom dock covers the viewport bottom, so the
