@@ -9,6 +9,7 @@ import { msg } from '@lingui/core/macro'
 
 import { NotFound } from '@/components/NotFound'
 import { ThemeProvider } from '@/components/theme-provider'
+import { getContrastScript } from '@/components/contrast-toggle'
 import { activateLocale, getStoredLocale } from '@/i18n'
 
 import '@fontsource/lilita-one'
@@ -53,6 +54,11 @@ function RootDocument({ children }: Readonly<{ children: React.ReactNode }>) {
       <html lang={i18n.locale || 'en'} suppressHydrationWarning>
         <head>
           <HeadContent />
+          {/* The high-contrast appearance has to land before first paint, like the theme does. */}
+          <script
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{ __html: getContrastScript() }}
+          />
         </head>
         <body className="font-sans antialiased">
           <ThemeProvider defaultTheme="system" storageKey="theme">

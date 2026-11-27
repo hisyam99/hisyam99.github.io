@@ -11,7 +11,7 @@ export const Route = createFileRoute('/_public/')({
   component: HomePage,
 })
 
-function HomePage() {
+export function HomePage() {
   return (
     <section className="mx-auto max-w-5xl px-5 py-24">
       <h1 className="font-display text-4xl">Muhammad Hisyam Kamil</h1>
