@@ -12,6 +12,8 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { DEFAULT_LOCALE } from '@/lib/locale-constants'
 
 import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/eb-garamond'
+import '@fontsource-variable/eb-garamond/wght-italic.css'
 import '@fontsource-variable/hanken-grotesk'
 import '@fontsource-variable/jetbrains-mono'
 import appCss from '../styles.css?url'

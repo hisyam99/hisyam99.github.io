@@ -20,6 +20,10 @@ msgstr "Tentang"
 msgid "About — Muhammad Hisyam Kamil"
 msgstr "Tentang — Muhammad Hisyam Kamil"
 
+#: src/components/portfolio/Hero.tsx:84
+msgid "across web, mobile and iOS"
+msgstr "di web, mobile, dan iOS"
+
 #: src/components/portfolio/WorkSection.tsx:296
 msgid "All projects"
 msgstr "Semua proyek"
@@ -28,7 +32,7 @@ msgstr "Semua proyek"
 msgid "Back to home"
 msgstr "Kembali ke beranda"
 
-#: src/components/portfolio/Hero.tsx:92
+#: src/components/portfolio/Hero.tsx:101
 #: src/routes/_public/contact.tsx:77
 msgid "Based in"
 msgstr "Berlokasi di"
@@ -67,13 +71,13 @@ msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Kredit — Muhammad Hisyam Kamil"
 
 #: src/components/Footer.tsx:122
-#: src/components/portfolio/Hero.tsx:109
+#: src/components/portfolio/Hero.tsx:118
 #: src/routes/_public/contact.tsx:85
 msgid "Elsewhere"
 msgstr "Di tempat lain"
 
 #: src/components/Footer.tsx:83
-#: src/components/portfolio/Hero.tsx:97
+#: src/components/portfolio/Hero.tsx:106
 #: src/routes/_public/contact.tsx:55
 msgid "Email"
 msgstr "Email"
@@ -106,7 +110,7 @@ msgstr "Font dan lambang"
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/portfolio/Hero.tsx:142
+#: src/components/portfolio/Hero.tsx:151
 #: src/routes/_public/contact.tsx:39
 msgid "Get in touch"
 msgstr "Hubungi saya"
@@ -166,7 +170,11 @@ msgstr "Selengkapnya tentang saya"
 msgid "More work"
 msgstr "Karya lainnya"
 
-#: src/routes/__root.tsx:32
+#: src/components/portfolio/Hero.tsx:87
+msgid "mostly TypeScript, Go and Swift"
+msgstr "kebanyakan TypeScript, Go, dan Swift"
+
+#: src/routes/__root.tsx:34
 #: src/routes/_public/index.tsx:19
 msgid "Muhammad Hisyam Kamil — Software Engineer"
 msgstr "Muhammad Hisyam Kamil — Software Engineer"
@@ -229,7 +237,7 @@ msgid "Résumé"
 msgstr "Resume"
 
 #: src/components/portfolio/AboutPreview.tsx:31
-#: src/components/portfolio/Hero.tsx:87
+#: src/components/portfolio/Hero.tsx:96
 msgid "Role"
 msgstr "Peran"
 
@@ -237,7 +245,7 @@ msgstr "Peran"
 msgid "Runtime libraries"
 msgstr "Pustaka runtime"
 
-#: src/components/portfolio/Hero.tsx:135
+#: src/components/portfolio/Hero.tsx:144
 msgid "See the work"
 msgstr "Lihat karya"
 
@@ -260,6 +268,10 @@ msgstr "Karya pilihan dari Muhammad Hisyam Kamil: masalah yang dijawab setiap pr
 #: src/routes/_public/projects.tsx:62
 msgid "Smaller builds, experiments and internal tools from the same catalogue."
 msgstr "Karya yang lebih kecil, eksperimen, dan alat internal dari katalog yang sama."
+
+#: src/components/portfolio/Hero.tsx:81
+msgid "Software engineer"
+msgstr "Software engineer"
 
 #: src/routes/_public/about.tsx:46
 msgid "Story"
@@ -295,7 +307,7 @@ msgstr "Gambar-gambarnya adalah tangkapan layar Aduan Boyolali, SI-DIFA, Neomi, 
 #~ msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
 #~ msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, panel admin I-Lab, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
 
-#: src/routes/__root.tsx:38
+#: src/routes/__root.tsx:40
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."
 msgstr "Portofolio pribadi Muhammad Hisyam Kamil, seorang software engineer."
 

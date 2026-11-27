@@ -107,6 +107,7 @@
   --font-display:
     'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'EB Garamond Variable', ui-serif, Georgia, serif;
   --font-mono:
     'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   --font-heading: var(--font-display);
@@ -522,6 +523,49 @@
   }
 }
 
+/*
+  The mixed-font hero line: the sans segment resolves from blur, the classic serif skews in, and the mono segment
+  tightens out of a wide track. Three families, three arrivals — a playful specimen, not a gimmick.
+*/
+@keyframes mix-sans-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(0.16em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes mix-serif-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.1em) skewX(9deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes mix-mono-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    letter-spacing: 0.32em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: 0.02em;
+  }
+}
+
 /* The grid settles in once on load: a whisper of blur and a 2% scale that resolves to the crisp sheet. */
 @keyframes plotter-settle {
   from {
@@ -568,6 +612,23 @@
   display: block;
 }
 
+/*
+  The mixed-font hero line is structural, not motion: the three families and the inline-box layout hold whether or not
+  motion is allowed, so a reduced-motion reader still gets the sans → serif → mono specimen.
+*/
+.mix {
+  display: inline-block;
+}
+.mix-sans {
+  font-family: var(--font-sans);
+}
+.mix-serif {
+  font-family: var(--font-serif);
+}
+.mix-mono {
+  font-family: var(--font-mono);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* The plotter sheet resolves into place once, wherever it appears. */
   .plotter-grid,
@@ -591,6 +652,24 @@
   .reveal-line > span {
     animation: hero-rise var(--dur-slow) var(--ease-out-expo) both;
     animation-delay: var(--reveal-delay, 0s);
+  }
+
+  /* The mixed-font hero line: each segment arrives its own way (families and layout are set above). */
+  .mix {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-out-expo);
+    animation-fill-mode: both;
+  }
+  .mix-sans {
+    animation-name: mix-sans-in;
+  }
+  .mix-serif {
+    animation-name: mix-serif-in;
+    animation-delay: 0.1s;
+  }
+  .mix-mono {
+    animation-name: mix-mono-in;
+    animation-delay: 0.2s;
   }
 
   /* Scroll arrivals, driven by IntersectionObserver: hidden only once JS marks the element `out`, then eased in. */

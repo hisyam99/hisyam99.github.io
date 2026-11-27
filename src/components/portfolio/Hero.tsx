@@ -1,18 +1,11 @@
 import { useRef, type CSSProperties, type PointerEvent } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Trans } from '@lingui/react/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
 import { ArrowUpRight } from 'lucide-react'
 
 import { PlotterGrid, PlotterTicks } from '@/components/portfolio/PlotterGrid'
 import { Button } from '@/components/ui/button'
-import {
-  CONTACT_EMAIL,
-  LOCATION,
-  OWNER_NAME,
-  ROLE,
-  SOCIALS,
-  TAGLINE,
-} from '@/lib/site'
+import { CONTACT_EMAIL, LOCATION, OWNER_NAME, ROLE, SOCIALS } from '@/lib/site'
 
 /**
  * The identity moment and the page's only `<h1>`, kept deliberately text-first: the name, one line of what I
@@ -29,6 +22,7 @@ import {
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
+  const { t } = useLingui()
 
   function trackPointer(event: PointerEvent<HTMLElement>) {
     const section = sectionRef.current
@@ -66,17 +60,26 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-16 md:pt-28 md:pb-24">
-        <h1 className="reveal-line font-display text-h2 leading-[1.06] tracking-[-0.03em] text-foreground">
+        <h1 className="reveal-line font-display text-h3 leading-[1.12] tracking-[-0.02em] text-foreground">
           <span style={{ animationDelay: '0.06s' } as CSSProperties}>
             {OWNER_NAME}
           </span>
         </h1>
 
-        <p
-          className="hero-fade mt-6 max-w-[46ch] text-lead leading-relaxed text-balance text-muted-foreground"
-          style={{ '--hero-delay': '0.22s' } as CSSProperties}
-        >
-          {TAGLINE}
+        {/*
+          The mixed-font statement: the sans leads, the classic serif carries the scope, and the programmer mono lands
+          the languages. Each segment arrives its own way (see the `mix-*-in` keyframes in `styles.css`).
+        */}
+        <p className="mt-6 max-w-[40ch] text-h2 leading-[1.12] tracking-[-0.02em] text-balance text-foreground">
+          <span className="mix mix-sans font-semibold">
+            {t`Software engineer`}
+          </span>{' '}
+          <span className="mix mix-serif text-muted-foreground italic">
+            {t`across web, mobile and iOS`}
+          </span>{' '}
+          <span className="mix mix-mono align-[0.06em] text-[0.6em] leading-[1.5] tracking-[0.02em] text-muted-foreground">
+            {t`mostly TypeScript, Go and Swift`}
+          </span>
         </p>
 
         <dl

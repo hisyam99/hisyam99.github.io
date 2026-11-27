@@ -69,6 +69,7 @@ export const PROJECTS: readonly Project[] = [
       'GraphQL',
     ],
     links: { live: 'https://ilab.my.id/admin/login' },
+    featured: true,
     image: '/work/ilab-1600.png',
     imageSmall: '/work/ilab-800.png',
     imageAlt: 'The I-Lab admin panel sign-in page',
