@@ -1,23 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
-import { OWNER_NAME, SITE_URL } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
+import { OWNER_NAME } from '@/lib/site'
 
 export const Route = createFileRoute('/_public/credits')({
-  // Placeholder per-page head. Deliberately plain (not pageHead): Task 7 introduces pageHead() and rewrites every
-  // route's head; the canonical self-references this path so it is never missing in the meantime.
-  head: () => ({
-    meta: [
-      { title: 'Credits — Muhammad Hisyam Kamil' },
-      {
-        name: 'description',
-        content:
-          'The fonts, icon marks, libraries and build tools this site is built with, and the open-source licences each is released under.',
-      },
-    ],
-    links: [{ rel: 'canonical', href: `${SITE_URL}/credits` }],
-  }),
+  head: ({ match }) =>
+    pageHead({
+      path: '/credits',
+      title: match.context.i18n._(msg`Credits — Muhammad Hisyam Kamil`),
+      description: match.context.i18n._(
+        msg`The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under.`,
+      ),
+      trail: [match.context.i18n._(msg`Legal`)],
+    }),
   component: CreditsPage,
 })
 

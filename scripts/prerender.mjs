@@ -64,7 +64,7 @@ console.log(
   `prerendered 404 -> ${join(outDir, '404.html')} (${notFoundHtml.length} bytes)`,
 )
 
-// A sitemap for a five-page static site costs nothing and saves the crawler a guess. `lastmod` is the date the build
+// A sitemap for a six-page static site costs nothing and saves the crawler a guess. `lastmod` is the date the build
 // ran, which is the date these pages last changed; crawlers ignore `changefreq` and `priority`, so neither is sent.
 const lastmod = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

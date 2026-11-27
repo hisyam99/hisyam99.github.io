@@ -1,25 +1,22 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
 import { PROJECTS } from '@/lib/profile'
-import { SITE_URL } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/_public/projects')({
-  // Placeholder per-page head. Deliberately plain (not pageHead): Task 7 introduces pageHead() and rewrites every
-  // route's head; the canonical self-references this path so it is never missing in the meantime.
-  head: () => ({
-    meta: [
-      { title: 'Projects — Muhammad Hisyam Kamil' },
-      {
-        name: 'description',
-        content:
-          'Four projects as case studies: the problem each answers, the role I took, the stack behind it, and where to see the live or source result.',
-      },
-    ],
-    links: [{ rel: 'canonical', href: `${SITE_URL}/projects` }],
-  }),
+  head: ({ match }) =>
+    pageHead({
+      path: '/projects',
+      title: match.context.i18n._(msg`Projects — Muhammad Hisyam Kamil`),
+      description: match.context.i18n._(
+        msg`Selected work from Muhammad Hisyam Kamil: the problem each project answers, the role taken, the stack behind it and where to see the live or source result.`,
+      ),
+      projects: PROJECTS,
+    }),
   component: ProjectsPage,
 })
 

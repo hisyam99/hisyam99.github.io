@@ -1,26 +1,22 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
 import { Experience } from '@/components/portfolio/Experience'
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
 import { TechStack } from '@/components/portfolio/TechStack'
 import { EDUCATION } from '@/lib/profile'
-import { SITE_URL } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/_public/about')({
-  // Placeholder per-page head. Deliberately plain (not pageHead): Task 7 introduces pageHead() and rewrites every
-  // route's head; the canonical self-references this path so it is never missing in the meantime.
-  head: () => ({
-    meta: [
-      { title: 'About — Muhammad Hisyam Kamil' },
-      {
-        name: 'description',
-        content:
-          'My story, the experience timeline, education and the skills I use — how I take products from an empty repository to production.',
-      },
-    ],
-    links: [{ rel: 'canonical', href: `${SITE_URL}/about` }],
-  }),
+  head: ({ match }) =>
+    pageHead({
+      path: '/about',
+      title: match.context.i18n._(msg`About — Muhammad Hisyam Kamil`),
+      description: match.context.i18n._(
+        msg`The story, experience, education and skills of Muhammad Hisyam Kamil — how he takes products from an empty repository to production.`,
+      ),
+    }),
   component: AboutPage,
 })
 

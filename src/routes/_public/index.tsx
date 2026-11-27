@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { msg } from '@lingui/core/macro'
 
 import { AboutPreview } from '@/components/portfolio/AboutPreview'
 import { ContactCta } from '@/components/portfolio/ContactCta'
@@ -6,14 +7,19 @@ import { Experience } from '@/components/portfolio/Experience'
 import { FeaturedProjects } from '@/components/portfolio/FeaturedProjects'
 import { Hero } from '@/components/portfolio/Hero'
 import { TechStack } from '@/components/portfolio/TechStack'
-import { SITE_URL } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/_public/')({
-  // Placeholder per-page canonical. Deliberately not on the root route: every page states its own canonical, and
-  // Task 7 replaces this with pageHead().
-  head: () => ({
-    links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
-  }),
+  head: ({ match }) =>
+    pageHead({
+      path: '/',
+      title: match.context.i18n._(
+        msg`Muhammad Hisyam Kamil — Software Engineer`,
+      ),
+      description: match.context.i18n._(
+        msg`Muhammad Hisyam Kamil is a software engineer who builds fast, accessible web products end to end — from the interface down to the infrastructure behind it.`,
+      ),
+    }),
   component: HomePage,
 })
 

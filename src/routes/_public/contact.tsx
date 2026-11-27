@@ -1,24 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight } from 'lucide-react'
 
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
-import { CONTACT_EMAIL, SITE_URL, SOCIALS } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
+import { CONTACT_EMAIL, SOCIALS } from '@/lib/site'
 
 export const Route = createFileRoute('/_public/contact')({
-  // Placeholder per-page head. Deliberately plain (not pageHead): Task 7 introduces pageHead() and rewrites every
-  // route's head; the canonical self-references this path so it is never missing in the meantime.
-  head: () => ({
-    meta: [
-      { title: 'Contact — Muhammad Hisyam Kamil' },
-      {
-        name: 'description',
-        content:
-          'Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work and collaborations.',
-      },
-    ],
-    links: [{ rel: 'canonical', href: `${SITE_URL}/contact` }],
-  }),
+  head: ({ match }) =>
+    pageHead({
+      path: '/contact',
+      title: match.context.i18n._(msg`Contact — Muhammad Hisyam Kamil`),
+      description: match.context.i18n._(
+        msg`Contact Muhammad Hisyam Kamil by email, or find him on GitHub and LinkedIn. Open to full-stack product work, collaborations and interesting problems.`,
+      ),
+    }),
   component: ContactPage,
 })
 

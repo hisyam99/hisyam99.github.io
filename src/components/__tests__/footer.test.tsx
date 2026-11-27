@@ -49,6 +49,8 @@ function renderFooter() {
         stub('/projects'),
         stub('/about'),
         stub('/contact'),
+        stub('/privacy'),
+        stub('/credits'),
       ]),
     ]),
     history: createMemoryHistory({ initialEntries: ['/'] }),
@@ -78,6 +80,17 @@ describe('Footer identity', () => {
 
     const linkedin = screen.getByRole('link', { name: 'LinkedIn' })
     expect(linkedin.getAttribute('href')).toBe(LINKEDIN_URL)
+  })
+
+  test('links to the legal pages from the footer', async () => {
+    renderFooter()
+
+    expect(
+      (await screen.findByRole('link', { name: 'Privacy' })).getAttribute('href'),
+    ).toBe('/privacy')
+    expect(screen.getByRole('link', { name: 'Credits' }).getAttribute('href')).toBe(
+      '/credits',
+    )
   })
 
   test('does not render a dead résumé link while RESUME_URL is empty', async () => {

@@ -1,23 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 
 import { SectionHeading } from '@/components/portfolio/SectionHeading'
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 export const Route = createFileRoute('/_public/privacy')({
-  // Placeholder per-page head. Deliberately plain (not pageHead): Task 7 introduces pageHead() and rewrites every
-  // route's head; the canonical self-references this path so it is never missing in the meantime.
-  head: () => ({
-    meta: [
-      { title: 'Privacy — Muhammad Hisyam Kamil' },
-      {
-        name: 'description',
-        content:
-          'How this static portfolio handles your data: no accounts, no analytics, no tracking, and only the preferences your browser remembers.',
-      },
-    ],
-    links: [{ rel: 'canonical', href: `${SITE_URL}/privacy` }],
-  }),
+  head: ({ match }) =>
+    pageHead({
+      path: '/privacy',
+      title: match.context.i18n._(msg`Privacy — Muhammad Hisyam Kamil`),
+      description: match.context.i18n._(
+        msg`How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers.`,
+      ),
+      trail: [match.context.i18n._(msg`Legal`)],
+    }),
   component: PrivacyPage,
 })
 

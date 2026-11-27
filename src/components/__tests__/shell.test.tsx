@@ -51,6 +51,8 @@ function renderHome() {
         stub('/projects'),
         stub('/about'),
         stub('/contact'),
+        stub('/privacy'),
+        stub('/credits'),
       ]),
     ]),
     history: createMemoryHistory({ initialEntries: ['/'] }),

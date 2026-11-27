@@ -144,10 +144,19 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-5 pb-8 text-xs text-muted-foreground">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 pb-8 text-xs text-muted-foreground">
         <p>
           &copy; <CurrentYear /> {OWNER_NAME}
         </p>
+        {/* Privacy and Credits are prerendered and in the sitemap but reachable from no other nav; surface them here. */}
+        <nav className="flex gap-4" aria-label={t`Legal`}>
+          <Link to="/privacy" className={linkClass}>
+            <Trans>Privacy</Trans>
+          </Link>
+          <Link to="/credits" className={linkClass}>
+            <Trans>Credits</Trans>
+          </Link>
+        </nav>
       </div>
     </footer>
   )
