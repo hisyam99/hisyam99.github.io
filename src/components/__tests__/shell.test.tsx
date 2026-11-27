@@ -67,13 +67,13 @@ function renderHome() {
 }
 
 describe('app shell', () => {
-  test('renders exactly one <h1> on the home placeholder', async () => {
+  test('renders exactly one <h1> on the home hero', async () => {
     renderHome()
 
     const headings = await screen.findAllByRole('heading', { level: 1 })
 
     expect(headings).toHaveLength(1)
-    expect(headings[0]?.textContent).toContain('Designs that ship.')
+    expect(headings[0]?.textContent).toContain('Muhammad Hisyam Kamil')
   })
 
   test('shows a Work nav link in the header', async () => {

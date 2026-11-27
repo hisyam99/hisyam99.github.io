@@ -28,11 +28,12 @@ msgstr "Semua proyek"
 msgid "Back to home"
 msgstr "Kembali ke beranda"
 
+#: src/components/portfolio/Hero.tsx:92
 #: src/routes/_public/contact.tsx:77
 msgid "Based in"
 msgstr "Berlokasi di"
 
-#: src/routes/_public/credits.tsx:151
+#: src/routes/_public/credits.tsx:150
 msgid "Build, test and tooling"
 msgstr "Build, tes, dan perkakas"
 
@@ -66,15 +67,17 @@ msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Kredit — Muhammad Hisyam Kamil"
 
 #: src/components/portfolio/Hero.tsx:79
-msgid "Designs that ship."
-msgstr "Desain yang benar-benar dirilis."
+#~ msgid "Designs that ship."
+#~ msgstr "Desain yang benar-benar dirilis."
 
 #: src/components/Footer.tsx:122
+#: src/components/portfolio/Hero.tsx:109
 #: src/routes/_public/contact.tsx:85
 msgid "Elsewhere"
 msgstr "Di tempat lain"
 
 #: src/components/Footer.tsx:83
+#: src/components/portfolio/Hero.tsx:97
 #: src/routes/_public/contact.tsx:55
 msgid "Email"
 msgstr "Email"
@@ -99,7 +102,7 @@ msgstr "Jelajahi"
 msgid "Focus"
 msgstr "Fokus"
 
-#: src/routes/_public/credits.tsx:145
+#: src/routes/_public/credits.tsx:144
 msgid "Fonts and marks"
 msgstr "Font dan lambang"
 
@@ -107,6 +110,7 @@ msgstr "Font dan lambang"
 msgid "Footer"
 msgstr "Footer"
 
+#: src/components/portfolio/Hero.tsx:142
 #: src/routes/_public/contact.tsx:39
 msgid "Get in touch"
 msgstr "Hubungi saya"
@@ -230,14 +234,15 @@ msgid "Résumé"
 msgstr "Resume"
 
 #: src/components/portfolio/AboutPreview.tsx:31
+#: src/components/portfolio/Hero.tsx:87
 msgid "Role"
 msgstr "Peran"
 
-#: src/routes/_public/credits.tsx:147
+#: src/routes/_public/credits.tsx:146
 msgid "Runtime libraries"
 msgstr "Pustaka runtime"
 
-#: src/components/portfolio/Hero.tsx:127
+#: src/components/portfolio/Hero.tsx:135
 msgid "See the work"
 msgstr "Lihat karya"
 
@@ -280,8 +285,12 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "Font, lambang ikon, pustaka, dan alat build yang dipakai portofolio ini, serta lisensi open-source masing-masing komponennya."
 
 #: src/routes/_public/credits.tsx:138
-msgid "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-msgstr "Gambar yang ditampilkan adalah potret pemilik dan tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; segala hal lain yang dipakai situs ini tercantum di bawah."
+msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
+msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
+
+#: src/routes/_public/credits.tsx:138
+#~ msgid "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
+#~ msgstr "Gambar yang ditampilkan adalah potret pemilik dan tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; segala hal lain yang dipakai situs ini tercantum di bawah."
 
 #: src/routes/__root.tsx:39
 msgid "The personal portfolio of Muhammad Hisyam Kamil, a software engineer."

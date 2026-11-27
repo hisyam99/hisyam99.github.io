@@ -136,9 +136,8 @@ export function CreditsPage() {
           <p className="max-w-3xl text-body leading-relaxed text-muted-foreground">
             <Trans>Built and written by</Trans> {OWNER_NAME}.{' '}
             <Trans>
-              The imagery is the owner's own portrait and screenshots of the
-              Gihon HRIS app, Reparin and SI-DIFA; everything else the site
-              draws on is listed below.
+              The imagery is screenshots of the Gihon HRIS app, Reparin and
+              SI-DIFA; everything else the site draws on is listed below.
             </Trans>
           </p>
 
