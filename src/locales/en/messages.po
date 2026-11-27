@@ -8,8 +8,8 @@ msgstr ""
 "Language: en\n"
 
 #: src/components/portfolio/WorkSection.tsx:288
-msgid "A few things I have designed, built and shipped."
-msgstr "A few things I have designed, built and shipped."
+#~ msgid "A few things I have designed, built and shipped."
+#~ msgstr "A few things I have designed, built and shipped."
 
 #: src/lib/nav.tsx:10
 msgid "About"
@@ -122,6 +122,10 @@ msgstr "How I work"
 msgid "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 msgstr "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 
+#: src/components/portfolio/Statement.tsx:13
+msgid "I work across the stack: interfaces, data and infrastructure."
+msgstr "I work across the stack: interfaces, data and infrastructure."
+
 #: src/routes/_public/privacy.tsx:92
 msgid "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 msgstr "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
@@ -179,8 +183,8 @@ msgid "Now"
 msgstr "Now"
 
 #: src/components/portfolio/Statement.tsx:13
-msgid "One person, the whole path: interface, data, production."
-msgstr "One person, the whole path: interface, data, production."
+#~ msgid "One person, the whole path: interface, data, production."
+#~ msgstr "One person, the whole path: interface, data, production."
 
 #: src/components/portfolio/ContactCta.tsx:24
 msgid "Open to full-stack product work, collaborations and interesting problems."
@@ -235,6 +239,10 @@ msgstr "Runtime libraries"
 #: src/components/portfolio/Hero.tsx:135
 msgid "See the work"
 msgstr "See the work"
+
+#: src/components/portfolio/WorkSection.tsx:288
+msgid "Selected projects and the part I played in each."
+msgstr "Selected projects and the part I played in each."
 
 #: src/components/portfolio/WorkSection.tsx:286
 msgid "Selected work"
@@ -323,8 +331,12 @@ msgid "What your browser remembers"
 msgstr "What your browser remembers"
 
 #: src/components/portfolio/ExperienceSection.tsx:25
-msgid "Where I have built, shipped and operated software."
-msgstr "Where I have built, shipped and operated software."
+#~ msgid "Where I have built, shipped and operated software."
+#~ msgstr "Where I have built, shipped and operated software."
+
+#: src/components/portfolio/ExperienceSection.tsx:25
+msgid "Where I have worked."
+msgstr "Where I have worked."
 
 #: src/routes/_public/about.tsx:63
 msgid "Where I studied"

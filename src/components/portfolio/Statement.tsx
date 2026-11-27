@@ -11,7 +11,7 @@ export function Statement() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <p className="max-w-[20ch] font-display text-h2 leading-[0.98] tracking-[-0.035em] text-balance text-foreground">
           <Trans>
-            One person, the whole path: interface, data, production.
+            I work across the stack: interfaces, data and infrastructure.
           </Trans>
         </p>
       </div>

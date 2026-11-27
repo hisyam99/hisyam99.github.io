@@ -21,9 +21,7 @@ export function ExperienceSection({ limit }: Readonly<{ limit?: number }>) {
       <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-5 py-16 md:py-24">
         <SectionOpener
           title={<Trans>Experience</Trans>}
-          description={
-            <Trans>Where I have built, shipped and operated software.</Trans>
-          }
+          description={<Trans>Where I have worked.</Trans>}
         />
 
         <ol className="flex flex-col">

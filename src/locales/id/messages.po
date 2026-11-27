@@ -9,8 +9,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/components/portfolio/WorkSection.tsx:288
-msgid "A few things I have designed, built and shipped."
-msgstr "Beberapa hal yang saya rancang, bangun, dan luncurkan."
+#~ msgid "A few things I have designed, built and shipped."
+#~ msgstr "Beberapa hal yang saya rancang, bangun, dan luncurkan."
 
 #: src/lib/nav.tsx:10
 msgid "About"
@@ -123,6 +123,10 @@ msgstr "Cara saya bekerja"
 msgid "How this static portfolio handles your data: no accounts, no analytics and no tracking, and only the preferences your own browser remembers."
 msgstr "Bagaimana portofolio statis ini menangani data Anda: tanpa akun, tanpa analitik, dan tanpa pelacakan, dan hanya preferensi yang diingat oleh browser Anda sendiri."
 
+#: src/components/portfolio/Statement.tsx:13
+msgid "I work across the stack: interfaces, data and infrastructure."
+msgstr "Saya bekerja di sepanjang stack: antarmuka, data, dan infrastruktur."
+
 #: src/routes/_public/privacy.tsx:92
 msgid "If you email me, your message and address are handled by an email provider so that I can reply. Links to GitHub, LinkedIn and other sites take you to services with their own privacy policies, which I do not control."
 msgstr "Jika Anda mengirim email kepada saya, pesan dan alamat Anda ditangani oleh penyedia email agar saya bisa membalas. Tautan ke GitHub, LinkedIn, dan situs lain membawa Anda ke layanan dengan kebijakan privasi masing-masing, yang tidak saya kendalikan."
@@ -180,8 +184,8 @@ msgid "Now"
 msgstr "Sekarang"
 
 #: src/components/portfolio/Statement.tsx:13
-msgid "One person, the whole path: interface, data, production."
-msgstr "Satu orang, seluruh jalurnya: antarmuka, data, produksi."
+#~ msgid "One person, the whole path: interface, data, production."
+#~ msgstr "Satu orang, seluruh jalurnya: antarmuka, data, produksi."
 
 #: src/components/portfolio/ContactCta.tsx:24
 msgid "Open to full-stack product work, collaborations and interesting problems."
@@ -236,6 +240,10 @@ msgstr "Pustaka runtime"
 #: src/components/portfolio/Hero.tsx:135
 msgid "See the work"
 msgstr "Lihat karya"
+
+#: src/components/portfolio/WorkSection.tsx:288
+msgid "Selected projects and the part I played in each."
+msgstr "Proyek pilihan dan peran saya di masing-masing."
 
 #: src/components/portfolio/WorkSection.tsx:286
 msgid "Selected work"
@@ -324,8 +332,12 @@ msgid "What your browser remembers"
 msgstr "Apa yang diingat browser Anda"
 
 #: src/components/portfolio/ExperienceSection.tsx:25
-msgid "Where I have built, shipped and operated software."
-msgstr "Di mana saya membangun, meluncurkan, dan mengoperasikan perangkat lunak."
+#~ msgid "Where I have built, shipped and operated software."
+#~ msgstr "Di mana saya membangun, meluncurkan, dan mengoperasikan perangkat lunak."
+
+#: src/components/portfolio/ExperienceSection.tsx:25
+msgid "Where I have worked."
+msgstr "Di mana saya bekerja."
 
 #: src/routes/_public/about.tsx:63
 msgid "Where I studied"

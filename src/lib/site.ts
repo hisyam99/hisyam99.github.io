@@ -12,7 +12,7 @@ export const OWNER_NAME = 'Muhammad Hisyam Kamil'
 export const ROLE = 'Software Engineer'
 /** One-line positioning, used in the hero and the footer. */
 export const TAGLINE =
-  'I design and build software end to end — web, mobile, iOS and AI — and I care how it holds up under real traffic.'
+  'Software engineer across web, mobile, iOS and AI — mostly in TypeScript, Go and Swift.'
 /** Short location line, shown in the hero meta and the footer. */
 export const LOCATION = 'Central Jakarta, Indonesia'
 

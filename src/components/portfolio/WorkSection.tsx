@@ -285,7 +285,7 @@ export function WorkSection() {
             label={<Trans>work</Trans>}
             title={<Trans>Selected work</Trans>}
             description={
-              <Trans>A few things I have designed, built and shipped.</Trans>
+              <Trans>Selected projects and the part I played in each.</Trans>
             }
           />
           <Link
