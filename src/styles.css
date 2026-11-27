@@ -3,14 +3,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Neutral token slots. The values here are deliberately undesigned: a plain neutral scale so the pipeline can be
-  built and verified before the real visual identity is chosen. Every colour lives in this file and nowhere else —
-  no hex literals in components, no second theming layer. Task 4 fills these same slots with the owner's identity.
+  Neutral Monochrome identity — see `docs/superpowers/plans/2026-11-27-look-choice.md`: near-white paper in light,
+  near-black ink in dark, crisp borders and almost no colour; the typography carries the look. Every colour lives in
+  this file and nowhere else; no hex literals in components and no second theming layer.
 */
 :root {
-  --radius: 0.625rem;
+  --radius: 0.35rem;
 
-  --background: oklch(1 0 0);
+  --background: oklch(0.97 0.002 90);
   --foreground: oklch(0.145 0 0);
 
   --surface: oklch(0.985 0 0);
@@ -21,64 +21,67 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
 
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.97 0.002 90);
+  --secondary: oklch(0.92 0.002 90);
+  --secondary-foreground: oklch(0.145 0 0);
 
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.92 0.002 90);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.92 0.002 90);
+  --accent-foreground: oklch(0.145 0 0);
 
-  --destructive: oklch(0.577 0.245 27.325);
+  /* No status colours on the site: only errors keep a single readable red, the rest borrow neutral tones. */
+  --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.627 0.194 149.214);
-  --warning: oklch(0.769 0.188 70.08);
-  --info: oklch(0.546 0.245 262.881);
+  --success: var(--foreground);
+  --warning: var(--muted-foreground);
+  --info: var(--foreground);
 
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.85 0 0);
+  --input: oklch(0.85 0 0);
+  --ring: oklch(0.145 0 0);
+  /* Emphasis ink for crisp editorial borders (`border-frame`), distinct from the subtle `--border`. */
+  --frame: oklch(0.145 0 0);
 }
 
 .dark {
   --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --foreground: oklch(0.97 0.002 90);
 
   --surface: oklch(0.205 0 0);
   --surface-elev: oklch(0.269 0 0);
 
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.269 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: oklch(0.97 0.002 90);
+  --popover: oklch(0.185 0 0);
+  --popover-foreground: oklch(0.97 0.002 90);
 
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.97 0.002 90);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.23 0 0);
+  --secondary-foreground: oklch(0.97 0.002 90);
 
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.23 0 0);
+  --accent-foreground: oklch(0.97 0.002 90);
 
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: oklch(0.62 0.22 27);
   --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.696 0.17 162.48);
-  --warning: oklch(0.828 0.189 84.429);
-  --info: oklch(0.623 0.214 259.815);
+  --success: var(--foreground);
+  --warning: var(--muted-foreground);
+  --info: var(--foreground);
 
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
+  --border: oklch(0.32 0 0);
+  --input: oklch(0.32 0 0);
+  --ring: oklch(0.97 0.002 90);
+  --frame: oklch(0.92 0 0);
 }
 
 @theme inline {
   --font-display:
-    'Lilita One', 'Plus Jakarta Sans Variable', ui-rounded, system-ui,
-    sans-serif;
+    'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans:
     'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', monospace;
@@ -108,6 +111,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-frame: var(--frame);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -143,6 +147,31 @@
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
   }
+}
+
+/*
+  High-contrast appearance, toggled by `ContrastToggle` via `data-contrast='high'` on <html>. Push every boundary
+  to the emphasis ink and drop translucency: solid `--frame` borders/outlines and no blurs. Kept unlayered so it
+  wins over the utility classes that carry the default translucent treatment.
+*/
+[data-contrast='high'] {
+  --border: var(--frame);
+  --input: var(--frame);
+  --ring: var(--frame);
+}
+
+[data-contrast='high'] *,
+[data-contrast='high'] *::before,
+[data-contrast='high'] *::after {
+  border-color: var(--frame);
+  outline-color: var(--frame);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The fixed header is the only translucent surface: make it fully opaque under high contrast. */
+[data-contrast='high'] .backdrop-blur-xl {
+  background-color: var(--background);
 }
 
 @media (prefers-reduced-motion: reduce) {
