@@ -13,7 +13,7 @@ audience is general — recruiters, peers, collaborators, anyone who lands on it
 leads with what he builds and how he works. It **replaces the current Qwik portfolio at
 `hisyam.net`**, which is retired along with the rest of the old stack.
 
-The point is personal image: a fast, modern, bilingual, accessible portfolio whose *craft* is
+The point is personal image: a fast, modern, bilingual, accessible portfolio whose _craft_ is
 itself part of the portfolio.
 
 ## Goals
@@ -111,15 +111,15 @@ docs/superpowers/specs/2026-11-27-portfolio-design.md
 
 Under the `_public` layout (Header + Outlet + Footer):
 
-| Route | Page |
-| --- | --- |
-| `/` | Home: hero, tech stack, featured projects, experience, about preview, contact CTA |
-| `/projects` | Projects as case studies (problem → role → stack → result) |
-| `/about` | Story, experience timeline, education, skills |
-| `/contact` | Email + social links |
-| `/privacy` | Privacy |
-| `/credits` | Asset and library credits |
-| 404 | Real not-found page, prerendered; old `/blog` and `/schedule` land here |
+| Route       | Page                                                                              |
+| ----------- | --------------------------------------------------------------------------------- |
+| `/`         | Home: hero, tech stack, featured projects, experience, about preview, contact CTA |
+| `/projects` | Projects as case studies (problem → role → stack → result)                        |
+| `/about`    | Story, experience timeline, education, skills                                     |
+| `/contact`  | Email + social links                                                              |
+| `/privacy`  | Privacy                                                                           |
+| `/credits`  | Asset and library credits                                                         |
+| 404         | Real not-found page, prerendered; old `/blog` and `/schedule` land here           |
 
 `/projects/$slug` detail pages are **left to the builder**: implement if the project count
 justifies it, otherwise rich sections on `/projects`. The builder decides and says so.
@@ -158,7 +158,7 @@ Both hosts serve the **same prerendered `dist/client`**. TanStack Start is not n
 Pages because the site is prerendered at build time.
 
 - **Cloudflare Pages** — build command `bun lingui compile && bun run build && node
-  scripts/prerender.mjs`, output `dist/client`, env `PUBLIC_SITE_URL=https://hisyam.net`.
+scripts/prerender.mjs`, output `dist/client`, env `PUBLIC_SITE_URL=https://hisyam.net`.
   `public/_headers` as in the base. **Deno Deploy is removed** (`.github/workflows/deploy.yml`
   deleted).
 - **GitHub Pages** — a new `.github/workflows/deploy-pages.yml`: install Bun, build +

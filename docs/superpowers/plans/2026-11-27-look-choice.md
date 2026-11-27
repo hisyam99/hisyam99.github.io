@@ -14,37 +14,37 @@ borders, almost no color. Typography is the star. All color still flows through
 
 Light (paper):
 
-| token | value |
-| --- | --- |
-| `--background` | `oklch(0.97 0.002 90)` |
-| `--foreground` | `oklch(0.145 0 0)` |
-| `--card` / `--popover` | `oklch(1 0 0)` |
-| `--card-foreground` / `--popover-foreground` | `oklch(0.145 0 0)` |
-| `--primary` | `oklch(0.145 0 0)` |
-| `--primary-foreground` | `oklch(0.97 0.002 90)` |
-| `--secondary` / `--muted` / `--accent` | `oklch(0.92 0.002 90)` |
-| `--secondary-foreground` / `--accent-foreground` | `oklch(0.145 0 0)` |
-| `--muted-foreground` | `oklch(0.45 0 0)` |
-| `--border` / `--input` | `oklch(0.85 0 0)` |
-| `--ring` | `oklch(0.145 0 0)` |
-| `--frame` (emphasis ink border) | `oklch(0.145 0 0)` |
+| token                                            | value                  |
+| ------------------------------------------------ | ---------------------- |
+| `--background`                                   | `oklch(0.97 0.002 90)` |
+| `--foreground`                                   | `oklch(0.145 0 0)`     |
+| `--card` / `--popover`                           | `oklch(1 0 0)`         |
+| `--card-foreground` / `--popover-foreground`     | `oklch(0.145 0 0)`     |
+| `--primary`                                      | `oklch(0.145 0 0)`     |
+| `--primary-foreground`                           | `oklch(0.97 0.002 90)` |
+| `--secondary` / `--muted` / `--accent`           | `oklch(0.92 0.002 90)` |
+| `--secondary-foreground` / `--accent-foreground` | `oklch(0.145 0 0)`     |
+| `--muted-foreground`                             | `oklch(0.45 0 0)`      |
+| `--border` / `--input`                           | `oklch(0.85 0 0)`      |
+| `--ring`                                         | `oklch(0.145 0 0)`     |
+| `--frame` (emphasis ink border)                  | `oklch(0.145 0 0)`     |
 
 Dark (ink):
 
-| token | value |
-| --- | --- |
-| `--background` | `oklch(0.145 0 0)` |
-| `--foreground` | `oklch(0.97 0.002 90)` |
-| `--card` / `--popover` | `oklch(0.185 0 0)` |
-| `--card-foreground` / `--popover-foreground` | `oklch(0.97 0.002 90)` |
-| `--primary` | `oklch(0.97 0.002 90)` |
-| `--primary-foreground` | `oklch(0.145 0 0)` |
-| `--secondary` / `--muted` / `--accent` | `oklch(0.23 0 0)` |
+| token                                            | value                  |
+| ------------------------------------------------ | ---------------------- |
+| `--background`                                   | `oklch(0.145 0 0)`     |
+| `--foreground`                                   | `oklch(0.97 0.002 90)` |
+| `--card` / `--popover`                           | `oklch(0.185 0 0)`     |
+| `--card-foreground` / `--popover-foreground`     | `oklch(0.97 0.002 90)` |
+| `--primary`                                      | `oklch(0.97 0.002 90)` |
+| `--primary-foreground`                           | `oklch(0.145 0 0)`     |
+| `--secondary` / `--muted` / `--accent`           | `oklch(0.23 0 0)`      |
 | `--secondary-foreground` / `--accent-foreground` | `oklch(0.97 0.002 90)` |
-| `--muted-foreground` | `oklch(0.72 0 0)` |
-| `--border` / `--input` | `oklch(0.32 0 0)` |
-| `--ring` | `oklch(0.97 0.002 90)` |
-| `--frame` (emphasis border) | `oklch(0.92 0 0)` |
+| `--muted-foreground`                             | `oklch(0.72 0 0)`      |
+| `--border` / `--input`                           | `oklch(0.32 0 0)`      |
+| `--ring`                                         | `oklch(0.97 0.002 90)` |
+| `--frame` (emphasis border)                      | `oklch(0.92 0 0)`      |
 
 Other:
 

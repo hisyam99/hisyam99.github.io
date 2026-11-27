@@ -63,17 +63,17 @@ describe('buildStructuredData', () => {
   })
 
   test('uses ProfilePage on the home page and WebPage elsewhere', () => {
-    expect(ofType(nodes({ ...projectsSeo, path: '/' }), 'ProfilePage')).toHaveLength(
-      1,
-    )
+    expect(
+      ofType(nodes({ ...projectsSeo, path: '/' }), 'ProfilePage'),
+    ).toHaveLength(1)
     expect(ofType(nodes(projectsSeo), 'WebPage')).toHaveLength(1)
   })
 
   test('adds a BreadcrumbList off the home page only', () => {
     expect(ofType(nodes(projectsSeo), 'BreadcrumbList')).toHaveLength(1)
-    expect(ofType(nodes({ ...projectsSeo, path: '/' }), 'BreadcrumbList')).toHaveLength(
-      0,
-    )
+    expect(
+      ofType(nodes({ ...projectsSeo, path: '/' }), 'BreadcrumbList'),
+    ).toHaveLength(0)
   })
 
   test('lists the projects as an ItemList when provided', () => {

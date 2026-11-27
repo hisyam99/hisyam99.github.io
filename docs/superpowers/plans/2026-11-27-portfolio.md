@@ -40,10 +40,12 @@ These are the failure modes the spec implies but no single task's tests fully ex
 ### Task 1: Wipe the branch and scaffold the cleaned build pipeline
 
 **Files:**
+
 - Delete: `src/**`, `adapters/**`, `public/**`, `qwik.env.d.ts`, `vite.config.mts`, `eslint.config.js`, `tsconfig.json`, `bun.lock`, `package.json`, `README.md`, `.github/workflows/deploy.yml`, `.github/workflows/static.yml`, `.sonarlint/**`, `.vscode/**` (keep `.git/**` and `docs/**`)
 - Create: `package.json`, `tsconfig.json`, `rsbuild.config.ts`, `rslint.config.ts`, `rstest.config.ts`, `lingui.config.ts`, `tsr.config.json`, `.prettierrc`, `.prettierignore`, `.gitignore`, `.env.example`, `src/start.ts`, `src/router.tsx`, `src/routeTree.gen.ts`, `src/global.d.ts`, `src/i18n.ts`, `src/lib/locale-constants.ts`, `src/lib/utils.ts`, `src/components/NotFound.tsx`, `src/routes/__root.tsx`, `src/routes/_public.tsx`, `src/routes/_public/index.tsx`, `src/styles.css`, `scripts/prerender.mjs`, `scripts/check-env.mjs`
 
 **Interfaces:**
+
 - Produces: a buildable TanStack Start static app; `bun run build:static` emits `dist/client/index.html` and `dist/client/404.html`. `SITE_URL` sourced from `import.meta.env.PUBLIC_SITE_URL ?? 'https://hisyam.net'`.
 - Consumes: the read-only base at `/Users/hisyam/Documents/10-Akademik/Apple-Developer-Academy/CHALLENGE/C67/SOURCE_CODE/game-67-1-web` (configs, `scripts/prerender.mjs`, `scripts/check-env.mjs`), and `theme-provider.tsx` recovered from the `minerail/web` git commit with `git show HEAD:web/src/components/theme-provider.tsx` run inside `/Users/hisyam/Documents/10-Akademik/Apple-Developer-Academy/BRIDGE/B5/gamejam/minerail` (read-only).
 
@@ -74,10 +76,12 @@ git commit -m "chore: wipe branch and scaffold portfolio build pipeline"
 ### Task 2: App shell — theme, i18n and layout
 
 **Files:**
+
 - Create: `src/components/theme-provider.tsx`, `src/components/mode-toggle.tsx`, `src/components/contrast-toggle.tsx`, `src/components/Logo.tsx`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/components/ui/button.tsx`
 - Modify: `src/routes/_public.tsx`, `src/routes/__root.tsx`
 
 **Interfaces:**
+
 - Consumes: `SITE_URL`, `OWNER_NAME` (Task 3) — until Task 3 lands, read them from `src/lib/site.ts` created here as a stub with `OWNER_NAME` and `SITE_URL`.
 - Produces: `<Header/>`, `<Footer/>`, `<Logo to="/"/>`, `ThemeProvider({ defaultTheme, storageKey })`, `ModeToggle`, `ContrastToggle`, `getContrastScript(): string`. Layout renders `<html lang>` + `I18nProvider` + `ThemeProvider`, with the contrast script inline before first paint.
 
@@ -108,10 +112,12 @@ git commit -m "feat: app shell with theme, i18n and layout"
 ### Task 3: Identity and content model
 
 **Files:**
+
 - Create: `src/lib/site.ts` (replace stub), `src/lib/profile.ts`, `src/lib/site.test.ts`, `src/lib/profile.test.ts`
 - Modify: `src/components/Footer.tsx` (wire `CONTACT_EMAIL` and `SOCIALS` — the shell deferred them here)
 
 **Interfaces:**
+
 - Produces:
   - `src/lib/site.ts`: `SITE_URL: string`, `OWNER_NAME: string`, `ROLE: string`, `TAGLINE: string`, `CONTACT_EMAIL: string`, `GITHUB_URL: string`, `LINKEDIN_URL: string`, `RESUME_URL: string`, `SOCIALS: readonly { label: string; url: string; icon: 'github' | 'linkedin' | 'twitter' | 'mail' }[]`.
   - `src/lib/profile.ts`: `type Project = { slug: string; name: string; summary: string; role: string; stack: readonly string[]; links: { live?: string; code?: string }; image?: string }`; `PROJECTS: readonly Project[]`; `type Experience = { org: string; role: string; period: string; summary: string; highlights: readonly string[] }`; `EXPERIENCE: readonly Experience[]`; `type Education = { school: string; program: string; period: string }`; `EDUCATION: readonly Education[]`; `SKILLS: readonly { group: string; items: readonly string[] }[]`.
@@ -148,10 +154,12 @@ git commit -m "feat: identity and typed content model"
 ### Task 4: Visual identity — mockups, then tokens
 
 **Files:**
+
 - Create: `docs/superpowers/plans/2026-11-27-look-choice.md` (the recorded pick)
 - Modify: `src/styles.css`, `src/routes/__root.tsx` (font imports), `package.json` (`@fontsource-*` deps)
 
 **Interfaces:**
+
 - Consumes: the neutral token slots from Task 1.
 - Produces: the final palette, gradients, shadows, radius and fonts in `src/styles.css`, and the chosen `@fontsource-*` imports. No component reads a raw color.
 
@@ -177,10 +185,12 @@ git commit -m "feat: portfolio visual identity tokens and fonts"
 ### Task 5: Home page sections
 
 **Files:**
+
 - Create: `src/components/portfolio/SectionHeading.tsx`, `Hero.tsx`, `TechStack.tsx`, `FeaturedProjects.tsx`, `Experience.tsx`, `AboutPreview.tsx`, `ContactCta.tsx`
 - Modify: `src/routes/_public/index.tsx`
 
 **Interfaces:**
+
 - Consumes: `PROJECTS`, `EXPERIENCE`, `SKILLS` (Task 3); `SITE_URL`, `TAGLINE`, `SOCIALS` (Task 3); token classes (Task 4).
 - Produces: `<Hero/>`, `<TechStack/>`, `<FeaturedProjects/>`, `<Experience/>`, `<AboutPreview/>`, `<ContactCta/>`; `SectionHeading({ eyebrow, title, description?, as?: 'h1' | 'h2' })`.
 
@@ -207,11 +217,13 @@ git commit -m "feat: home page sections"
 ### Task 6: Projects, About, Contact, Privacy, Credits pages
 
 **Files:**
+
 - Create: `src/routes/_public/projects.tsx`, `src/routes/_public/about.tsx`, `src/routes/_public/contact.tsx`, `src/routes/_public/privacy.tsx`, `src/routes/_public/credits.tsx`
 - Create (builder's call, if project count ≥ 4): `src/routes/_public/projects.$slug.tsx` + `src/components/portfolio/ProjectCard.tsx`
 - Modify: `src/components/Header.tsx` / `Footer.tsx` nav if needed
 
 **Interfaces:**
+
 - Consumes: `PROJECTS`, `EXPERIENCE`, `EDUCATION`, `SKILLS` (Task 3); `pageHead()` (Task 7 — until then, plain `head`).
 - Produces: the routes above; `ProjectCard({ project })` when `$slug` pages exist.
 
@@ -234,10 +246,12 @@ git commit -m "feat: projects, about, contact, privacy and credits pages"
 ### Task 7: SEO, prerender, sitemap and 404
 
 **Files:**
+
 - Create: `src/lib/seo.ts`
 - Modify: every `src/routes/_public/*.tsx` (call `pageHead()`), `scripts/prerender.mjs`
 
 **Interfaces:**
+
 - Produces: `pageHead(seo: PageSeo)` returning `{ meta, links, scripts }`; `PageSeo = { path: string; title: string; description: string; trail?: string[]; projects?: readonly Project[] }`. JSON-LD graph: `Person` + `ProfilePage` on `/`, `WebSite` + `Organization`, `BreadcrumbList` off `/`, `ItemList` of projects on `/projects`.
 
 - [ ] **Step 1: Write `seo.ts` and wire every route.**
@@ -262,10 +276,12 @@ git commit -m "feat: per-page SEO, sitemap and 404 prerender"
 ### Task 8: Deploy — Cloudflare Pages and GitHub Pages
 
 **Files:**
+
 - Create: `public/_headers`, `public/.nojekyll`, `public/robots.txt`, `public/manifest.json`, `public/llms.txt`, `.github/workflows/deploy-pages.yml`, `DEPLOY.md`
 - Modify: `.env.example`, `scripts/check-env.mjs`, `src/global.d.ts`, `package.json` (`build` script runs `check:env`)
 
 **Interfaces:**
+
 - Consumes: `dist/client` from `build:static`.
 - Produces: a Cloudflare Pages config (build `bun lingui compile && bun run build && node scripts/prerender.mjs`, output `dist/client`, env `PUBLIC_SITE_URL`) and a GitHub Pages workflow that builds + prerenders, adds `.nojekyll`, and uploads `dist/client` on push to `main` and manual dispatch.
 
@@ -291,10 +307,12 @@ git commit -m "chore: Cloudflare Pages and GitHub Pages deploy"
 ### Task 9: Docs, translation pass and final verification
 
 **Files:**
+
 - Create: `README.md`, `AGENTS.md`
 - Modify: `src/locales/en/messages.po`, `src/locales/id/messages.po`, `src/locales/*/messages.ts`, `public/llms.txt`
 
 **Interfaces:**
+
 - Consumes: all prior tasks.
 - Produces: a repository an agent can navigate (README, AGENTS), a compiled ID catalog, and a green full verification.
 
