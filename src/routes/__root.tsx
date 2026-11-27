@@ -40,7 +40,10 @@ export const Route = createRootRouteWithContext<{
         ),
       },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'manifest', href: '/manifest.json' },
+    ],
   }),
   notFoundComponent: NotFound,
   shellComponent: RootDocument,
