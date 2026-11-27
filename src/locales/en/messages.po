@@ -32,7 +32,7 @@ msgstr "Back to home"
 msgid "Based in"
 msgstr "Based in"
 
-#: src/routes/_public/credits.tsx:150
+#: src/routes/_public/credits.tsx:151
 msgid "Build, test and tooling"
 msgstr "Build, test and tooling"
 
@@ -101,7 +101,7 @@ msgstr "Explore"
 msgid "Focus"
 msgstr "Focus"
 
-#: src/routes/_public/credits.tsx:144
+#: src/routes/_public/credits.tsx:145
 msgid "Fonts and marks"
 msgstr "Fonts and marks"
 
@@ -237,7 +237,7 @@ msgstr "Résumé"
 msgid "Role"
 msgstr "Role"
 
-#: src/routes/_public/credits.tsx:146
+#: src/routes/_public/credits.tsx:147
 msgid "Runtime libraries"
 msgstr "Runtime libraries"
 
@@ -284,8 +284,12 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."
 
 #: src/routes/_public/credits.tsx:138
-msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-msgstr "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
+#~ msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
+#~ msgstr "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
+
+#: src/routes/_public/credits.tsx:138
+msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
+msgstr "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
 
 #: src/routes/_public/credits.tsx:138
 #~ msgid "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."

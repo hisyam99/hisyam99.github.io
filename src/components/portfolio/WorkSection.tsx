@@ -18,7 +18,7 @@ export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured)
  */
 const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   'gihon-hris': { width: 1600, height: 933 },
-  reparin: { width: 1600, height: 900 },
+  'ilab-admin': { width: 1600, height: 1000 },
   sidifa: { width: 1600, height: 863 },
 }
 

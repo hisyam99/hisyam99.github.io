@@ -33,7 +33,7 @@ msgstr "Kembali ke beranda"
 msgid "Based in"
 msgstr "Berlokasi di"
 
-#: src/routes/_public/credits.tsx:150
+#: src/routes/_public/credits.tsx:151
 msgid "Build, test and tooling"
 msgstr "Build, tes, dan perkakas"
 
@@ -102,7 +102,7 @@ msgstr "Jelajahi"
 msgid "Focus"
 msgstr "Fokus"
 
-#: src/routes/_public/credits.tsx:144
+#: src/routes/_public/credits.tsx:145
 msgid "Fonts and marks"
 msgstr "Font dan lambang"
 
@@ -238,7 +238,7 @@ msgstr "Resume"
 msgid "Role"
 msgstr "Peran"
 
-#: src/routes/_public/credits.tsx:146
+#: src/routes/_public/credits.tsx:147
 msgid "Runtime libraries"
 msgstr "Pustaka runtime"
 
@@ -285,8 +285,12 @@ msgid "The fonts, icon marks, libraries and build tools this portfolio is built 
 msgstr "Font, lambang ikon, pustaka, dan alat build yang dipakai portofolio ini, serta lisensi open-source masing-masing komponennya."
 
 #: src/routes/_public/credits.tsx:138
-msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
-msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
+#~ msgid "The imagery is screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
+#~ msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, Reparin, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
+
+#: src/routes/_public/credits.tsx:138
+msgid "The imagery is screenshots of the Gihon HRIS app, the I-Lab admin panel and SI-DIFA; everything else the site draws on is listed below."
+msgstr "Gambar-gambarnya adalah tangkapan layar aplikasi Gihon HRIS, panel admin I-Lab, dan SI-DIFA; sisanya yang dipakai situs ini tercantum di bawah."
 
 #: src/routes/_public/credits.tsx:138
 #~ msgid "The imagery is the owner's own portrait and screenshots of the Gihon HRIS app, Reparin and SI-DIFA; everything else the site draws on is listed below."
