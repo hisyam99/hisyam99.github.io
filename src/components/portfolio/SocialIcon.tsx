@@ -1,14 +1,15 @@
 import type { ComponentType } from 'react'
-import { Activity, Mail, Phone } from 'lucide-react'
+import { Activity, FileText, Mail, Phone } from 'lucide-react'
 
 /**
  * The brand marks and contact glyphs the site draws, in one map so the Footer, the Hero and the contact card all use
  * the same shapes. GitHub and LinkedIn are inline Simple Icons paths; Instagram is a plain camera-outline drawn to
- * match; WakaTime has no mark, so its tracker pulse reads as the nearest honest glyph. Lucide supplies mail and phone.
- * Every icon is decorative — the label beside it carries the accessible name.
+ * match; WakaTime has no mark, so its tracker pulse reads as the nearest honest glyph. Lucide supplies mail, phone
+ * and the file glyph that marks the downloadable CV. Every icon is decorative — the label beside it carries the
+ * accessible name.
  */
 export type SocialIconName =
-  'github' | 'linkedin' | 'instagram' | 'wakatime' | 'mail' | 'phone'
+  'github' | 'linkedin' | 'instagram' | 'wakatime' | 'mail' | 'phone' | 'file'
 
 export const SOCIAL_ICONS: Record<
   SocialIconName,
@@ -53,4 +54,7 @@ export const SOCIAL_ICONS: Record<
   ),
   mail: ({ className }) => <Mail className={className} aria-hidden="true" />,
   phone: ({ className }) => <Phone className={className} aria-hidden="true" />,
+  file: ({ className }) => (
+    <FileText className={className} aria-hidden="true" />
+  ),
 }

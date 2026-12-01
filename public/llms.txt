@@ -9,6 +9,6 @@ Muhammad Hisyam Kamil's personal portfolio: selected work, experience, publicati
 - [Home](https://hisyam.net/): introduction, selected work, experience and contact
 - [Projects](https://hisyam.net/projects): the projects, with links to a live site or source where one exists
 - [About](https://hisyam.net/about): background, experience, education, organizations, publications and the stack
-- [Contact](https://hisyam.net/contact): how to get in touch by email or phone
+- [Contact](https://hisyam.net/contact): the digital card — CV, email, phone and profiles
 - [Privacy](https://hisyam.net/privacy): the privacy policy
 - [Credits](https://hisyam.net/credits): fonts, libraries and their licences

@@ -16,6 +16,7 @@ import {
   OWNER_NAME,
   PHONE,
   PHONE_HREF,
+  RESUME_URL,
   ROLE,
   SOCIALS,
   VCARD_URL,
@@ -27,7 +28,7 @@ export const Route = createFileRoute('/_public/contact')({
       path: '/contact',
       title: match.context.i18n._(msg`Contact — Muhammad Hisyam Kamil`),
       description: match.context.i18n._(
-        msg`The digital business card for Muhammad Hisyam Kamil — save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page.`,
+        msg`The digital business card for Muhammad Hisyam Kamil — download the CV, save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page.`,
       ),
     }),
   component: ContactPage,
@@ -62,6 +63,15 @@ export function ContactPage() {
   const { t } = useLingui()
 
   const links: ContactLink[] = [
+    /* The CV leads the card: a recruiter opening this page wants the résumé before anything else. */
+    {
+      key: 'resume',
+      href: RESUME_URL,
+      label: t`Résumé`,
+      value: 'CV · PDF',
+      icon: 'file',
+      external: true,
+    },
     ...SOCIALS.map((social) => ({
       key: social.url,
       href: social.url,

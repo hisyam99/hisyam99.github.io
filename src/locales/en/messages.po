@@ -59,7 +59,7 @@ msgstr "Code"
 msgid "Contact"
 msgstr "Contact"
 
-#: src/routes/_public/contact.tsx:28
+#: src/routes/_public/contact.tsx:29
 msgid "Contact — Muhammad Hisyam Kamil"
 msgstr "Contact — Muhammad Hisyam Kamil"
 
@@ -76,7 +76,7 @@ msgstr "Credits"
 msgid "Credits — Muhammad Hisyam Kamil"
 msgstr "Credits — Muhammad Hisyam Kamil"
 
-#: src/routes/_public/contact.tsx:118
+#: src/routes/_public/contact.tsx:119
 msgid "digital card"
 msgstr "digital card"
 
@@ -87,7 +87,7 @@ msgstr "Elsewhere"
 
 #: src/components/Footer.tsx:46
 #: src/components/portfolio/Hero.tsx:100
-#: src/routes/_public/contact.tsx:81
+#: src/routes/_public/contact.tsx:85
 msgid "Email"
 msgstr "Email"
 
@@ -231,7 +231,7 @@ msgstr "Open to full-stack product work, collaborations and interesting problems
 msgid "Organizations"
 msgstr "Organizations"
 
-#: src/routes/_public/contact.tsx:89
+#: src/routes/_public/contact.tsx:93
 msgid "Phone"
 msgstr "Phone"
 
@@ -252,11 +252,12 @@ msgstr "Privacy — Muhammad Hisyam Kamil"
 msgid "Projects — Muhammad Hisyam Kamil"
 msgstr "Projects — Muhammad Hisyam Kamil"
 
-#: src/routes/_public/about.tsx:149
+#: src/routes/_public/about.tsx:147
 msgid "Publications"
 msgstr "Publications"
 
 #: src/components/Footer.tsx:110
+#: src/routes/_public/contact.tsx:70
 msgid "Résumé"
 msgstr "Résumé"
 
@@ -321,9 +322,13 @@ msgstr "Switch theme"
 msgid "Tech stack"
 msgstr "Tech stack"
 
+#: src/routes/_public/contact.tsx:31
+msgid "The digital business card for Muhammad Hisyam Kamil — download the CV, save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
+msgstr "The digital business card for Muhammad Hisyam Kamil — download the CV, save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
+
 #: src/routes/_public/contact.tsx:30
-msgid "The digital business card for Muhammad Hisyam Kamil — save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
-msgstr "The digital business card for Muhammad Hisyam Kamil — save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
+#~ msgid "The digital business card for Muhammad Hisyam Kamil — save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
+#~ msgstr "The digital business card for Muhammad Hisyam Kamil — save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
 
 #: src/routes/_public/credits.tsx:18
 msgid "The fonts, icon marks, libraries and build tools this portfolio is built with, and the open-source licence each piece is released under."

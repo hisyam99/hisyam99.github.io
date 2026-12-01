@@ -25,8 +25,8 @@ export const GITHUB_URL = 'https://github.com/hisyam99'
 export const LINKEDIN_URL = 'https://linkedin.com/in/hisyam99'
 export const INSTAGRAM_URL = 'https://instagram.com/hisyam_net'
 export const WAKATIME_URL = 'https://wakatime.com/@hisyam99'
-/** Empty until a résumé file is published; the footer omits the link while it is empty. */
-export const RESUME_URL = ''
+/** The published CV, served as a static file from `public/`; the footer and the contact card link to it. */
+export const RESUME_URL = '/muhammad-hisyam-kamil-cv.pdf'
 /** The card people save to their phone when they scan the NFC tag on the contact page. */
 export const VCARD_URL = '/hisyam-kamil.vcf'
 
