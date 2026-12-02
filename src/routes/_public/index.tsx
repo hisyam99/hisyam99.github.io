@@ -19,7 +19,7 @@ export const Route = createFileRoute('/_public/')({
         msg`Muhammad Hisyam Kamil — Software Engineer`,
       ),
       description: match.context.i18n._(
-        msg`Muhammad Hisyam Kamil is a software engineer who designs and builds software end to end — web, mobile, iOS and AI — and cares how it holds up under real traffic.`,
+        msg`Muhammad Hisyam Kamil, software engineer: HRIS and government-service web products, native iOS apps from the Apple Developer Academy, and their deployments.`,
       ),
     }),
   component: HomePage,
@@ -32,7 +32,7 @@ export function HomePage() {
       <WorkSection />
       <Statement />
       <StackSection />
-      <ExperienceSection limit={3} />
+      <ExperienceSection compact />
       <AboutPreview />
       <LatestPaper />
       <ContactCta />

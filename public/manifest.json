@@ -6,5 +6,24 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "lang": "en"
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "background_color": "#f6f6f6",
+  "theme_color": "#1c1c1c"
 }

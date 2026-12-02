@@ -3,8 +3,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Ink & Plotter — the site's visual system: true-neutral monochrome, ink on cold off-white paper, one coarse
-  plotter/graph-paper grid, registration crop marks and big confident display type. Every colour lives in this
+  Ink & Plotter — the site's visual system: true-neutral monochrome, ink on cold off-white paper, big confident display
+  type and one coarse plotter/graph-paper grid. The grid is the page opener's sheet only: it dissolves into the page
+  through a progressive blur, and every content section below sits on plain paper or the recessed `--surface` tone. Every colour lives in this
   file and nowhere else; there is no hex or rgb literal in any component, and no second theming layer.
 
   The palette is a true neutral (chroma 0), not warm cream: light is paper (`oklch(0.965 0 0)`), dark is ink
@@ -47,6 +48,9 @@
   --ring: oklch(0.17 0 0);
   /* Emphasis ink for the crisp plotter framing (`border-frame`), distinct from the subtle `--border`. */
   --frame: oklch(0.17 0 0);
+  /* The bezel of the phone frames around real app screenshots: near-black glass in both themes. */
+  --device: oklch(0.16 0 0);
+  --device-edge: oklch(0.16 0 0);
 
   /*
     Motion: one exponential ease-out family, no bounce or elastic. Durations stay inside the 180–700ms band; only
@@ -101,6 +105,9 @@
   --input: oklch(0.31 0 0);
   --ring: oklch(0.95 0 0);
   --frame: oklch(0.9 0 0);
+  /* On ink the bezel goes a step darker than the page and takes a hairline edge so the device still reads. */
+  --device: oklch(0.1 0 0);
+  --device-edge: oklch(0.34 0 0);
 }
 
 @theme inline {
@@ -136,6 +143,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-frame: var(--frame);
+  --color-device: var(--device);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -192,6 +200,24 @@
   h3 {
     text-wrap: balance;
   }
+  /*
+    The browser's own surfaces carry the palette too: an ink selection that inverts the text, a caret and a thin
+    scrollbar in the same neutral, tabular figures wherever a date or a number sits in a column.
+  */
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+  html {
+    caret-color: var(--foreground);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 30%, transparent)
+      transparent;
+  }
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
   button:not(:disabled),
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
@@ -212,10 +238,9 @@
   /*
     The plotter sheet: a real graph-paper field, not a hint of one. A minor rail every 30px in ~7% ink, a major rail
     every 150px in ~11%, both faded by a radial mask so the grid is unmistakable in the body of a section and dies off
-    at the edges. `.plotter-grid-invert` swaps the ink for paper so the same motif reads on the inverted CTA band.
+    at the edges. Only page openers use it; `.grid-dissolve` below takes its lower edge out of focus.
   */
-  .plotter-grid,
-  .plotter-grid-invert {
+  .plotter-grid {
     --grid-minor: color-mix(in oklab, var(--foreground) 7%, transparent);
     --grid-major: color-mix(in oklab, var(--foreground) 11%, transparent);
     background-image:
@@ -251,66 +276,74 @@
     );
   }
 
-  .plotter-grid-invert {
-    --grid-minor: color-mix(in oklab, var(--background) 8%, transparent);
-    --grid-major: color-mix(in oklab, var(--background) 12%, transparent);
-    -webkit-mask-image: radial-gradient(
-      ellipse 130% 120% at 50% 40%,
-      oklch(0 0 0) 35%,
-      transparent 95%
+  /*
+    The sheet's dissolve: a progressive blur in three bands (light, medium, heavy), each masked to begin a little lower,
+    under a wash to the page colour. Blur here is a specific effect — the grid going out of focus as the page leaves the
+    opener — not a surface treatment.
+  */
+  .grid-dissolve {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: min(62%, 24rem);
+    pointer-events: none;
+  }
+  .grid-dissolve > span,
+  .grid-dissolve::after {
+    position: absolute;
+    inset: 0;
+  }
+  .grid-dissolve > span:nth-child(1) {
+    -webkit-backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(1.5px);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      oklch(0 0 0) 35%
     );
-    mask-image: radial-gradient(
-      ellipse 130% 120% at 50% 40%,
-      oklch(0 0 0) 35%,
-      transparent 95%
+    mask-image: linear-gradient(to bottom, transparent, oklch(0 0 0) 35%);
+  }
+  .grid-dissolve > span:nth-child(2) {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 30%,
+      oklch(0 0 0) 65%
+    );
+    mask-image: linear-gradient(to bottom, transparent 30%, oklch(0 0 0) 65%);
+  }
+  .grid-dissolve > span:nth-child(3) {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 60%,
+      oklch(0 0 0) 92%
+    );
+    mask-image: linear-gradient(to bottom, transparent 60%, oklch(0 0 0) 92%);
+  }
+  .grid-dissolve::after {
+    content: '';
+    background: linear-gradient(
+      to bottom,
+      transparent 15%,
+      color-mix(in oklab, var(--background) 70%, transparent) 60%,
+      var(--background)
     );
   }
 
   /*
-    Registration crop marks on a framed image: four L-shaped ticks that sit *outside* the frame corners, 2px thick with
-    14px arms, drawn with the outer element's ::before/::after and an inner `.reg-marks-inner` span's own pseudos. The
-    frame itself is a plain `border-frame`.
+    Section tones. Content sections alternate between the page colour and the recessed `--surface`, with no rule
+    between them; `--tone` lets anything drawn on a section (a hollow timeline node) fill with that section's colour.
   */
-  .reg-marks {
-    position: relative;
+  .tone-paper {
+    --tone: var(--background);
+    background-color: var(--background);
   }
-  .reg-marks .reg-marks-inner {
-    position: relative;
-    display: block;
-  }
-  .reg-marks::before,
-  .reg-marks::after,
-  .reg-marks .reg-marks-inner::before,
-  .reg-marks .reg-marks-inner::after {
-    content: '';
-    position: absolute;
-    width: 0.875rem;
-    height: 0.875rem;
-    pointer-events: none;
-  }
-  .reg-marks::before {
-    top: -0.375rem;
-    left: -0.375rem;
-    border-top: 2px solid var(--frame);
-    border-left: 2px solid var(--frame);
-  }
-  .reg-marks::after {
-    top: -0.375rem;
-    right: -0.375rem;
-    border-top: 2px solid var(--frame);
-    border-right: 2px solid var(--frame);
-  }
-  .reg-marks .reg-marks-inner::before {
-    bottom: -0.375rem;
-    left: -0.375rem;
-    border-bottom: 2px solid var(--frame);
-    border-left: 2px solid var(--frame);
-  }
-  .reg-marks .reg-marks-inner::after {
-    bottom: -0.375rem;
-    right: -0.375rem;
-    border-bottom: 2px solid var(--frame);
-    border-right: 2px solid var(--frame);
+  .tone-surface {
+    --tone: var(--surface);
+    background-color: var(--surface);
   }
 
   /* A single full-width hairline in emphasis ink. Used as a whole-section divider, never on every block. */
@@ -499,6 +532,135 @@
     .work-figure:hover {
       box-shadow: var(--shadow-lift);
     }
+    /* Device frames carry their own rounded shadow; the square figure around them stays flat. */
+    .work-figure--bare:hover {
+      box-shadow: none;
+    }
+  }
+
+  /*
+    Device frames for the real app captures. The frame is a size container, so the bezel is a fixed share of the
+    device's own width (`cqw`) and a phone reads the same at 180px or 320px wide; the corner radii are percentages of
+    the frame, matched to an iPhone display (about 13.5% of its width). The landscape variant swaps the two axes.
+  */
+  .device {
+    display: block;
+    container-type: inline-size;
+    border-radius: 16% / 7.4%;
+    background-color: var(--device);
+    box-shadow:
+      0 0 0 1px var(--device-edge),
+      var(--shadow-elevated);
+  }
+  .device__screen {
+    display: block;
+    width: calc(100% - 7cqw);
+    height: auto;
+    margin: 3.5cqw;
+    border-radius: 13.5% / 6.2%;
+  }
+  .device--landscape {
+    border-radius: 7% / 15%;
+  }
+  .device--landscape .device__screen {
+    width: calc(100% - 3cqw);
+    margin: 1.5cqw;
+    border-radius: 6% / 13%;
+  }
+
+  /*
+    The browser frame: a rounded window with a hairline edge and a soft shadow, lifted off the section the way a
+    product shot is. Its only chrome is the top bar — three hollow circles in ink and, when the project has a public
+    address, the domain in mono. No fake tabs or toolbar.
+  */
+  .browser-frame {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background-color: var(--card);
+    box-shadow: var(--shadow-elevated);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 1.875rem;
+    padding-inline: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--card);
+  }
+  .browser-bar__dot {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--frame) 55%, transparent);
+  }
+
+  /*
+    The experience rail: a hairline running through hollow circle nodes, the most recent one filled. Each entry draws
+    the segment from its own node down to the next one, so the rail starts and ends on a node whatever the heights.
+  */
+  .timeline > li {
+    position: relative;
+  }
+  .timeline > li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    bottom: -0.3rem;
+    left: calc(0.6875rem - 0.5px);
+    width: 1px;
+    background-color: color-mix(in oklab, var(--frame) 45%, transparent);
+  }
+  .timeline__node {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 999px;
+    border: 1px solid var(--frame);
+    background-color: var(--tone, var(--background));
+  }
+  .timeline__node::after {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background-color: var(--frame);
+  }
+  .timeline__node[data-current='true'] {
+    background-color: var(--frame);
+    box-shadow:
+      0 0 0 4px var(--background),
+      0 0 0 5px var(--frame);
+  }
+  .timeline__node[data-current='true']::after {
+    background-color: var(--background);
+  }
+
+  /*
+    Line figures (the statement's three rings): hairline circles in ink that stay hairlines at any size, a filled node
+    and small mono labels.
+  */
+  .rings {
+    color: var(--foreground);
+    overflow: visible;
+  }
+  .rings__ring {
+    fill: none;
+    stroke: currentColor;
+    vector-effect: non-scaling-stroke;
+  }
+  .rings__node {
+    fill: currentColor;
+  }
+  .rings__label {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
   }
 }
 
@@ -623,15 +785,13 @@
   }
 }
 
-/* Registration ticks snap into the corners just after a row's reveal. */
-@keyframes reg-in {
+/* A line figure's rings plot themselves once, when the figure scrolls into view. */
+@keyframes ring-draw {
   from {
-    opacity: 0;
-    transform: scale(0.55);
+    stroke-dashoffset: 1;
   }
   to {
-    opacity: 1;
-    transform: none;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -674,8 +834,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* The plotter sheet resolves into place once, wherever it appears. */
-  .plotter-grid,
-  .plotter-grid-invert {
+  .plotter-grid {
     animation: plotter-settle var(--dur-slow) var(--ease-out-expo) both;
   }
 
@@ -731,12 +890,15 @@
       filter var(--dur-slow) var(--ease-out-expo);
   }
 
-  /* With a row revealed, its registration ticks snap into the corners. */
-  [data-reveal='in'] .reg-marks::before,
-  [data-reveal='in'] .reg-marks::after,
-  [data-reveal='in'] .reg-marks .reg-marks-inner::before,
-  [data-reveal='in'] .reg-marks .reg-marks-inner::after {
-    animation: reg-in var(--dur-slow) var(--ease-out-expo) 120ms both;
+  /* Line-figure rings draw in on a stagger; a figure below the fold waits for its reveal. */
+  .rings__draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: ring-draw 1.4s var(--ease-out-expo) both;
+    animation-delay: var(--draw-delay, 0s);
+  }
+  [data-reveal='out'] .rings__draw {
+    animation-play-state: paused;
   }
 
   /* Bounded scroll parallax on the work frames, where the engine supports scroll-driven animation. */

@@ -2,38 +2,29 @@ import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 
-import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
+import { ProjectMedia } from '@/components/portfolio/ProjectMedia'
 import { Reveal } from '@/components/portfolio/Reveal'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
-import { PROJECTS, type Project } from '@/lib/profile'
+import { FEATURED_PROJECTS, PROJECTS, type Project } from '@/lib/profile'
 import { cn } from '@/lib/utils'
 
-/** The projects the home page and the top of `/projects` lead with. */
-export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured)
+const PROJECT_COUNT = PROJECTS.length
 
-/**
- * Intrinsic pixel dimensions of the real screenshots, keyed by slug. Two candidates ship per image
- * (`-800` / `-1600`), so the markup states the largest as the intrinsic size and the browser keeps the right
- * aspect ratio before the file loads. Kept here rather than in the content model, which carries only the paths.
- */
-const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  'aduan-boyolali': { width: 1600, height: 1000 },
-  'ilab-admin': { width: 1600, height: 1000 },
-  'neomi-homestay': { width: 1600, height: 1000 },
-  sidifa: { width: 1600, height: 863 },
-}
-
-function imageDimensions(project: Project) {
-  return project.slug in IMAGE_DIMENSIONS
-    ? IMAGE_DIMENSIONS[project.slug]
-    : { width: 1600, height: 900 }
-}
-
-/** The mono meta line shared by every row: `year · kind`. */
+/** The mono meta line shared by every row: `period · kind`. */
 function Meta({ project }: Readonly<{ project: Project }>) {
   return (
     <p className="font-mono text-mono text-muted-foreground">
-      {project.year} · {project.kind}
+      <time className="tabular">{project.period}</time> · {project.kind}
+    </p>
+  )
+}
+
+/** The role and how the work was done, e.g. "iOS developer · Team project". */
+function Credit({ project }: Readonly<{ project: Project }>) {
+  return (
+    <p className="text-small text-foreground">
+      {project.role}
+      <span className="text-muted-foreground"> · {project.context}</span>
     </p>
   )
 }
@@ -42,6 +33,8 @@ function ProjectLinks({
   project,
   className,
 }: Readonly<{ project: Project; className?: string }>) {
+  if (!project.links.live && !project.links.code) return null
+
   return (
     <div
       className={cn(
@@ -54,9 +47,9 @@ function ProjectLinks({
           href={project.links.live}
           target="_blank"
           rel="noreferrer noopener"
-          className="group inline-flex items-center gap-1.5 text-foreground hover:text-muted-foreground"
+          className="group inline-flex items-center gap-1.5 text-foreground underline decoration-frame/40 underline-offset-4 hover:decoration-foreground"
         >
-          <Trans>Live</Trans>
+          <Trans>Visit the site</Trans>
           <ArrowUpRight
             className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             aria-hidden="true"
@@ -68,10 +61,10 @@ function ProjectLinks({
           href={project.links.code}
           target="_blank"
           rel="noreferrer noopener"
-          className="group inline-flex items-center gap-1.5 text-foreground hover:text-muted-foreground"
+          className="group inline-flex items-center gap-1.5 text-foreground underline decoration-frame/40 underline-offset-4 hover:decoration-foreground"
         >
           <Code2 className="size-3.5" aria-hidden="true" />
-          <Trans>Code</Trans>
+          <Trans>Source code</Trans>
         </a>
       ) : null}
     </div>
@@ -79,11 +72,12 @@ function ProjectLinks({
 }
 
 /**
- * A project with a real screenshot: the image framed with registration marks on one side, the type column on the
- * other, alternating side row to row so the list never settles into a card grid. The type column is the loud half:
- * the mono meta line, the name at `--text-h2`, the one-line summary, the plain stack and the links.
+ * A project with real screenshots: the media on one side (a framed browser capture, a landscape phone or a row of
+ * phone screens), the type column on the other, alternating side row to row so the list never settles into a card
+ * grid. The type column is the loud half: the meta line, the name at `--text-h2`, the role, the summary, the plain
+ * stack and the links.
  */
-function ImageRow({
+function MediaRow({
   project,
   flip,
   headingLevel,
@@ -93,35 +87,13 @@ function ImageRow({
   headingLevel: 'h2' | 'h3'
 }>) {
   const Heading = headingLevel
-  const { width, height } = imageDimensions(project)
+  if (!project.media) return null
 
   return (
     <Reveal className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
-      <figure
-        className={cn(
-          'work-figure reg-marks border border-frame bg-card md:col-span-7',
-          flip && 'md:order-2 md:col-start-6',
-        )}
-      >
-        <span className="reg-marks-inner">
-          <span className="work-media">
-            <img
-              src={project.image}
-              srcSet={
-                project.imageSmall
-                  ? `${project.imageSmall} 800w, ${project.image} 1600w`
-                  : undefined
-              }
-              sizes="(min-width: 768px) 56vw, 92vw"
-              width={width}
-              height={height}
-              alt={project.imageAlt ?? project.name}
-              loading="lazy"
-              className="work-media__img"
-            />
-          </span>
-        </span>
-      </figure>
+      <div className={cn('md:col-span-7', flip && 'md:order-2 md:col-start-6')}>
+        <ProjectMedia media={project.media} />
+      </div>
 
       <div
         className={cn(
@@ -133,10 +105,11 @@ function ImageRow({
         <Heading className="font-display text-h2 leading-[0.98] tracking-[-0.04em] text-foreground">
           {project.name}
         </Heading>
-        <p className="max-w-[46ch] text-body leading-relaxed text-muted-foreground">
+        <Credit project={project} />
+        <p className="max-w-[48ch] text-body leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
-        <p className="text-small text-muted-foreground">
+        <p className="font-mono text-mono leading-relaxed text-muted-foreground">
           {project.stack.join(' · ')}
         </p>
         <ProjectLinks project={project} />
@@ -146,55 +119,43 @@ function ImageRow({
 }
 
 /**
- * A project without a screenshot: a numbered catalogue line, deliberately a different animal from the image rows.
- * The index figure sits in its own left margin, the name and summary in the middle, and the role, stack and links
- * run down a right-hand column.
+ * A project with no screenshot to show: a catalogue line, deliberately a different animal from the media rows. The
+ * year sits in its own left margin (the list is chronological, so the year is the index), the name and summary in the
+ * middle, and the role, stack and links run down a right-hand column.
  */
-function ProjectRow({
+function TextRow({
   project,
-  number,
   headingLevel,
 }: Readonly<{
   project: Project
-  number: number
   headingLevel: 'h2' | 'h3'
 }>) {
   const Heading = headingLevel
-  const primary = project.links.live ?? project.links.code
 
   return (
-    <Reveal className="grid gap-4 py-9 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,15rem)] md:items-start md:gap-8">
+    <Reveal className="grid gap-4 border-t border-border py-9 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,16rem)] md:items-start md:gap-8">
       <span
         aria-hidden="true"
-        className="font-display text-h3 leading-none tabular-nums text-muted-foreground"
+        className="tabular font-display text-h3 leading-none text-muted-foreground"
       >
-        {String(number).padStart(2, '0')}
+        {project.year}
       </span>
 
       <div className="flex flex-col gap-3">
         <Meta project={project} />
         <Heading className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
-          {primary ? (
-            <a
-              href={primary}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="decoration-1 underline-offset-4 hover:underline"
-            >
-              {project.name}
-            </a>
-          ) : (
-            project.name
-          )}
+          {project.name}
         </Heading>
-        <p className="max-w-[52ch] text-body leading-relaxed text-muted-foreground">
+        <p className="max-w-[56ch] text-body leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
       </div>
 
       <div className="flex flex-col gap-2 text-small text-muted-foreground md:items-end md:text-right">
-        <p>{project.role}</p>
-        <p>{project.stack.join(' · ')}</p>
+        <Credit project={project} />
+        <p className="font-mono text-mono leading-relaxed">
+          {project.stack.join(' · ')}
+        </p>
         <ProjectLinks project={project} className="md:justify-end" />
       </div>
     </Reveal>
@@ -202,10 +163,9 @@ function ProjectRow({
 }
 
 /**
- * The editorial work rows shared by the home page's selection and the top of `/projects`. A project with a real
- * screenshot leads as an image row (alternating side); one without falls back to the numbered typographic row. Never
- * a card grid. `headingLevel` keeps the outline honest: `h3` under a section `h2` on the home page, `h2` under the
- * page `h1`.
+ * The work rows shared by the home page's selection and `/projects`. A project with screenshots leads as a media row
+ * (alternating side); one without falls back to the typographic row. Never a card grid. `headingLevel` keeps the
+ * outline honest: `h3` under a section `h2` on the home page, `h2` under the page `h1`.
  */
 export function WorkRows({
   projects,
@@ -214,86 +174,58 @@ export function WorkRows({
   projects: readonly Project[]
   headingLevel?: 'h2' | 'h3'
 }>) {
+  let mediaIndex = 0
+
   return (
-    <div className="flex flex-col gap-16 md:gap-20">
-      {projects.map((project, index) =>
-        project.image ? (
-          <ImageRow
-            key={project.slug}
-            project={project}
-            flip={index % 2 === 1}
-            headingLevel={headingLevel}
-          />
-        ) : (
-          <div key={project.slug} className="border-t border-border">
-            <ProjectRow
+    <div className="flex flex-col gap-16 md:gap-24">
+      {projects.map((project) => {
+        if (!project.media) {
+          return (
+            <TextRow
+              key={project.slug}
               project={project}
-              number={index + 1}
               headingLevel={headingLevel}
             />
-          </div>
-        ),
-      )}
+          )
+        }
+        const flip = mediaIndex % 2 === 1
+        mediaIndex += 1
+        return (
+          <MediaRow
+            key={project.slug}
+            project={project}
+            flip={flip}
+            headingLevel={headingLevel}
+          />
+        )
+      })}
     </div>
   )
 }
 
 /**
- * The rest of the catalogue, deliberately secondary to the image rows: a compact hairline list of
- * `year · kind · name`, with a live or code link where one exists. Names stay `<h3>` under the section's `<h2>`.
- */
-export function MoreWork({
-  projects,
-  headingLevel = 'h3',
-}: Readonly<{
-  projects: readonly Project[]
-  headingLevel?: 'h2' | 'h3'
-}>) {
-  const Heading = headingLevel
-
-  return (
-    <ul className="flex flex-col">
-      {projects.map((project) => (
-        <li key={project.slug}>
-          <Reveal className="flex flex-col gap-2 border-t border-border py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-              <p className="shrink-0 font-mono text-mono text-muted-foreground">
-                {project.year} · {project.kind}
-              </p>
-              <Heading className="font-display text-h3 leading-[1.02] tracking-[-0.03em] text-foreground">
-                {project.name}
-              </Heading>
-            </div>
-            <ProjectLinks project={project} className="sm:justify-end" />
-          </Reveal>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/**
- * The work section. It is the one section that carries the lowercase mono label — and it is also the place the
- * design says "work", not "featured projects". Rows come from the content model; only the chrome is translated.
+ * The home page's work section: the selection from the content model, then the way through to every project. Rows
+ * come from the content model; only the chrome is translated.
  */
 export function WorkSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <PlotterGrid />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-5 py-16 md:py-24">
+    <section id="work" className="tone-paper">
+      <div className="mx-auto flex max-w-6xl flex-col gap-14 px-5 py-16 md:gap-20 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <SectionOpener
-            label={<Trans>work</Trans>}
             title={<Trans>Selected work</Trans>}
             description={
-              <Trans>Selected projects and the part I played in each.</Trans>
+              <Trans>
+                Shipped products, team builds at the Academy and client work,
+                with the part I played in each.
+              </Trans>
             }
           />
           <Link
             to="/projects"
             className="group inline-flex items-center gap-1 text-small text-muted-foreground hover:text-foreground"
           >
-            <Trans>All projects</Trans>
+            <Trans>All {PROJECT_COUNT} projects</Trans>
             <ArrowUpRight
               className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -302,6 +234,19 @@ export function WorkSection() {
         </div>
 
         <WorkRows projects={FEATURED_PROJECTS} headingLevel="h3" />
+
+        <div className="flex justify-center">
+          <Link
+            to="/projects"
+            className="group inline-flex items-center gap-3 rounded-full border border-frame px-6 py-3 text-body text-foreground transition-colors hover:bg-foreground hover:text-background"
+          >
+            <Trans>See every project</Trans>
+            <ArrowUpRight
+              className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
       </div>
     </section>
   )

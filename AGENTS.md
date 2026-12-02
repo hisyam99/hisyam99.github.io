@@ -60,15 +60,15 @@ Search engines see the prerendered HTML, so the rules live at the route level:
 (Header + Outlet + Footer). Unknown paths answer the prerendered `404.html` (`notFoundComponent` in
 `__root.tsx`).
 
-| Path        | File                              | What it is                                                              |
-| ----------- | --------------------------------- | ----------------------------------------------------------------------- |
-| `/`         | `src/routes/_public/index.tsx`    | Hero, tech stack, featured projects, experience, about preview, contact |
-| `/projects` | `src/routes/_public/projects.tsx` | Every project as a case study                                           |
-| `/about`    | `src/routes/_public/about.tsx`    | Story, experience, education, skills                                    |
-| `/contact`  | `src/routes/_public/contact.tsx`  | Email and social profiles                                               |
-| `/privacy`  | `src/routes/_public/privacy.tsx`  | The privacy note                                                        |
-| `/credits`  | `src/routes/_public/credits.tsx`  | Fonts, marks, libraries and licences                                    |
-| 404         | `src/components/NotFound.tsx`     | Not-found page, prerendered to `dist/client/404.html`                   |
+| Path        | File                              | What it is                                                       |
+| ----------- | --------------------------------- | ---------------------------------------------------------------- |
+| `/`         | `src/routes/_public/index.tsx`    | Hero, selected work, stack, experience, about, research, contact |
+| `/projects` | `src/routes/_public/projects.tsx` | Every project, most recent first, with screenshots               |
+| `/about`    | `src/routes/_public/about.tsx`    | Story, experience, education, skills                             |
+| `/contact`  | `src/routes/_public/contact.tsx`  | Email and social profiles                                        |
+| `/privacy`  | `src/routes/_public/privacy.tsx`  | The privacy note                                                 |
+| `/credits`  | `src/routes/_public/credits.tsx`  | Fonts, marks, libraries and licences                             |
+| 404         | `src/components/NotFound.tsx`     | Not-found page, prerendered to `dist/client/404.html`            |
 
 ## Where content comes from
 

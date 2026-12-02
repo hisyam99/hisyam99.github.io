@@ -3,7 +3,7 @@ import { msg } from '@lingui/core/macro'
 import { Trans } from '@lingui/react/macro'
 import type { ReactNode } from 'react'
 
-import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
+import { GridDissolve, PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { Reveal } from '@/components/portfolio/Reveal'
 import { StatementHeading } from '@/components/portfolio/StatementHeading'
 import { pageHead } from '@/lib/seo'
@@ -116,9 +116,10 @@ function CreditGroup({
 export function CreditsPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-frame">
+      <section className="relative overflow-hidden">
         <PlotterGrid />
-        <div className="relative mx-auto flex max-w-3xl flex-col gap-6 px-5 py-16 md:py-24">
+        <GridDissolve />
+        <div className="relative mx-auto flex max-w-3xl flex-col gap-6 px-5 pt-16 pb-24 md:pt-24 md:pb-32">
           <StatementHeading
             className="max-w-[24ch]"
             lead={<Trans>Credits</Trans>}

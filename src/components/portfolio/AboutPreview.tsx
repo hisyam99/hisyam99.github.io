@@ -2,24 +2,19 @@ import { Link } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
 import { ArrowRight } from 'lucide-react'
 
-import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
-import { ABOUT, EXPERIENCE, SKILLS } from '@/lib/profile'
+import { ABOUT, FOCUS, NOW } from '@/lib/profile'
 import { ROLE } from '@/lib/site'
-
-const FOCUS = SKILLS.map((skill) => skill.group).join(' · ')
-const CURRENT = EXPERIENCE[0]
 
 /**
  * A short "about" that points at the full story: the opening paragraph of `ABOUT` (owner copy, rendered as data)
- * plus three plain data pairs read from the content model (role, the skill groups and what is being built now). No
- * label, no cards — just the statement and the facts, which sit as plain text under a hairline.
+ * plus three plain data pairs read from the content model (role, focus and what I am doing now). No label, no
+ * cards — just the statement and the facts, which sit as plain text under a hairline.
  */
 export function AboutPreview() {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <PlotterGrid />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
+    <section className="tone-paper">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
         <SectionOpener
           title={<Trans>How I work</Trans>}
           description={ABOUT[0]}
@@ -36,14 +31,17 @@ export function AboutPreview() {
             <dt className="text-small text-muted-foreground">
               <Trans>Focus</Trans>
             </dt>
-            <dd className="text-body text-foreground">{FOCUS}</dd>
+            <dd className="text-body text-foreground">{FOCUS.join(' · ')}</dd>
           </div>
           <div className="flex flex-col gap-2 border-t border-frame pt-4">
             <dt className="text-small text-muted-foreground">
               <Trans>Now</Trans>
             </dt>
             <dd className="text-body text-foreground">
-              {CURRENT ? CURRENT.org : null}
+              {NOW.place}
+              <span className="block text-small text-muted-foreground">
+                {NOW.detail}
+              </span>
             </dd>
           </div>
         </dl>

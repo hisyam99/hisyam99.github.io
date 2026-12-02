@@ -2,22 +2,34 @@ import { cn } from '@/lib/utils'
 
 /**
  * The graph-paper backdrop. A pure, render-safe field (no state, no JS): one absolutely positioned layer the section
- * paints behind its content. `className` carries the section-specific placement; `invert` swaps the ink for paper so
- * the same sheet reads on the inverted CTA band.
+ * paints behind its content. It belongs to page openers only (the home hero and each page's first section), paired
+ * with `GridDissolve`; content sections sit on plain paper. `className` carries the section-specific placement.
  */
-export function PlotterGrid({
-  className,
-  invert = false,
-}: Readonly<{ className?: string; invert?: boolean }>) {
+export function PlotterGrid({ className }: Readonly<{ className?: string }>) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0',
-        invert ? 'plotter-grid-invert' : 'plotter-grid',
+        'plotter-grid pointer-events-none absolute inset-0',
         className,
       )}
     />
+  )
+}
+
+/**
+ * The lower edge of a plotter sheet dissolving into the page: three stacked bands of backdrop blur, each stronger than
+ * the last and masked to start lower, under a wash that fades to the page colour. The grid softens, then goes — so the
+ * sheet ends without a rule and the content below sits on clean paper. Render it after the grid and before the
+ * section's content, which stays sharp above it.
+ */
+export function GridDissolve() {
+  return (
+    <div aria-hidden="true" className="grid-dissolve">
+      <span />
+      <span />
+      <span />
+    </div>
   )
 }
 

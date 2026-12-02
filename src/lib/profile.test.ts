@@ -1,6 +1,15 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+
 import { describe, expect, test } from '@rstest/core'
 
-import { PROJECTS } from '@/lib/profile'
+import { FEATURED_PROJECTS, PROJECTS, type Shot } from '@/lib/profile'
+
+function shotsOf(project: (typeof PROJECTS)[number]): readonly Shot[] {
+  const media = project.media
+  if (!media) return []
+  return media.kind === 'phones' ? media.shots : [media.shot]
+}
 
 describe('profile projects', () => {
   test('has at least one project', () => {
@@ -22,6 +31,9 @@ describe('profile projects', () => {
       expect(project.summary.trim()).not.toBe('')
       expect(project.kind.trim()).not.toBe('')
       expect(project.year).toMatch(/^\d{4}$/)
+      expect(project.period).toContain(project.year)
+      expect(project.context.trim()).not.toBe('')
+      expect(project.role.trim()).not.toBe('')
       expect(project.stack.length).toBeGreaterThan(0)
       for (const tool of project.stack) {
         expect(tool.trim()).not.toBe('')
@@ -36,6 +48,25 @@ describe('profile projects', () => {
         expect(link.startsWith('https://')).toBe(true)
         expect(() => new URL(link)).not.toThrow()
       }
+    }
+  })
+
+  test('every screenshot exists in public/ and has alt text', () => {
+    for (const project of PROJECTS) {
+      for (const shot of shotsOf(project)) {
+        expect(shot.alt.trim()).not.toBe('')
+        for (const path of [shot.src, shot.srcSmall]) {
+          if (path === undefined) continue
+          expect(existsSync(join(process.cwd(), 'public', path))).toBe(true)
+        }
+      }
+    }
+  })
+
+  test('the home selection is a non-empty subset of the projects', () => {
+    expect(FEATURED_PROJECTS.length).toBeGreaterThan(0)
+    for (const project of FEATURED_PROJECTS) {
+      expect(PROJECTS).toContain(project)
     }
   })
 })

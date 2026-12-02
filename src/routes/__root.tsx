@@ -23,8 +23,8 @@ export const Route = createRootRouteWithContext<{
 }>()({
   // No `beforeLoad` locale activation: the prerendered HTML is always `DEFAULT_LOCALE`, and the stored choice is
   // applied after hydration by `useStoredLocale`, called from inside the page tree (see `src/i18n.ts`).
-  // Fallback <head> only: the fallback title and description. Canonical, Open Graph and structured data are added
-  // per page (see the route heads), not here.
+  // Fallback <head> only: the fallback title and description, the stylesheet, the manifest and the icons. Canonical,
+  // Open Graph and structured data are added per page (see the route heads), not here.
   head: ({ match }) => ({
     meta: [
       { charSet: 'utf-8' },
@@ -44,6 +44,8 @@ export const Route = createRootRouteWithContext<{
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'manifest', href: '/manifest.json' },
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     ],
   }),
   notFoundComponent: NotFound,

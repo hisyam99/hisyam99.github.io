@@ -1,21 +1,18 @@
 import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight } from 'lucide-react'
 
-import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { CONTACT_EMAIL, SOCIALS } from '@/lib/site'
 
 /**
- * The closing call to action, run as a full-bleed inverted band: ink plate, paper text, the plotter sheet drawn in
- * paper. The address is the focal element — set at display scale so the last thing on the page is the one action the
+ * The closing call to action, run as a full-bleed inverted band: a plain ink plate with paper text. The address is the focal element — set at display scale so the last thing on the page is the one action the
  * visitor should take. Its size is the `--text-h2` recipe with a lower floor (1.45rem), because a 2rem floor makes the
  * one-line address — plus its arrow — wider than a 320px viewport and the band clips it. No section opener — this is
  * the one place the type is allowed to just speak.
  */
 export function ContactCta() {
   return (
-    <section className="invert-focus relative overflow-hidden bg-foreground text-background">
-      <PlotterGrid invert />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-5 py-20 md:py-28">
+    <section className="invert-focus bg-foreground text-background">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-20 md:py-28">
         <h2 className="font-display text-display leading-[0.94] tracking-[-0.04em] text-background">
           <Trans>Let's build something.</Trans>
         </h2>

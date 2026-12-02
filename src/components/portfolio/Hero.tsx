@@ -1,24 +1,35 @@
 import { useRef, type CSSProperties, type PointerEvent } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Download } from 'lucide-react'
 
-import { PlotterGrid, PlotterTicks } from '@/components/portfolio/PlotterGrid'
+import {
+  GridDissolve,
+  PlotterGrid,
+  PlotterTicks,
+} from '@/components/portfolio/PlotterGrid'
 import { Button } from '@/components/ui/button'
-import { CONTACT_EMAIL, LOCATION, OWNER_NAME, ROLE, SOCIALS } from '@/lib/site'
+import { NOW } from '@/lib/profile'
+import {
+  CONTACT_EMAIL,
+  LOCATION,
+  OWNER_NAME,
+  RESUME_URL,
+  SOCIALS,
+} from '@/lib/site'
 
 /**
  * The identity moment and the page's only `<h1>`, kept deliberately text-first: the name, one line of what I
- * do, and a plain definition list of the facts a visitor came for (role, location, email, elsewhere). No hero
- * portrait — the proof lives in the work screenshots further down, not in a headshot here.
+ * do, and a plain definition list of the facts a visitor came for (what I am doing now, location, email,
+ * elsewhere). No hero portrait — the proof lives in the work screenshots further down, not in a headshot here.
  *
  * The plotter sheet is the backdrop, with real coordinate ticks on the top and right edges and a vertical
- * signature up the left. A soft pointer spotlight brightens the sheet under the cursor — the page's one
- * signature interaction. The headline mask-reveals on arrival; the lede, meta list and CTAs follow in a short
- * stagger.
+ * signature up the left; it is the only home section that keeps the sheet, and its lower edge dissolves into the
+ * page through a progressive blur rather than ending on a rule. A soft pointer spotlight brightens the sheet under
+ * the cursor. The headline mask-reveals on arrival; the lede, meta list and CTAs follow in a short stagger.
  *
- * Identity strings (`OWNER_NAME`, `ROLE`, `LOCATION`, `TAGLINE`) come from `site.ts` and render as data; only
- * the labels and CTAs are UI chrome.
+ * Identity strings (`OWNER_NAME`, `LOCATION`, the email and the socials) come from `site.ts` and `NOW` from
+ * `profile.ts`; they render as data, and only the labels and CTAs are UI chrome.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -42,7 +53,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={trackPointer}
       onPointerLeave={clearSpotlight}
-      className="relative overflow-hidden border-b border-frame"
+      className="relative overflow-hidden"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <PlotterGrid />
@@ -58,8 +69,9 @@ export function Hero() {
           hisyam.net — portfolio / 2026
         </span>
       </div>
+      <GridDissolve />
 
-      <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-16 md:pt-28 md:pb-24">
+      <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-24 md:pt-28 md:pb-36">
         <h1 className="reveal-line font-display text-h3 leading-[1.12] tracking-[-0.02em] text-foreground">
           <span style={{ animationDelay: '0.06s' } as CSSProperties}>
             {OWNER_NAME}
@@ -87,9 +99,12 @@ export function Hero() {
           style={{ '--hero-delay': '0.32s' } as CSSProperties}
         >
           <dt className="font-mono text-small text-muted-foreground">
-            <Trans>Role</Trans>
+            <Trans>Now</Trans>
           </dt>
-          <dd className="text-body text-foreground">{ROLE}</dd>
+          <dd className="text-body text-foreground">
+            {NOW.place}
+            <span className="text-muted-foreground"> · {NOW.detail}</span>
+          </dd>
 
           <dt className="font-mono text-small text-muted-foreground">
             <Trans>Based in</Trans>
@@ -137,6 +152,14 @@ export function Hero() {
           <Button render={<Link to="/projects" />}>
             <Trans>See the work</Trans>
             <ArrowUpRight aria-hidden="true" />
+          </Button>
+          <Button
+            variant="outline"
+            render={<a href={RESUME_URL} download />}
+            className="border-frame bg-transparent"
+          >
+            <Download aria-hidden="true" />
+            <Trans>Download CV</Trans>
           </Button>
           <Link
             to="/contact"

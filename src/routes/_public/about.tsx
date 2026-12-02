@@ -4,7 +4,7 @@ import { Trans } from '@lingui/react/macro'
 import { ArrowUpRight } from 'lucide-react'
 
 import { ExperienceSection } from '@/components/portfolio/ExperienceSection'
-import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
+import { GridDissolve, PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { Reveal } from '@/components/portfolio/Reveal'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { StackSection } from '@/components/portfolio/StackSection'
@@ -38,9 +38,10 @@ const CITY = LOCATION.split(',')[0].trim()
 export function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-frame">
+      <section className="relative overflow-hidden">
         <PlotterGrid />
-        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:py-24">
+        <GridDissolve />
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-16 pb-24 md:pt-24 md:pb-32">
           <StatementHeading
             className="max-w-[26ch]"
             lead={<Trans>Software engineer</Trans>}
@@ -60,7 +61,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
+      <section className="tone-paper">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:py-24">
           <h2 className="font-display text-h2 leading-[0.98] tracking-[-0.035em] text-foreground">
             <Trans>Story</Trans>
@@ -77,7 +78,7 @@ export function AboutPage() {
 
       <ExperienceSection />
 
-      <section className="border-b border-border">
+      <section className="tone-paper">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
           <SectionOpener title={<Trans>Where I studied</Trans>} />
 
@@ -89,9 +90,9 @@ export function AboutPage() {
                     <h3 className="font-display text-h3 leading-[1.05] tracking-[-0.03em] text-foreground">
                       {entry.school}
                     </h3>
-                    <p className="shrink-0 text-small text-muted-foreground sm:text-right">
+                    <time className="tabular shrink-0 text-small text-muted-foreground sm:text-right">
                       {entry.period}
-                    </p>
+                    </time>
                   </div>
                   <p className="mt-2 text-body text-foreground">
                     {entry.program}
@@ -102,10 +103,11 @@ export function AboutPage() {
                   {entry.notes?.length ? (
                     <ul className="mt-4 flex flex-col gap-2 text-small text-muted-foreground">
                       {entry.notes.map((note) => (
-                        <li key={note} className="flex gap-3">
-                          <span aria-hidden="true" className="text-border">
-                            —
-                          </span>
+                        <li key={note} className="flex max-w-[72ch] gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.55em] size-1.5 shrink-0 rounded-full border border-frame"
+                          />
                           {note}
                         </li>
                       ))}
@@ -118,7 +120,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
+      <section className="tone-surface">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
           <SectionOpener title={<Trans>Organizations</Trans>} />
 
@@ -130,11 +132,16 @@ export function AboutPage() {
                     <h3 className="font-display text-h3 leading-[1.05] tracking-[-0.03em] text-foreground">
                       {entry.name}
                     </h3>
-                    <p className="shrink-0 text-small text-muted-foreground sm:text-right">
+                    <time className="tabular shrink-0 text-small text-muted-foreground sm:text-right">
                       {entry.period}
-                    </p>
+                    </time>
                   </div>
                   <p className="mt-2 text-body text-foreground">{entry.role}</p>
+                  {entry.summary ? (
+                    <p className="mt-2 max-w-[62ch] text-small leading-relaxed text-muted-foreground">
+                      {entry.summary}
+                    </p>
+                  ) : null}
                 </Reveal>
               </li>
             ))}
@@ -142,7 +149,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
+      <section className="tone-paper">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:py-24">
           <SectionOpener title={<Trans>Publications</Trans>} />
 
@@ -184,7 +191,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <StackSection />
+      <StackSection tone="surface" />
     </>
   )
 }

@@ -1,11 +1,14 @@
 import { Trans } from '@lingui/react/macro'
 
-import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
 import { SKILLS } from '@/lib/profile'
 
-/** Every tool, de-duplicated (a tool like Go appears in two groups). */
-const TOOLS = Array.from(new Set(SKILLS.flatMap((skill) => skill.items)))
+/** Every tool and framework (not the competencies or soft skills), de-duplicated, for the scrolling band. */
+const TOOLS = Array.from(
+  new Set(
+    SKILLS.filter((skill) => skill.tools).flatMap((skill) => skill.items),
+  ),
+)
 
 function MarqueeGroup() {
   return (
@@ -31,33 +34,31 @@ function MarqueeGroup() {
  * stated in the grouped list below), so it is hidden from assistive tech and the duplicated half that makes the loop
  * seamless is not read twice.
  */
-export function StackSection() {
+export function StackSection({
+  tone = 'paper',
+}: Readonly<{ tone?: 'paper' | 'surface' }>) {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <PlotterGrid />
-      <div className="relative mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+    <section className={tone === 'surface' ? 'tone-surface' : 'tone-paper'}>
+      <div className="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
         <SectionOpener
           title={<Trans>Tech stack</Trans>}
           description={
             <Trans>
-              The tools I reach for across the stack, from the interface down to
-              the data.
+              What I work with, from the interface down to the server it is
+              deployed on.
             </Trans>
           }
         />
       </div>
 
-      <div
-        className="marquee relative mt-12 border-y border-frame"
-        aria-hidden="true"
-      >
+      <div className="marquee mt-12 border-y border-frame" aria-hidden="true">
         <div className="marquee__track">
           <MarqueeGroup />
           <MarqueeGroup />
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-5 pt-12 pb-16 md:pb-24">
+      <div className="mx-auto max-w-6xl px-5 pt-12 pb-16 md:pb-24">
         <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {SKILLS.map((skill) => (
             <div
