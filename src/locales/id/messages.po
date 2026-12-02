@@ -60,7 +60,7 @@ msgstr "X-ray bersih"
 msgid "Contact"
 msgstr "Kontak"
 
-#: src/routes/_public/contact.tsx:29
+#: src/routes/_public/contact.tsx:30
 msgid "Contact — Muhammad Hisyam Kamil"
 msgstr "Kontak — Muhammad Hisyam Kamil"
 
@@ -77,10 +77,11 @@ msgstr "Kredit — Muhammad Hisyam Kamil"
 msgid "data"
 msgstr "data"
 
-#: src/routes/_public/contact.tsx:119
+#: src/routes/_public/contact.tsx:134
 msgid "digital card"
 msgstr "kartu digital"
 
+#: src/components/portfolio/ContactCta.tsx:101
 #: src/components/portfolio/Hero.tsx:162
 msgid "Download CV"
 msgstr "Unduh CV"
@@ -92,7 +93,7 @@ msgstr "Di tempat lain"
 
 #: src/components/Footer.tsx:46
 #: src/components/portfolio/Hero.tsx:115
-#: src/routes/_public/contact.tsx:85
+#: src/routes/_public/contact.tsx:93
 msgid "Email"
 msgstr "Email"
 
@@ -112,7 +113,7 @@ msgstr "semua yang menjadi fondasinya"
 msgid "Everything this site is built with, and the open-source licences each piece is released under."
 msgstr "Semua yang dipakai untuk membangun situs ini, dan lisensi open-source masing-masing komponennya."
 
-#: src/components/portfolio/ExperienceSection.tsx:89
+#: src/components/portfolio/ExperienceSection.tsx:90
 msgid "Experience"
 msgstr "Pengalaman"
 
@@ -136,7 +137,7 @@ msgstr "Font dan lambang"
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/portfolio/ExperienceSection.tsx:115
+#: src/components/portfolio/ExperienceSection.tsx:103
 msgid "Full experience, education and research"
 msgstr "Pengalaman lengkap, pendidikan, dan riset"
 
@@ -186,12 +187,12 @@ msgstr "Terakhir diperbarui November 2026."
 msgid "Legal"
 msgstr "Legal"
 
-#: src/components/portfolio/ContactCta.tsx:17
+#: src/components/portfolio/ContactCta.tsx:73
 msgid "Let's build something."
 msgstr "Mari membangun sesuatu."
 
-#: src/components/Header.tsx:55
-#: src/components/Header.tsx:135
+#: src/components/Header.tsx:56
+#: src/components/Header.tsx:136
 msgid "Main"
 msgstr "Utama"
 
@@ -229,7 +230,7 @@ msgstr "Tidak ditemukan."
 msgid "Now"
 msgstr "Sekarang"
 
-#: src/components/portfolio/ContactCta.tsx:21
+#: src/components/portfolio/ContactCta.tsx:77
 msgid "Open to full-stack product work, collaborations and interesting problems."
 msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang menarik."
 
@@ -237,7 +238,7 @@ msgstr "Terbuka untuk pekerjaan produk full-stack, kolaborasi, dan masalah yang 
 msgid "Organizations"
 msgstr "Organisasi"
 
-#: src/routes/_public/contact.tsx:93
+#: src/routes/_public/contact.tsx:101
 msgid "Phone"
 msgstr "Telepon"
 
@@ -250,7 +251,7 @@ msgstr "Privasi"
 msgid "Privacy — Muhammad Hisyam Kamil"
 msgstr "Privasi — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/ExperienceSection.tsx:91
+#: src/components/portfolio/ExperienceSection.tsx:92
 msgid "Product teams, a university lab and a security internship — the most recent first."
 msgstr "Tim produk, laboratorium kampus, dan magang keamanan siber — dari yang terbaru."
 
@@ -271,7 +272,7 @@ msgid "Research"
 msgstr "Riset"
 
 #: src/components/Footer.tsx:110
-#: src/routes/_public/contact.tsx:70
+#: src/routes/_public/contact.tsx:78
 msgid "Résumé"
 msgstr "Resume"
 
@@ -283,7 +284,7 @@ msgstr "Peran"
 msgid "Runtime libraries"
 msgstr "Pustaka runtime"
 
-#: src/routes/_public/contact.tsx:141
+#: src/routes/_public/contact.tsx:156
 msgid "Save to contacts"
 msgstr "Simpan ke kontak"
 
@@ -317,20 +318,21 @@ msgid "Story"
 msgstr "Kisah"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:164
+#: src/components/Header.tsx:165
 msgid "Switch language to {0}"
 msgstr "Ganti bahasa ke {0}"
 
-#: src/components/mode-toggle.tsx:32
-#: src/components/mode-toggle.tsx:33
+#: src/components/mode-toggle.tsx:43
+#: src/components/mode-toggle.tsx:57
+#: src/components/mode-toggle.tsx:58
 msgid "Switch theme"
 msgstr "Ganti tema"
 
-#: src/components/portfolio/StackSection.tsx:44
+#: src/components/portfolio/StackSection.tsx:45
 msgid "Tech stack"
 msgstr "Tech stack"
 
-#: src/routes/_public/contact.tsx:31
+#: src/routes/_public/contact.tsx:32
 msgid "The digital business card for Muhammad Hisyam Kamil — download the CV, save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
 msgstr "Kartu nama digital Muhammad Hisyam Kamil — unduh CV-nya, simpan kontaknya, kirim email atau telepon dia, atau buka LinkedIn, GitHub, dan Instagram-nya dari satu halaman."
 
@@ -362,6 +364,10 @@ msgstr "Situs ini sendiri tidak mengumpulkan apa pun. Seperti situs web lain, ho
 msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
 msgstr "Kisah, pengalaman, pendidikan, publikasi, dan keahlian Muhammad Hisyam Kamil — seorang software engineer di web, mobile, iOS, dan AI."
 
+#: src/components/mode-toggle.tsx:46
+msgid "Theme"
+msgstr "Tema"
+
 #: src/routes/_public/privacy.tsx:53
 msgid "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
 msgstr "Ini adalah situs statis. Tidak ada akun, tidak ada formulir kontak, tidak ada analitik, dan tidak ada iklan, dan tidak ada yang Anda lakukan di sini yang dikirim ke server yang dioperasikan situs ini."
@@ -390,7 +396,7 @@ msgstr "web · mobile · iOS · AI"
 msgid "What each one is, the part I played, and the stack behind it — with screenshots of the real thing wherever I have them."
 msgstr "Apa proyeknya, peran saya, dan stack di baliknya — dengan screenshot aslinya di mana pun ada."
 
-#: src/components/portfolio/StackSection.tsx:46
+#: src/components/portfolio/StackSection.tsx:47
 msgid "What I work with, from the interface down to the server it is deployed on."
 msgstr "Yang saya pakai, dari antarmuka sampai server tempat aplikasinya di-deploy."
 

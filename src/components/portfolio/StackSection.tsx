@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Trans } from '@lingui/react/macro'
 
 import { SectionOpener } from '@/components/portfolio/SectionOpener'
@@ -52,7 +53,12 @@ export function StackSection({
       </div>
 
       <div className="marquee mt-12 border-y border-frame" aria-hidden="true">
-        <div className="marquee__track">
+        <div
+          className="marquee__track"
+          style={
+            { '--marquee-duration': `${TOOLS.length * 3}s` } as CSSProperties
+          }
+        >
           <MarqueeGroup />
           <MarqueeGroup />
         </div>

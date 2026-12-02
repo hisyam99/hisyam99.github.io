@@ -69,7 +69,7 @@ function PhoneRow({ shots }: Readonly<{ shots: readonly Shot[] }>) {
   const three = shots.length >= 3
 
   return (
-    <figure className="work-figure work-figure--bare flex items-center justify-center gap-[4%] py-4">
+    <figure className="work-figure work-figure--bare flex items-center justify-center gap-[4%] py-[4%]">
       {shots.slice(0, 3).map((shot, index) => (
         <span
           key={shot.src}
@@ -89,8 +89,7 @@ function PhoneRow({ shots }: Readonly<{ shots: readonly Shot[] }>) {
   )
 }
 
-/** The screenshots for one project, in the frame that matches how they were captured. */
-export function ProjectMedia({ media }: Readonly<{ media: Media }>) {
+function Frame({ media }: Readonly<{ media: Media }>) {
   switch (media.kind) {
     case 'browser':
       return <BrowserFrame shot={media.shot} address={media.address} />
@@ -99,4 +98,16 @@ export function ProjectMedia({ media }: Readonly<{ media: Media }>) {
     case 'phones':
       return <PhoneRow shots={media.shots} />
   }
+}
+
+/**
+ * The screenshots for one project, in the frame that matches how they were captured, set on a stage: a rounded panel
+ * in the recessed tone with faint rings behind the media, the way a product is shot.
+ */
+export function ProjectMedia({ media }: Readonly<{ media: Media }>) {
+  return (
+    <div className="stage">
+      <Frame media={media} />
+    </div>
+  )
 }

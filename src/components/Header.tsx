@@ -37,9 +37,10 @@ function isActive(pathname: string, to: string) {
 
 /**
  * The bottom dock, shown under `md` only: a fixed glass card on a hairline border with the four destinations and a
- * theme button, each a 44px-plus target and padded clear of the home indicator. A soft indicator slides between the
- * destinations (`transform` only) so the active page is legible at a glance. It is a sibling of `<header>` rather than
- * inside it, so the page has one banner landmark.
+ * theme button (icon over label, like the rest), each a 44px-plus target and padded clear of the home indicator. A soft
+ * indicator fills the active cell edge to edge and slides between the destinations (`transform` only) so the active
+ * page is legible at a glance. It is a sibling of `<header>` rather than inside it, so the page has one banner
+ * landmark.
  */
 function Dock() {
   const { pathname } = useLocation()
@@ -81,7 +82,7 @@ function Dock() {
           )
         })}
         <li className="relative flex flex-1 items-stretch justify-center">
-          <ModeToggle className="h-auto min-h-14 w-full rounded-none" />
+          <ModeToggle dock />
         </li>
       </ul>
     </nav>

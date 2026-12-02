@@ -59,7 +59,7 @@ msgstr "clean X-rays"
 msgid "Contact"
 msgstr "Contact"
 
-#: src/routes/_public/contact.tsx:29
+#: src/routes/_public/contact.tsx:30
 msgid "Contact — Muhammad Hisyam Kamil"
 msgstr "Contact — Muhammad Hisyam Kamil"
 
@@ -76,10 +76,11 @@ msgstr "Credits — Muhammad Hisyam Kamil"
 msgid "data"
 msgstr "data"
 
-#: src/routes/_public/contact.tsx:119
+#: src/routes/_public/contact.tsx:134
 msgid "digital card"
 msgstr "digital card"
 
+#: src/components/portfolio/ContactCta.tsx:101
 #: src/components/portfolio/Hero.tsx:162
 msgid "Download CV"
 msgstr "Download CV"
@@ -91,7 +92,7 @@ msgstr "Elsewhere"
 
 #: src/components/Footer.tsx:46
 #: src/components/portfolio/Hero.tsx:115
-#: src/routes/_public/contact.tsx:85
+#: src/routes/_public/contact.tsx:93
 msgid "Email"
 msgstr "Email"
 
@@ -111,7 +112,7 @@ msgstr "everything it is built on"
 msgid "Everything this site is built with, and the open-source licences each piece is released under."
 msgstr "Everything this site is built with, and the open-source licences each piece is released under."
 
-#: src/components/portfolio/ExperienceSection.tsx:89
+#: src/components/portfolio/ExperienceSection.tsx:90
 msgid "Experience"
 msgstr "Experience"
 
@@ -135,7 +136,7 @@ msgstr "Fonts and marks"
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/portfolio/ExperienceSection.tsx:115
+#: src/components/portfolio/ExperienceSection.tsx:103
 msgid "Full experience, education and research"
 msgstr "Full experience, education and research"
 
@@ -185,12 +186,12 @@ msgstr "Last updated November 2026."
 msgid "Legal"
 msgstr "Legal"
 
-#: src/components/portfolio/ContactCta.tsx:17
+#: src/components/portfolio/ContactCta.tsx:73
 msgid "Let's build something."
 msgstr "Let's build something."
 
-#: src/components/Header.tsx:55
-#: src/components/Header.tsx:135
+#: src/components/Header.tsx:56
+#: src/components/Header.tsx:136
 msgid "Main"
 msgstr "Main"
 
@@ -228,7 +229,7 @@ msgstr "Not found."
 msgid "Now"
 msgstr "Now"
 
-#: src/components/portfolio/ContactCta.tsx:21
+#: src/components/portfolio/ContactCta.tsx:77
 msgid "Open to full-stack product work, collaborations and interesting problems."
 msgstr "Open to full-stack product work, collaborations and interesting problems."
 
@@ -236,7 +237,7 @@ msgstr "Open to full-stack product work, collaborations and interesting problems
 msgid "Organizations"
 msgstr "Organizations"
 
-#: src/routes/_public/contact.tsx:93
+#: src/routes/_public/contact.tsx:101
 msgid "Phone"
 msgstr "Phone"
 
@@ -249,7 +250,7 @@ msgstr "Privacy"
 msgid "Privacy — Muhammad Hisyam Kamil"
 msgstr "Privacy — Muhammad Hisyam Kamil"
 
-#: src/components/portfolio/ExperienceSection.tsx:91
+#: src/components/portfolio/ExperienceSection.tsx:92
 msgid "Product teams, a university lab and a security internship — the most recent first."
 msgstr "Product teams, a university lab and a security internship — the most recent first."
 
@@ -270,7 +271,7 @@ msgid "Research"
 msgstr "Research"
 
 #: src/components/Footer.tsx:110
-#: src/routes/_public/contact.tsx:70
+#: src/routes/_public/contact.tsx:78
 msgid "Résumé"
 msgstr "Résumé"
 
@@ -282,7 +283,7 @@ msgstr "Role"
 msgid "Runtime libraries"
 msgstr "Runtime libraries"
 
-#: src/routes/_public/contact.tsx:141
+#: src/routes/_public/contact.tsx:156
 msgid "Save to contacts"
 msgstr "Save to contacts"
 
@@ -316,20 +317,21 @@ msgid "Story"
 msgstr "Story"
 
 #. placeholder {0}: LOCALE_LABELS[other]
-#: src/components/Header.tsx:164
+#: src/components/Header.tsx:165
 msgid "Switch language to {0}"
 msgstr "Switch language to {0}"
 
-#: src/components/mode-toggle.tsx:32
-#: src/components/mode-toggle.tsx:33
+#: src/components/mode-toggle.tsx:43
+#: src/components/mode-toggle.tsx:57
+#: src/components/mode-toggle.tsx:58
 msgid "Switch theme"
 msgstr "Switch theme"
 
-#: src/components/portfolio/StackSection.tsx:44
+#: src/components/portfolio/StackSection.tsx:45
 msgid "Tech stack"
 msgstr "Tech stack"
 
-#: src/routes/_public/contact.tsx:31
+#: src/routes/_public/contact.tsx:32
 msgid "The digital business card for Muhammad Hisyam Kamil — download the CV, save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
 msgstr "The digital business card for Muhammad Hisyam Kamil — download the CV, save the contact, email or call him, or open his LinkedIn, GitHub and Instagram from one page."
 
@@ -361,6 +363,10 @@ msgstr "The site itself collects nothing. Like any website, the hosts that serve
 msgid "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
 msgstr "The story, experience, education, publications and skills of Muhammad Hisyam Kamil — a software engineer across web, mobile, iOS and AI."
 
+#: src/components/mode-toggle.tsx:46
+msgid "Theme"
+msgstr "Theme"
+
 #: src/routes/_public/privacy.tsx:53
 msgid "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
 msgstr "This is a static site. There are no accounts, no contact forms, no analytics and no advertising, and nothing you do here is sent to a server this site operates."
@@ -389,7 +395,7 @@ msgstr "web · mobile · iOS · AI"
 msgid "What each one is, the part I played, and the stack behind it — with screenshots of the real thing wherever I have them."
 msgstr "What each one is, the part I played, and the stack behind it — with screenshots of the real thing wherever I have them."
 
-#: src/components/portfolio/StackSection.tsx:46
+#: src/components/portfolio/StackSection.tsx:47
 msgid "What I work with, from the interface down to the server it is deployed on."
 msgstr "What I work with, from the interface down to the server it is deployed on."
 

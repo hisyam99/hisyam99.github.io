@@ -238,7 +238,8 @@
   /*
     The plotter sheet: a real graph-paper field, not a hint of one. A minor rail every 30px in ~7% ink, a major rail
     every 150px in ~11%, both faded by a radial mask so the grid is unmistakable in the body of a section and dies off
-    at the edges. Only page openers use it; `.grid-dissolve` below takes its lower edge out of focus.
+    at the edges. Only the page's bookends use it: the opener, whose lower edge `.grid-dissolve` takes out of focus,
+    and the closing ink band, where `.plotter-grid-invert` draws the same sheet in paper.
   */
   .plotter-grid {
     --grid-minor: color-mix(in oklab, var(--foreground) 7%, transparent);
@@ -273,6 +274,21 @@
       ellipse 125% 105% at 50% 22%,
       oklch(0 0 0) 42%,
       transparent 94%
+    );
+  }
+
+  .plotter-grid-invert {
+    --grid-minor: color-mix(in oklab, var(--background) 8%, transparent);
+    --grid-major: color-mix(in oklab, var(--background) 12%, transparent);
+    -webkit-mask-image: radial-gradient(
+      ellipse 130% 120% at 50% 40%,
+      oklch(0 0 0) 35%,
+      transparent 95%
+    );
+    mask-image: radial-gradient(
+      ellipse 130% 120% at 50% 40%,
+      oklch(0 0 0) 35%,
+      transparent 95%
     );
   }
 
@@ -343,7 +359,93 @@
   }
   .tone-surface {
     --tone: var(--surface);
-    background-color: var(--surface);
+    background:
+      radial-gradient(
+        90rem 32rem at 50% 0%,
+        color-mix(in oklab, var(--card) 45%, transparent),
+        transparent 70%
+      ),
+      var(--surface);
+  }
+
+  /*
+    The site's ring mark drawn large on the closing ink band: paper hairlines at a whisper so the type stays the focal
+    point, and the two points filled.
+  */
+  .band-mark {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--background);
+  }
+  .band-mark__line {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.28;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .band-mark__line--faint {
+    stroke-opacity: 0.16;
+  }
+  .band-mark__line--strong {
+    stroke-opacity: 0.5;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .band-mark__dot {
+    fill: currentColor;
+    fill-opacity: 0.5;
+  }
+
+  /*
+    The stage a project's screenshots sit on, the way a product is shot: a rounded panel in the recessed tone, lit
+    softly from above, with faint concentric hairline rings centred behind the media. The rings are the site's circle
+    motif turned into texture; they fade out well before the panel's edge.
+  */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    padding: clamp(1.25rem, 5%, 3rem);
+    background:
+      radial-gradient(
+        120% 80% at 50% 0%,
+        color-mix(in oklab, var(--card) 70%, transparent),
+        transparent 70%
+      ),
+      var(--surface);
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 150%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: repeating-radial-gradient(
+      circle,
+      transparent 0 calc(9% - 1px),
+      color-mix(in oklab, var(--foreground) 9%, transparent) calc(9% - 1px) 9%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle,
+      oklch(0 0 0) 18%,
+      transparent 52%
+    );
+    mask-image: radial-gradient(circle, oklch(0 0 0) 18%, transparent 52%);
+  }
+  .tone-surface .stage {
+    background:
+      radial-gradient(
+        120% 80% at 50% 0%,
+        color-mix(in oklab, var(--card) 80%, transparent),
+        transparent 70%
+      ),
+      var(--background);
   }
 
   /* A single full-width hairline in emphasis ink. Used as a whole-section divider, never on every block. */
@@ -360,7 +462,11 @@
     --ring: var(--background);
   }
 
-  /* The inverted stack band: ink plate, paper text, one slow continuous scroll. */
+  /*
+    The inverted stack band: ink plate, paper text, one slow continuous scroll. The duration comes from the number of
+    tools (`--marquee-duration`, set by the component at about three seconds a name), so the band moves at a steady
+    reading pace however long the list grows. Hovering it holds it still.
+  */
   .marquee {
     overflow: hidden;
     background-color: var(--foreground);
@@ -369,7 +475,12 @@
   .marquee__track {
     display: flex;
     width: max-content;
-    animation: marquee-scroll 42s linear infinite;
+    animation: marquee-scroll var(--marquee-duration, 150s) linear infinite;
+  }
+  @media (hover: hover) {
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
+    }
   }
   .marquee__group {
     display: flex;
@@ -415,8 +526,9 @@
   }
 
   /*
-    The mobile bottom dock as glass: the header's translucent wash and hairline, upside down. A single indicator
-    slides between the five equal columns with a `transform` transition (the fifth is the theme button).
+    The mobile bottom dock as glass: the header's translucent wash and hairline, upside down. Five equal, full-height
+    cells — four destinations and the theme button, all icon over label — and a single indicator that fills the active
+    cell edge to edge and slides between them with a `transform` transition.
   */
   .dock {
     border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
@@ -426,11 +538,10 @@
   }
   .dock__indicator {
     position: absolute;
-    inset-block: 0.4rem;
+    inset-block: 0;
     left: 0;
     width: 20%;
-    border-radius: var(--radius-md);
-    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+    background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
     pointer-events: none;
     transition: transform var(--dur-mid) var(--ease-out-expo);
   }
@@ -448,6 +559,116 @@
     -webkit-backdrop-filter: blur(var(--blur-glass));
     backdrop-filter: blur(var(--blur-glass));
     box-shadow: var(--shadow-elevated);
+  }
+
+  /*
+    The contact page's opening sequence. `.card-stage` holds the digital card and, centred over it, the physical card
+    (`.pcard-drop` → `.pcard` → two `.pcard__face`s). Everything here is the resting, final state: the physical card is
+    hidden and the digital card is whole. The motion block below plays the sequence only when motion is allowed and the
+    stage is `data-intro='play'`; a tap or focus switches it to `done`, which is this resting state again.
+  */
+  .card-stage {
+    --pcard-w: min(22rem, 80vw);
+    --pcard-h: calc(var(--pcard-w) / 1.586);
+    /* When the digital card's own content starts arriving, after the card has opened. */
+    --intro: 2.05s;
+    position: relative;
+  }
+  .card-stage[data-intro='done'] {
+    --intro: 0s;
+  }
+  .pcard-drop {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    width: var(--pcard-w);
+    height: var(--pcard-h);
+    margin-left: calc(var(--pcard-w) / -2);
+    margin-top: calc(var(--pcard-h) / -2);
+    visibility: hidden;
+    opacity: 0;
+  }
+  .pcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+  /*
+    A real card: an ink plate (paper in dark mode, like the closing band) lit a touch lighter at one corner, with an
+    inner hairline at the edge and a soft contact shadow. Both faces share the plate; the back is turned 180° and
+    hidden while it faces away.
+  */
+  .pcard__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 7%;
+    border-radius: 0.9rem;
+    color: var(--background);
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--foreground) 88%, var(--background)),
+        var(--foreground) 55%
+      ),
+      var(--foreground);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--background) 14%, transparent),
+      0 1px 2px oklch(0 0 0 / 0.2),
+      0 28px 56px -26px oklch(0 0 0 / 0.55);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .pcard__face--back {
+    align-items: center;
+    justify-content: center;
+    gap: 7%;
+    transform: rotateY(180deg);
+  }
+  /* The sheen: a soft band of light that sweeps across a face while the card turns. */
+  .pcard__face::after {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(
+      105deg,
+      transparent 38%,
+      color-mix(in oklab, var(--background) 26%, transparent) 50%,
+      transparent 62%
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The back carries the plotter sheet, drawn in paper and faded to the edges. */
+  .pcard__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        color-mix(in oklab, var(--background) 10%, transparent) 0 1px,
+        transparent 1px 16px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--background) 10%, transparent) 0 1px,
+        transparent 1px 16px
+      );
+    -webkit-mask-image: radial-gradient(
+      ellipse at center,
+      oklch(0 0 0) 30%,
+      transparent 80%
+    );
+    mask-image: radial-gradient(
+      ellipse at center,
+      oklch(0 0 0) 30%,
+      transparent 80%
+    );
   }
 
   /* Emphasis ink at a whisper above the card, masked away before it can read as a decorative gradient. */
@@ -785,6 +1006,112 @@
   }
 }
 
+/* The contact card's opening sequence (see the motion block). */
+@keyframes pcard-drop {
+  0% {
+    visibility: visible;
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, -70vh, 0) rotateX(38deg)
+      rotateZ(-18deg) scale(0.92, 1.12);
+    filter: blur(10px);
+  }
+  30% {
+    opacity: 1;
+    filter: blur(7px);
+  }
+  72% {
+    transform: perspective(1400px) translate3d(0, 2%, 0) rotateX(-7deg)
+      rotateZ(2deg) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    visibility: visible;
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(6deg)
+      rotateZ(-2deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes pcard-flip {
+  0% {
+    transform: perspective(1200px) rotateY(180deg) scale(1);
+  }
+  50% {
+    transform: perspective(1200px) rotateY(270deg) scale(1.07);
+  }
+  100% {
+    transform: perspective(1200px) rotateY(360deg) scale(1);
+  }
+}
+
+@keyframes pcard-flip-blur {
+  0%,
+  100% {
+    filter: blur(0);
+  }
+  50% {
+    filter: blur(2.5px);
+  }
+}
+
+@keyframes pcard-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-55%);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(55%);
+  }
+}
+
+@keyframes pcard-out {
+  0% {
+    visibility: visible;
+    opacity: 1;
+    transform: perspective(1400px) rotateX(6deg) rotateZ(-2deg) scale(1);
+    filter: blur(0);
+  }
+  45% {
+    opacity: 0.85;
+    filter: blur(3px);
+  }
+  100% {
+    visibility: hidden;
+    opacity: 0;
+    transform: perspective(1400px) rotateX(0deg) rotateZ(0deg) scale(2.2);
+    filter: blur(14px);
+  }
+}
+
+@keyframes card-open {
+  from {
+    clip-path: inset(
+      calc(50% - var(--pcard-h) / 2) calc(50% - var(--pcard-w) / 2) round 0.9rem
+    );
+    transform: scale(0.985);
+  }
+  to {
+    clip-path: inset(-3rem round 1rem);
+    transform: none;
+  }
+}
+
+/* The digital card stays out of sight until the physical card has landed on its exact rectangle. */
+@keyframes card-wait {
+  0%,
+  99.9% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 /* A line figure's rings plot themselves once, when the figure scrolls into view. */
 @keyframes ring-draw {
   from {
@@ -841,7 +1168,7 @@
   /* Hero followers (lede, meta list, CTAs, socials) ease in just behind the masked headline line. */
   .hero-fade {
     animation: hero-fade var(--dur-slow) var(--ease-out-expo) both;
-    animation-delay: var(--hero-delay, 0s);
+    animation-delay: calc(var(--intro, 0s) + var(--hero-delay, 0s));
   }
 
   /* Hero mask-reveal: the line sits in an overflow-hidden box; the inner span rises from blur into place. */
@@ -888,6 +1215,32 @@
       opacity var(--dur-slow) var(--ease-out-expo),
       transform var(--dur-slow) var(--ease-out-expo),
       filter var(--dur-slow) var(--ease-out-expo);
+  }
+
+  /*
+    The contact card's opening, about two and a half seconds end to end:
+      0–0.85s   the physical card drops in back side up, blurred by its own speed, overshoots and settles at a tilt;
+      0.9–1.7s  it flips to its face, lifting slightly, with a sheen crossing it and a touch of blur at edge-on;
+      1.85–2.65s it opens out: the digital card's clip grows from the physical card's exact rectangle to the full
+                plate while the physical card grows with it and dissolves; then the card's content arrives (`--intro`).
+    Transforms carry their own `perspective()`, and the blur sits on the outer element, so the flip keeps its 3D.
+  */
+  .card-stage[data-intro='play'] .pcard-drop {
+    animation:
+      pcard-drop 0.85s var(--ease-out-expo) both,
+      pcard-flip-blur 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.9s,
+      pcard-out 0.8s cubic-bezier(0.7, 0, 0.2, 1) 1.85s forwards;
+  }
+  .card-stage[data-intro='play'] .pcard {
+    animation: pcard-flip 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.9s both;
+  }
+  .card-stage[data-intro='play'] .pcard__face::after {
+    animation: pcard-sheen 0.9s ease-in-out 0.95s both;
+  }
+  .card-stage[data-intro='play'] .contact-card {
+    animation:
+      card-open 0.8s cubic-bezier(0.7, 0, 0.2, 1) 1.85s both,
+      card-wait 1.85s linear both;
   }
 
   /* Line-figure rings draw in on a stagger; a figure below the fold waits for its reveal. */

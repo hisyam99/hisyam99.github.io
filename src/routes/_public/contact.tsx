@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { ArrowUpRight, ChevronRight, Download } from 'lucide-react'
 
+import { PhysicalCard } from '@/components/portfolio/PhysicalCard'
 import { PlotterGrid } from '@/components/portfolio/PlotterGrid'
 import {
   SOCIAL_ICONS,
@@ -55,12 +56,19 @@ function delay(seconds: number) {
  * The contact page as a single premium digital card — the page a stranger opens after tapping the owner's NFC tag,
  * almost always on a phone. One centred glass plate on the plotter sheet holds the name and role, the
  * `Save to contacts` vCard download (the point of the card), and a full-width list of tap rows: each profile in
- * `SOCIALS` order, then Email and Phone. The whole card reveals in a short blur-to-sharp stagger.
+ * `SOCIALS` order, then Email and Phone.
+ *
+ * It opens with the physical card: the NFC card drops in back side up, flips to its face and opens out into this
+ * digital card, whose content then arrives in a short blur-to-sharp stagger (the sequence lives in `styles.css`). The
+ * sequence is CSS only and plays from the prerendered HTML; the digital card is complete underneath it. A tap, a key
+ * press or focus moving into the card skips straight to the end, and reduced motion never plays it.
  *
  * Identity strings and the social labels come from `site.ts` and render as data; only the chrome is translated.
  */
 export function ContactPage() {
   const { t } = useLingui()
+  const [intro, setIntro] = useState<'play' | 'done'>('play')
+  const skipIntro = () => setIntro('done')
 
   const links: ContactLink[] = [
     /* The CV leads the card: a recruiter opening this page wants the résumé before anything else. */
@@ -102,7 +110,14 @@ export function ContactPage() {
       <PlotterGrid />
 
       <div className="relative mx-auto flex min-h-[72svh] max-w-6xl items-center justify-center px-5 py-12 md:min-h-[calc(100svh-4rem)] md:py-20">
-        <div className="mx-auto w-full max-w-md md:max-w-5xl">
+        <div
+          className="card-stage mx-auto w-full max-w-md md:max-w-5xl"
+          data-intro={intro}
+          onPointerDown={intro === 'play' ? skipIntro : undefined}
+          onKeyDown={intro === 'play' ? skipIntro : undefined}
+          onFocusCapture={intro === 'play' ? skipIntro : undefined}
+        >
+          <PhysicalCard />
           <article className="contact-card overflow-hidden rounded-2xl">
             <div className="relative grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
               <div

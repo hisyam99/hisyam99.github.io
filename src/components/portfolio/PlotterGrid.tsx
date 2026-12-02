@@ -2,15 +2,20 @@ import { cn } from '@/lib/utils'
 
 /**
  * The graph-paper backdrop. A pure, render-safe field (no state, no JS): one absolutely positioned layer the section
- * paints behind its content. It belongs to page openers only (the home hero and each page's first section), paired
- * with `GridDissolve`; content sections sit on plain paper. `className` carries the section-specific placement.
+ * paints behind its content. It belongs to the page's bookends only — the opener (the home hero and each page's first
+ * section, paired with `GridDissolve`) and the closing ink band (`invert`, drawn in paper) — while the content
+ * sections between them sit on plain paper. `className` carries the section-specific placement.
  */
-export function PlotterGrid({ className }: Readonly<{ className?: string }>) {
+export function PlotterGrid({
+  className,
+  invert = false,
+}: Readonly<{ className?: string; invert?: boolean }>) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        'plotter-grid pointer-events-none absolute inset-0',
+        'pointer-events-none absolute inset-0',
+        invert ? 'plotter-grid plotter-grid-invert' : 'plotter-grid',
         className,
       )}
     />

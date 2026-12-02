@@ -14,7 +14,7 @@ function Entry({
   const line = compact ? (entry.brief ?? entry.summary) : entry.summary
 
   return (
-    <li className="grid grid-cols-[1.375rem_minmax(0,1fr)] gap-x-5 md:gap-x-8">
+    <li className="grid grid-cols-[1.375rem_minmax(0,1fr)] gap-x-5 md:gap-x-8 [&:last-child>div]:pb-0">
       <span
         aria-hidden="true"
         className="timeline__node mt-[0.3rem]"
@@ -75,25 +75,39 @@ function Entry({
 
 /**
  * Experience as a rail of circles: a hairline running through one hollow node per role, the most recent one filled.
- * The nodes replace an index — the order is chronological and the dates sit beside each title. `compact` is the home
- * page's version (titles, roles and one line each, plus a way to the full story); the about page shows the highlights
- * and the stack too.
+ * The nodes replace an index — the order is chronological and the dates sit beside each title. On wide screens the
+ * heading holds still in its own column while the rail scrolls past it. `compact` is the home page's version (titles,
+ * roles and one line each, plus a way to the full story); the about page shows the highlights and the stack too.
  */
 export function ExperienceSection({
   compact = false,
 }: Readonly<{ compact?: boolean }>) {
   return (
     <section className="tone-surface">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-16 md:py-24">
-        <SectionOpener
-          title={<Trans>Experience</Trans>}
-          description={
-            <Trans>
-              Product teams, a university lab and a security internship — the
-              most recent first.
-            </Trans>
-          }
-        />
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:py-24 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:gap-16">
+        <div className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
+          <SectionOpener
+            title={<Trans>Experience</Trans>}
+            description={
+              <Trans>
+                Product teams, a university lab and a security internship — the
+                most recent first.
+              </Trans>
+            }
+          />
+          {compact ? (
+            <Link
+              to="/about"
+              className="group inline-flex w-fit items-center gap-1 text-small text-muted-foreground hover:text-foreground"
+            >
+              <Trans>Full experience, education and research</Trans>
+              <ArrowRight
+                className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          ) : null}
+        </div>
 
         <ol className="timeline">
           {EXPERIENCE.map((entry, index) => (
@@ -105,21 +119,6 @@ export function ExperienceSection({
             />
           ))}
         </ol>
-
-        {compact ? (
-          <p className="-mt-6 pl-[calc(1.375rem+1.25rem)] md:pl-[calc(1.375rem+2rem)]">
-            <Link
-              to="/about"
-              className="group inline-flex items-center gap-1 text-small text-muted-foreground hover:text-foreground"
-            >
-              <Trans>Full experience, education and research</Trans>
-              <ArrowRight
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </p>
-        ) : null}
       </div>
     </section>
   )
