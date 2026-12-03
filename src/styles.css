@@ -570,6 +570,20 @@
   .card-stage {
     --pcard-w: min(22rem, 80vw);
     --pcard-h: calc(var(--pcard-w) / 1.586);
+    /* How far below the top of the screen the stage begins: the fixed header plus the section's top padding. */
+    --stage-offset: 7rem;
+    /*
+      The physical card's top edge inside the stage. It lands in the middle of the visible screen (`svh`, so a phone's
+      browser bars are already taken off) — which on a phone, where the digital card is taller than the screen, is well
+      above the card's own middle — and never lower than the stage's centre on a large screen.
+    */
+    --pcard-top: max(
+      1rem,
+      min(
+        calc(50% - var(--pcard-h) / 2),
+        calc(50svh - var(--stage-offset) - var(--pcard-h) / 2)
+      )
+    );
     /* When the digital card's own content starts arriving, after the card has opened. */
     --intro: 2.05s;
     position: relative;
@@ -577,15 +591,19 @@
   .card-stage[data-intro='done'] {
     --intro: 0s;
   }
+  @media (width >= 48rem) {
+    .card-stage {
+      --stage-offset: 9rem;
+    }
+  }
   .pcard-drop {
     position: absolute;
     z-index: 2;
     left: 50%;
-    top: 50%;
+    top: var(--pcard-top);
     width: var(--pcard-w);
     height: var(--pcard-h);
     margin-left: calc(var(--pcard-w) / -2);
-    margin-top: calc(var(--pcard-h) / -2);
     visibility: hidden;
     opacity: 0;
   }
@@ -1091,7 +1109,8 @@
 @keyframes card-open {
   from {
     clip-path: inset(
-      calc(50% - var(--pcard-h) / 2) calc(50% - var(--pcard-w) / 2) round 0.9rem
+      var(--pcard-top) calc(50% - var(--pcard-w) / 2)
+        calc(100% - var(--pcard-top) - var(--pcard-h)) round 0.9rem
     );
     transform: scale(0.985);
   }
