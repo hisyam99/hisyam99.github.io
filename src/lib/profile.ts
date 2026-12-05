@@ -16,9 +16,10 @@ export const ABOUT: readonly string[] = [
 
 /** One real screenshot. Paths point at the WebP files in `public/work/`; `width`/`height` are the larger file's. */
 export type Shot = {
+  /** The largest file, also the plain `src`. */
   src: string
-  /** Half-width sibling of `src`, offered as the narrow `srcset` candidate. */
-  srcSmall?: string
+  /** Every width on disk, smallest first: the `srcset` candidates. */
+  srcSet: readonly { src: string; width: number }[]
   width: number
   height: number
   /** Descriptive alt text. English, like the rest of this file. */
@@ -56,23 +57,32 @@ export type Project = {
   media?: ProjectMedia
 }
 
-/** A WebP pair from `public/work/` (`<name>-<small>.webp` and `<name>-<large>.webp`). */
+/**
+ * A WebP capture from `public/work/`, one file per width (`<name>-<width>.webp`). `width`/`height` are the largest
+ * file's; `widths` lists every file, smallest first, so the browser can pick the one that fits the frame.
+ */
 function shot(
   name: string,
   alt: string,
-  size: { width: number; height: number; small?: number },
+  size: { width: number; height: number; widths: readonly number[] },
 ): Shot {
   return {
     src: `/work/${name}-${size.width}.webp`,
-    srcSmall: size.small ? `/work/${name}-${size.small}.webp` : undefined,
+    srcSet: size.widths.map((width) => ({
+      src: `/work/${name}-${width}.webp`,
+      width,
+    })),
     width: size.width,
     height: size.height,
     alt,
   }
 }
 
-const PHONE = { width: 720, height: 1565, small: 360 }
-const BROWSER = { width: 1600, height: 1000, small: 800 }
+/** Portrait phone screens: 200w for a phone-sized frame on a phone, 360w and 720w for larger and denser screens. */
+const PHONE = { width: 720, height: 1565, widths: [200, 360, 720] }
+/** Browser and landscape captures: 600w fills a phone's column, 800w and 1600w the desktop one. */
+const WIDE = [600, 800, 1600]
+const BROWSER = { width: 1600, height: 1000, widths: WIDE }
 
 /** Every project, most recent first. The home page's selection is `FEATURED_PROJECTS` below. */
 export const PROJECTS: readonly Project[] = [
@@ -100,7 +110,7 @@ export const PROJECTS: readonly Project[] = [
       shot: shot(
         'spacesheep-a11y',
         'SpaceSheep running on an iPhone in landscape, with its in-game accessibility menu open: appearance, contrast, readability font, reduced motion, captions and audio direction cues',
-        { width: 1600, height: 737, small: 800 },
+        { width: 1600, height: 737, widths: WIDE },
       ),
     },
   },
@@ -122,7 +132,7 @@ export const PROJECTS: readonly Project[] = [
       shot: shot(
         'minerail-site',
         'The MineRail website: “Lay the rails. Rescue the miners.” beside an iPhone showing a level in play',
-        { width: 1600, height: 933, small: 800 },
+        { width: 1600, height: 933, widths: WIDE },
       ),
     },
   },
@@ -341,7 +351,7 @@ export const PROJECTS: readonly Project[] = [
       shot: shot('sidifa', 'The SI-DIFA landing page', {
         width: 1600,
         height: 863,
-        small: 800,
+        widths: WIDE,
       }),
     },
   },
@@ -393,12 +403,12 @@ export const PROJECTS: readonly Project[] = [
         shot(
           'reparin-home',
           'Reparin mobile home: service categories and popular repair services nearby',
-          { width: 324, height: 720 },
+          { width: 324, height: 720, widths: [200, 324] },
         ),
         shot(
           'reparin-bookings',
           'Reparin mobile bookings list with a pending repair order',
-          { width: 324, height: 720 },
+          { width: 324, height: 720, widths: [200, 324] },
         ),
       ],
     },

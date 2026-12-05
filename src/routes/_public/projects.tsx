@@ -29,7 +29,7 @@ const PROJECT_COUNT = PROJECTS.length
  * project follows as the same rows as the home page's selection: real screenshots where they exist, a typographic row
  * where they do not. The page owns the single `<h1>`; the project names stay below it as `<h2>`s.
  */
-export function ProjectsPage() {
+function ProjectsPage() {
   return (
     <>
       <section className="relative overflow-hidden">

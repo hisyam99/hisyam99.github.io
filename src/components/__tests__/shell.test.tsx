@@ -11,8 +11,15 @@ import {
 } from '@tanstack/react-router'
 
 import { createI18n } from '@/i18n'
-import { PublicLayout } from '@/routes/_public'
-import { HomePage } from '@/routes/_public/index'
+import { Route as PublicRoute } from '@/routes/_public'
+import { Route as HomeRoute } from '@/routes/_public/index'
+
+/*
+ * The route files keep their page components unexported so TanStack's code splitter can move each into its own chunk;
+ * the test runner drops the Start plugin, so `options.component` is the plain component here.
+ */
+const PublicLayout = PublicRoute.options.component!
+const HomePage = HomeRoute.options.component!
 
 afterEach(() => {
   cleanup()

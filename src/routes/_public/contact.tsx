@@ -65,7 +65,7 @@ function delay(seconds: number) {
  *
  * Identity strings and the social labels come from `site.ts` and render as data; only the chrome is translated.
  */
-export function ContactPage() {
+function ContactPage() {
   const { t } = useLingui()
   const [intro, setIntro] = useState<'play' | 'done'>('play')
   const skipIntro = () => setIntro('done')

@@ -22,7 +22,7 @@ export const Route = createFileRoute('/_public/privacy')({
 })
 
 /** The privacy note: a static site with no accounts, no analytics and no tracking, opened on the shared statement. */
-export function PrivacyPage() {
+function PrivacyPage() {
   return (
     <>
       <section className="relative overflow-hidden">

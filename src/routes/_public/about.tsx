@@ -35,7 +35,7 @@ const CITY = LOCATION.split(',')[0].trim()
  * `ExperienceSection` and `StackSection` are reused from the home page rather than re-rendered, so the model has one
  * presentation. Owner copy from `profile.ts` renders as English data; only the section chrome is translated.
  */
-export function AboutPage() {
+function AboutPage() {
   return (
     <>
       <section className="relative overflow-hidden">

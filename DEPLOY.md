@@ -70,8 +70,30 @@ Enable it once per repository:
 2. Push to `main` (or run the workflow manually). The `PUBLIC_SITE_URL` for the build is set in the workflow.
 3. **Settings → Pages → Custom domain**: add `hisyam.net` and follow the DNS instructions.
 
-The workflow writes no `_headers` equivalent and needs none: GitHub Pages serves the files as they are and uses
-`404.html` for an unmatched path.
+The workflow writes no `_headers` equivalent: GitHub Pages serves the files as they are and uses `404.html` for an
+unmatched path. It ignores `_headers`, though, and sends `Cache-Control: max-age=600` for everything.
+
+### GitHub Pages behind the Cloudflare proxy
+
+hisyam.net is GitHub Pages with Cloudflare proxying the domain. Three dashboard settings decide part of the PageSpeed
+score, and none of them can be set from the repo:
+
+- **Scrape Shield → Email Address Obfuscation: off.** When it is on, Cloudflare rewrites every address on the page and
+  injects `email-decode.min.js` as a render-blocking script, which delays the first paint on mobile.
+- **Web Analytics → turn off automatic setup for hisyam.net.** It injects `beacon.min.js` and a `/cdn-cgi/rum` call,
+  and it contradicts the privacy page, which says the site has no analytics.
+- **Caching → Cache Rules**, because `_headers` is not read here and GitHub sends ten minutes:
+  - hostname `hisyam.net` and URI path starts with `/assets/` → Browser TTL _override_ 1 year, Edge TTL 1 year (the
+    files are content-hashed, so a change gets a new name);
+  - URI path starts with `/work/`, or ends with `.woff2`, `.svg` or `.png` → Browser TTL _override_ 30 days.
+
+### Performance budget
+
+The home page on a phone downloads about 340 KB: ~155 KB of JavaScript (React, TanStack Router/Start and the page
+chunks, split per route), ~90 KB of fonts (six static or axis-limited Latin subsets built by `scripts/build-fonts.py`,
+the four on the first screen preloaded), one 12 KB stylesheet and the screenshots near the top, served at the width
+the frame is drawn (`sizes` in `ProjectMedia.tsx`). Keep route components unexported in their route files, so the
+code splitter can move them out of the main bundle.
 
 ## Routing and the 404
 

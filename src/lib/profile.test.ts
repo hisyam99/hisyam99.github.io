@@ -55,9 +55,9 @@ describe('profile projects', () => {
     for (const project of PROJECTS) {
       for (const shot of shotsOf(project)) {
         expect(shot.alt.trim()).not.toBe('')
-        for (const path of [shot.src, shot.srcSmall]) {
-          if (path === undefined) continue
-          expect(existsSync(join(process.cwd(), 'public', path))).toBe(true)
+        expect(shot.srcSet.at(-1)?.src).toBe(shot.src)
+        for (const file of shot.srcSet) {
+          expect(existsSync(join(process.cwd(), 'public', file.src))).toBe(true)
         }
       }
     }

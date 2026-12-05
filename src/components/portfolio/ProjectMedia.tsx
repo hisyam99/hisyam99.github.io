@@ -1,14 +1,23 @@
 import type { ProjectMedia as Media, Shot } from '@/lib/profile'
 import { cn } from '@/lib/utils'
 
-/** `srcset`/`sizes` for one capture: the half-width file first, the full one second. */
+/**
+ * How wide each frame is actually drawn, for `sizes`, so a phone downloads the file its screen needs. The media column
+ * is the stage's inner width: on phones the page width less its padding and the stage's own 5% padding (about
+ * 90vw - 36px); from `md` it is 7 of 12 columns, about 50vw, capped at 570px by the 72rem container. A phone screen is
+ * a third of that row.
+ */
+const WIDE_SIZES =
+  '(min-width: 1152px) 570px, (min-width: 768px) 50vw, calc(90vw - 36px)'
+const PHONE_SIZES =
+  '(min-width: 1152px) 188px, (min-width: 768px) 17vw, calc(30vw - 12px)'
+
+/** `src`, `srcset` and `sizes` for one capture, plus the intrinsic size that keeps its box steady before it loads. */
 function sources(shot: Shot, sizes: string) {
   return {
     src: shot.src,
-    srcSet: shot.srcSmall
-      ? `${shot.srcSmall} ${shot.width / 2}w, ${shot.src} ${shot.width}w`
-      : undefined,
-    sizes: shot.srcSmall ? sizes : undefined,
+    srcSet: shot.srcSet.map((file) => `${file.src} ${file.width}w`).join(', '),
+    sizes,
     width: shot.width,
     height: shot.height,
     alt: shot.alt,
@@ -38,10 +47,7 @@ function BrowserFrame({
         ) : null}
       </span>
       <span className="work-media">
-        <img
-          {...sources(shot, '(min-width: 768px) 56vw, 92vw')}
-          className="work-media__img"
-        />
+        <img {...sources(shot, WIDE_SIZES)} className="work-media__img" />
       </span>
     </figure>
   )
@@ -52,10 +58,7 @@ function LandscapeFrame({ shot }: Readonly<{ shot: Shot }>) {
   return (
     <figure className="work-figure work-figure--bare">
       <span className="device device--landscape">
-        <img
-          {...sources(shot, '(min-width: 768px) 56vw, 92vw')}
-          className="device__screen"
-        />
+        <img {...sources(shot, WIDE_SIZES)} className="device__screen" />
       </span>
     </figure>
   )
@@ -79,10 +82,7 @@ function PhoneRow({ shots }: Readonly<{ shots: readonly Shot[] }>) {
             three && index !== 1 && 'translate-y-[3%]',
           )}
         >
-          <img
-            {...sources(shot, '(min-width: 768px) 18vw, 30vw')}
-            className="device__screen"
-          />
+          <img {...sources(shot, PHONE_SIZES)} className="device__screen" />
         </span>
       ))}
     </figure>

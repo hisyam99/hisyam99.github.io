@@ -9,7 +9,7 @@ export const Route = createFileRoute('/_public')({
   component: PublicLayout,
 })
 
-export function PublicLayout() {
+function PublicLayout() {
   const { i18n } = useLingui()
   // Applied here rather than in the root shell so it runs after this match subtree has hydrated (see `useStoredLocale`).
   useStoredLocale(i18n)

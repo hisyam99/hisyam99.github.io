@@ -11,12 +11,23 @@ import { NotFound } from '@/components/NotFound'
 import { ThemeProvider } from '@/components/theme-provider'
 import { DEFAULT_LOCALE } from '@/lib/locale-constants'
 
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/eb-garamond'
-import '@fontsource-variable/eb-garamond/wght-italic.css'
-import '@fontsource-variable/hanken-grotesk'
-import '@fontsource-variable/jetbrains-mono'
+import bricolageUrl from '../assets/fonts/bricolage-grotesque-700.woff2?url'
+import hankenUrl from '../assets/fonts/hanken-grotesk.woff2?url'
+import monoUrl from '../assets/fonts/jetbrains-mono-400.woff2?url'
 import appCss from '../styles.css?url'
+
+/**
+ * The faces every page draws on its first screen — the display face for the wordmark and titles, the sans for the
+ * text, the mono for labels — preloaded so they download alongside the stylesheet instead of after it. Each URL is the
+ * same hashed file the stylesheet's `@font-face` points at. Page-specific faces are preloaded by their route.
+ */
+const FONT_PRELOADS = [bricolageUrl, hankenUrl, monoUrl].map((href) => ({
+  rel: 'preload',
+  as: 'font',
+  type: 'font/woff2',
+  href,
+  crossOrigin: 'anonymous' as const,
+}))
 
 export const Route = createRootRouteWithContext<{
   i18n: I18n
@@ -42,6 +53,7 @@ export const Route = createRootRouteWithContext<{
       },
     ],
     links: [
+      ...FONT_PRELOADS,
       { rel: 'stylesheet', href: appCss },
       { rel: 'manifest', href: '/manifest.json' },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },

@@ -31,18 +31,24 @@ type Credit = { name: string; detail?: string; license: string }
 
 const FONTS: readonly Credit[] = [
   {
-    name: 'Bricolage Grotesque (variable)',
-    detail: '@fontsource-variable/bricolage-grotesque · Mathieu Triay',
+    name: 'Bricolage Grotesque',
+    detail: 'Mathieu Triay · Latin subset from @fontsource-variable',
     license: 'OFL 1.1',
   },
   {
-    name: 'Hanken Grotesk (variable)',
-    detail: '@fontsource-variable/hanken-grotesk · Alfredo Marco Pradil',
+    name: 'Hanken Grotesk',
+    detail: 'Alfredo Marco Pradil · Latin subset from @fontsource-variable',
     license: 'OFL 1.1',
   },
   {
-    name: 'JetBrains Mono (variable)',
-    detail: '@fontsource-variable/jetbrains-mono · JetBrains',
+    name: 'EB Garamond',
+    detail:
+      'Georg Duffner, Octavio Pardo · Latin subset from @fontsource-variable',
+    license: 'OFL 1.1',
+  },
+  {
+    name: 'JetBrains Mono',
+    detail: 'JetBrains · Latin subset from @fontsource-variable',
     license: 'OFL 1.1',
   },
   {
@@ -113,7 +119,7 @@ function CreditGroup({
   )
 }
 
-export function CreditsPage() {
+function CreditsPage() {
   return (
     <>
       <section className="relative overflow-hidden">
